@@ -9,3 +9,4 @@ projects/*/out/
 *.mp3
 *.mp4
 !tools/fonts/*
+projects/*/package/
