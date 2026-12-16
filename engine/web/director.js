@@ -1,0 +1,261 @@
+// Director: wertet die Szenenbeschreibung (scene.js) Frame fuer Frame aus.
+// Liefert Kamera, Licht, Schaerfentiefe, Figuren (2D-Karten) und 3D-Effekte fuer jeden Frame.
+// Alles ist deterministisch: Frame f kann in beliebiger Reihenfolge gerendert werden (Standbilder, Fortsetzen nach Abbruch).
+import SCENE from './scene.js';
+import { rick } from './toon.js';
+import { M as E, clamp, lerp, lerp3, ramp, blinkAt, q } from './motion.js';
+
+export const FPS = SCENE.fps || 30;
+export const WIDTH = SCENE.width || 1920, HEIGHT = SCENE.height || 1080;
+export const SHOTS = SCENE.shots;
+export const TOTAL = SCENE.frames || (SHOTS[SHOTS.length - 1].b + 1);
+export const SETS_USED = [...new Set(SHOTS.map((s) => s.set))];
+export const SET_SPACING = 400;
+const CAST = SCENE.cast || {};
+const VFOV = 32, ASPECT = WIDTH / HEIGHT, TAN_H = Math.tan((VFOV / 2) * Math.PI / 180) * ASPECT;
+
+let lastShot = 0;
+export const shotAt = (f) => {
+  const s = SHOTS[lastShot]; if (s && f >= s.a && f <= s.b) return s;
+  const i = SHOTS.findIndex((x) => f >= x.a && f <= x.b); lastShot = i < 0 ? SHOTS.length - 1 : i; return SHOTS[lastShot];
+};
+const shotIndex = (S) => SHOTS.indexOf(S);
+
+// ---------- light presets ----------
+export const LIGHTS = {
+  day: { az: 140, el: 46, sky: '#c4d6f2', ground: '#8a8262', hemi: 1.15, sun: '#fff1dc', sunI: 2.5, fog: '#cadcf0', fogNear: 60, fogFar: 700,
+    skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.2, shadowExt: 22 },
+  golden: { az: 20, el: 12, sky: '#9a90c8', ground: '#6a4c40', hemi: 1.0, sun: '#ffb46c', sunI: 2.9, fog: '#f0b88c', fogNear: 50, fogFar: 600,
+    skyTop: '#6f6eb0', skyHor: '#ffc27e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, gain: '#fff2e2', vig: 0.26, shadowExt: 22 },
+  night: { az: 220, el: 38, sky: '#4a5fb0', ground: '#2a3050', hemi: 1.05, sun: '#b9c8ff', sunI: 1.4, fog: '#3a4c8c', fogNear: 30, fogFar: 300,
+    skyTop: '#1d2c6e', skyHor: '#4b62b4', sat: 1.15, gain: '#e8eeff', lift: '#0a0c20', vig: 0.3, shadowExt: 18 },
+  interior: { az: 120, el: 55, sky: '#fff4e2', ground: '#9a8a74', hemi: 1.35, sun: '#fff0d6', sunI: 1.6, fog: '#f2e6d2', fogNear: 30, fogFar: 200,
+    skyTop: '#8fb8e8', skyHor: '#e8f0fa', sat: 1.08, vig: 0.22, shadowExt: 12 },
+};
+export const lightFor = (S) => ({ ...LIGHTS[S.light || 'day'], ...(S.lightOverride || {}) });
+
+// ---------- positions ----------
+const setOrigin = (name) => SETS_USED.indexOf(name) * SET_SPACING;
+/** resolve a place to world coordinates: anchor name of the set, [x,z] or [x,y,z] in set-local metres */
+const place = (S, at, SETS) => {
+  const ox = setOrigin(S.set);
+  if (Array.isArray(at)) return at.length === 2 ? [at[0] + ox, 0, at[1]] : [at[0] + ox, at[1], at[2]];
+  const A = SETS?.[S.set]?.anchors?.[at];
+  if (!A) return [ox, 0, 0];
+  return A.length === 2 ? [A[0] + ox, 0, A[1]] : [A[0] + ox, A[1], A[2]];
+};
+
+// Pre-pass: where every actor starts and ends each shot (positions carry over between shots in the same set).
+let PLAN = null;
+const plan = (SETS) => {
+  if (PLAN) return PLAN;
+  PLAN = new Map(); const last = {};
+  for (const S of SHOTS) {
+    const per = {};
+    for (const A of S.actors || []) {
+      const key = S.set + ':' + A.who;
+      let p0 = A.at != null ? place(S, A.at, SETS) : last[key] || place(S, 'center', SETS);
+      const walks = [];
+      let cur = p0;
+      for (const b of [...(A.beats || [])].sort((x, y) => x.f - y.f)) if (b.walkTo != null) {
+        const to = place(S, b.walkTo, SETS); walks.push({ f0: b.f, f1: b.f + (b.dur || Math.round(Math.hypot(to[0] - cur[0], to[2] - cur[2]) / 1.3 * FPS)), from: cur, to }); cur = to;
+      }
+      per[A.who] = { p0, walks }; last[key] = cur;
+    }
+    PLAN.set(S, per);
+  }
+  return PLAN;
+};
+
+// ---------- actors ----------
+const ARMBLEND = 5;
+const hash = (s) => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const actorState = (S, A, f, SETS) => {
+  const P = plan(SETS).get(S)[A.who], seed = hash(A.who) % 97;
+  const st = { expr: A.expr || 'neutral', L: A.L || 'hang', R: A.R || 'hang', propL: A.propL || null, propR: A.propR || null, look: A.look ?? 0, face: A.face || null, pose: A.pose || 'stand' };
+  const arm = { L: { prev: st.L, f: -99 }, R: { prev: st.R, f: -99 } };
+  let talkUntil = -1, hopF = -99, hopH = 0, squashF = -99, lookSet = A.look != null;
+  for (const b of [...(A.beats || [])].sort((x, y) => x.f - y.f)) {
+    if (b.f > f) break;
+    for (const side of ['L', 'R']) if (b[side] && b[side] !== st[side]) { arm[side] = { prev: st[side], f: b.f }; st[side] = b[side]; }
+    for (const k of ['expr', 'propL', 'propR', 'face', 'pose']) if (b[k] !== undefined) st[k] = b[k];
+    if (b.look !== undefined) { st.look = b.look; lookSet = true; }
+    if (b.talk) talkUntil = b.f + b.talk;
+    if (b.hop) { hopF = b.f; hopH = b.hop; }
+    if (b.squash) squashF = b.f;
+  }
+  // position: planted, or walking between waypoints
+  let pos = P.p0, walkPhase = null;
+  for (const w of P.walks) {
+    if (f < w.f0) break;
+    if (f >= w.f1) { pos = w.to; continue; }
+    const t = (f - w.f0) / (w.f1 - w.f0), e = E.smooth(t);
+    pos = lerp3(w.from, w.to, e); walkPhase = ((f - w.f0) / 14) % 1;
+    if (st.face == null) st.face = w.to[0] > w.from[0] ? 'right' : 'left';
+  }
+  const opts = { expr: st.expr, pose: st.pose, propL: st.propL, propR: st.propR, blink: blinkAt(f, seed), headTilt: q(1.6 * Math.sin((f + seed * 5) * 0.037 + 1), 1) };
+  for (const side of ['L', 'R']) { const a = arm[side], t = (f - a.f) / ARMBLEND; opts[side] = t < 1 ? { a: a.prev, b: st[side], t: q(E.smooth(t), 2) } : st[side]; }
+  // eyes dart unless the scene fixed the gaze
+  const dart = Math.floor((f + seed * 3) / (14 + seed % 9));
+  opts.look = q(clamp(st.look + (lookSet ? 0 : 0.35 * Math.sin(dart * 2.3 + seed)), -1, 1), 1);
+  if (f < talkUntil) opts.talk = (Math.floor(f / 3) + seed) % 3 === 0 ? 0 : (Math.floor(f / 3) % 2 ? 1 : 0.3);
+  if (walkPhase != null) opts.walk = q(walkPhase, 2);
+  const flip = st.face === 'left';
+  // body life: breathing bob, hop, squash on landing
+  let y = pos[1] + 0.006 * Math.sin((f + seed * 11) * 0.11);
+  const ht = (f - hopF) / 10; if (ht >= 0 && ht < 1) y += hopH * Math.sin(ht * Math.PI);
+  const sq = (f - squashF) / 8; if (sq >= 0 && sq < 1) opts.squash = q(0.12 * Math.sin(sq * Math.PI) * (1 - sq), 2);
+  if (ht >= 1 && ht < 1.6) opts.squash = q(0.1 * Math.sin((ht - 1) / 0.6 * Math.PI), 2);
+  return { pos: [pos[0], y, pos[2]], opts, flip };
+};
+const drawFor = (who, opts) => (g) => {
+  const c = CAST[who] || {}; const k = 1.15 * (c.size || 1);
+  g.save(); g.translate(300, 975); g.scale(k, k); rick(g, c, opts); g.restore();
+};
+export const actorsAt = (f, SETS) => {
+  const S = shotAt(f), out = [];
+  for (const A of S.actors || []) {
+    if (A.from != null && f < A.from) continue; if (A.until != null && f > A.until) continue;
+    const st = actorState(S, A, f, SETS);
+    out.push({ key: A.who + JSON.stringify(st.opts), draw: drawFor(A.who, st.opts), x: st.pos[0], y: st.pos[1], z: st.pos[2], flip: st.flip, ground: 0, s: A.s || 1 });
+  }
+  return out;
+};
+const actorPos = (S, who, f, SETS) => { const A = (S.actors || []).find((a) => a.who === who); return A ? actorState(S, A, f, SETS).pos : place(S, 'center', SETS); };
+
+// ---------- camera ----------
+// Framing: distance to the subject, height of the look point, camera height above it. Head of an adult ~1.4 m.
+const FRAMING = {
+  establish: { d: 17, y: 1.0, h: 4.0, dof: 0 }, wide: { d: 9.5, y: 1.1, h: 1.7, dof: 2 }, full: { d: 5.4, y: 1.0, h: 0.5, dof: 6 },
+  medium: { d: 3.3, y: 1.25, h: 0.2, dof: 9 }, close: { d: 1.9, y: 1.4, h: 0.05, dof: 12 }, macro: { d: 1.0, y: 0.9, h: 0.25, dof: 14 },
+};
+const subject = (S, target, f, SETS) => {
+  if (target == null) target = (S.actors || []).map((a) => a.who);
+  const list = Array.isArray(target) && typeof target[0] === 'string' ? target : [target];
+  const pts = list.map((t) => (typeof t === 'string' && (S.actors || []).some((a) => a.who === t)) ? actorPos(S, t, f, SETS) : place(S, t, SETS));
+  if (!pts.length) return { c: place(S, 'center', SETS), spread: 0 };
+  const c = [0, 1, 2].map((k) => pts.reduce((s, p) => s + p[k], 0) / pts.length);
+  const spread = Math.max(0, ...pts.map((p) => Math.hypot(p[0] - c[0], p[2] - c[2]) * 2));
+  return { c: [c[0], 0, c[2]], spread };
+};
+const comp = (S, C, u, f, SETS) => {
+  const { c, spread } = subject(S, C.target, f, SETS);
+  const fa = FRAMING[C.from || C.framing || 'medium'], fb = FRAMING[C.to || C.framing || C.from || 'medium'];
+  const type = C.type || 'push_in';
+  let t = u;
+  if (type === 'pull_back') t = u; // from/to already describe the direction
+  let d = lerp(fa.d, fb.d, t), y = lerp(fa.y, fb.y, t), h = lerp(fa.h, fb.h, t);
+  d = Math.max(d, spread * 1.35 / (2 * TAN_H) + 1.0);
+  const az0 = C.az ?? 0;
+  let az = az0, lateral = 0;
+  if (type === 'orbit') az = az0 + lerp(-(C.sweep ?? 30) / 2, (C.sweep ?? 30) / 2, u);
+  if (type === 'truck') lateral = lerp(-(C.dist ?? 1.6), C.dist ?? 1.6, u);
+  if (type === 'crane') h = lerp(C.hFrom ?? -0.4, C.hTo ?? 2.5, u);
+  if (type === 'tilt_up') y = lerp(C.yFrom ?? 0.3, fb.y, E.smooth(u));
+  if (type === 'static') d *= 1 - 0.05 * u;
+  const a = az * Math.PI / 180, right = [Math.cos(a), 0, -Math.sin(a)];
+  const thirds = C.thirds === 'left' ? 1 : C.thirds === 'right' ? -1 : 0; // subject on the left third -> look shifts right
+  const sh = thirds * d * TAN_H * 0.33;
+  const look = [c[0] + right[0] * (lateral + sh), c[1] + y, c[2] + right[2] * (lateral + sh)];
+  const pos = [c[0] + Math.sin(a) * d + right[0] * lateral, c[1] + y + h, c[2] + Math.cos(a) * d + right[2] * lateral];
+  return { pos, look, fov: VFOV * (C.zoom || 1), roll: C.roll ?? 0, dof: lerp(fa.dof, fb.dof, t), focus: d };
+};
+const INTRO = 14; // fast eased arrival (~0.45 s), then a slow drift (reference measurement)
+// Occlusion: if a non-target actor stands between camera and subject, swing the camera around (once per shot, cached).
+const targetIds = (S) => { const t = (S.cam || {}).target; if (t == null) return (S.actors || []).map((a) => a.who); return (Array.isArray(t) ? t : [t]).filter((x) => typeof x === 'string'); };
+const occluded = (S, c, f, SETS) => {
+  const ids = targetIds(S);
+  for (const A of S.actors || []) {
+    if (ids.includes(A.who)) continue;
+    const p = actorPos(S, A.who, f, SETS), q3 = [p[0], 1.1, p[2]];
+    const d = [c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]], L2 = d[0] ** 2 + d[1] ** 2 + d[2] ** 2;
+    const t = ((q3[0] - c.pos[0]) * d[0] + (q3[1] - c.pos[1]) * d[1] + (q3[2] - c.pos[2]) * d[2]) / L2;
+    if (t < 0.03 || t > 0.92) continue;
+    const dist = Math.hypot(c.pos[0] + d[0] * t - q3[0], (c.pos[1] + d[1] * t - q3[1]) * 0.6, c.pos[2] + d[2] * t - q3[2]);
+    if (dist < 0.55) return true;
+  }
+  return false;
+};
+const AZFIX = new Map();
+const azFix = (S, SETS) => {
+  if (AZFIX.has(S)) return AZFIX.get(S);
+  const C = S.cam || {}; let best = 0;
+  if (!C.lockAz) for (const off of [0, 22, -22, 40, -40, 60, -60]) {
+    const C2 = { ...C, az: (C.az ?? 0) + off };
+    const bad = [S.a, (S.a + S.b) >> 1, S.b].some((f) => { const u = clamp((f - S.a) / Math.max(1, S.b - S.a)); return occluded(S, comp(S, C2, u, f, SETS), f, SETS); });
+    if (!bad) { best = off; break; }
+  }
+  AZFIX.set(S, best); return best;
+};
+const rawCam = (S, f, SETS) => {
+  const C0 = S.cam || {}; const len = Math.max(1, S.b - S.a), k = (f - S.a) / len;
+  const off = azFix(S, SETS), C = off ? { ...C0, az: (C0.az ?? 0) + off } : C0;
+  const u = clamp(0.55 * E.easeOut((f - S.a) / INTRO) + 0.45 * E.smooth(k));
+  return comp(S, C, u, f, SETS);
+};
+const clampToSet = (S, p, SETS) => {
+  const B = SETS?.[S.set]?.bounds; if (!B) return p; const ox = setOrigin(S.set);
+  return [clamp(p[0], B.x[0] + ox, B.x[1] + ox), clamp(p[1], B.y[0], B.y[1]), clamp(p[2], B.z[0], B.z[1])];
+};
+const noise = (f, s) => Math.sin(f * 0.031 + s) * 0.6 + Math.sin(f * 0.077 + s * 2.1) * 0.3 + Math.sin(f * 0.19 + s * 3.7) * 0.1;
+export const camAt = (f, SETS) => {
+  const S = shotAt(f), i = shotIndex(S), prev = SHOTS[i - 1], next = SHOTS[i + 1];
+  let c = rawCam(S, f, SETS);
+  const cutIn = !prev || prev.set !== S.set || (S.cam && (S.cam.in === 'whip' || S.cam.in === 'cut'));
+  if (!cutIn) { // glide in from where the previous shot ended: no hard cut
+    const e = E.easeOut((f - S.a) / INTRO);
+    if (e < 1) { const p = rawCam(prev, prev.b, SETS); c = { ...c, pos: lerp3(p.pos, c.pos, e), look: lerp3(p.look, c.look, e), fov: lerp(p.fov, c.fov, e), dof: lerp(p.dof, c.dof, e), focus: lerp(p.focus, c.focus, e) }; }
+  }
+  c.pos = clampToSet(S, c.pos, SETS);
+  // whip pan in/out across a set change
+  const whipIn = cutIn && prev && (S.cam?.in ?? 'whip') === 'whip' ? 1 - (f - S.a) / 7 : 0;
+  const whipOut = next && (next.set !== S.set || next.cam?.in === 'whip') && (next.cam?.in ?? 'whip') === 'whip' ? 1 - (S.b - f) / 6 : 0;
+  const w = Math.max(0, whipIn) * -1 + Math.max(0, whipOut);
+  if (w) { const d = [c.look[0] - c.pos[0], c.look[2] - c.pos[2]], a = w * w * Math.sign(w) * 0.9, ca = Math.cos(a), sa = Math.sin(a);
+    c.look = [c.pos[0] + d[0] * ca - d[1] * sa, c.look[1], c.pos[2] + d[0] * sa + d[1] * ca]; c.motionBlur = Math.abs(w); }
+  // handheld drift + gentle roll (never parked)
+  const amp = 0.012 * Math.sqrt(c.focus || 3);
+  c.pos = [c.pos[0] + amp * noise(f, 1), c.pos[1] + amp * 0.7 * noise(f, 2), c.pos[2] + amp * noise(f, 3)];
+  c.roll = (c.roll || 0) + 1.2 * noise(f, 4);
+  // impact shakes
+  for (const kf of S.kicks || []) { const d = f - kf; if (d >= 0 && d < 7) { const s = (d % 2 ? -1 : 1) * 0.05 * (1 - d / 7); c.look = [c.look[0], c.look[1] + s * 3, c.look[2] + s * 2]; c.roll += s * 20; } }
+  for (const fl of S.flash || []) { const d = f - fl; if (d >= 0 && d < 6) c.flash = 0.8 * (1 - d / 6); }
+  return c;
+};
+export const dofAt = (f, C) => ({ focus: C.focus || 5, cinf: C.dof ?? 6, near: 1 });
+
+// ---------- 3D effects ----------
+const rnd = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+export const fxAt = (f, SETS) => {
+  const S = shotAt(f), out = [];
+  for (const [n, e] of (S.fx || []).entries()) {
+    const t0 = e.f ?? S.a, dur = e.dur ?? 45, t = f - t0;
+    if (t < 0 || (e.type !== 'sign' && t > dur + 60)) continue;
+    const base = typeof e.at === 'string' && (S.actors || []).some((a) => a.who === e.at) ? actorPos(S, e.at, f, SETS) : place(S, e.at ?? 'center', SETS);
+    const parts = [];
+    if (e.type === 'coins' || e.type === 'bills' || e.type === 'confetti') {
+      const N = e.n ?? 18, slow = e.type === 'coins' ? 1 : 0.35;
+      for (let i = 0; i < N; i++) {
+        const st = rnd(i, n) * dur * 0.7, tt = (t - st) / FPS; if (tt < 0) continue;
+        const r = (e.r ?? 1.2) * Math.sqrt(rnd(i, n + 9)), a = rnd(i, n + 3) * 6.283, x = base[0] + Math.cos(a) * r, z = base[2] + Math.sin(a) * r;
+        let y = (e.h ?? 3.2) - 0.5 * 9.8 * slow * tt * tt; const landed = y <= 0.02 + i * 0.002; if (landed) y = 0.02 + i * 0.002;
+        const sway = e.type === 'coins' ? 0 : 0.25 * Math.sin(tt * 5 + i);
+        parts.push({ pos: [x + sway, y, z], rot: landed ? [0, a, 0] : [tt * 9 + i, tt * 4, tt * 7] });
+      }
+    } else if (e.type === 'dust') {
+      const k = clamp(t / (e.dur ?? 24));
+      if (k < 1) for (let i = 0; i < (e.n ?? 8); i++) { const a = i / (e.n ?? 8) * 6.283; parts.push({ pos: [base[0] + Math.cos(a) * (0.2 + k * 0.9), 0.15 + k * 0.5 * rnd(i, 2), base[2] + Math.sin(a) * (0.2 + k * 0.9) * 0.6], s: (0.5 + k * 1.4) * (1 - k) * 1.4 }); }
+    } else if (e.type === 'sparkle') {
+      for (let i = 0; i < (e.n ?? 10); i++) { const a = rnd(i, 5) * 6.283, r = 0.4 + rnd(i, 6) * 0.6, s = Math.max(0, Math.sin((t + i * 7) * 0.25)) * clamp(1 - (t - dur) / 15);
+        if (s > 0.02) parts.push({ pos: [base[0] + Math.cos(a) * r, 1.1 + rnd(i, 7) * 1.0, base[2] + Math.sin(a) * r * 0.5], rot: [t * 0.1, t * 0.13 + i, 0], s }); }
+    } else if (e.type === 'exclaim' || e.type === 'question') {
+      if (t <= dur) parts.push({ pos: [base[0] + 0.15, 1.95 + 0.04 * Math.sin(t * 0.3), base[2]], rot: [0, 0, 0.1 * Math.sin(t * 0.25)], s: E.back(clamp(t / 8)) * (t > dur - 5 ? clamp((dur - t) / 5) : 1) });
+    } else if (e.type === 'sign') {
+      const k = E.back(clamp(t / 10));
+      out.push({ type: 'sign', text: e.text, w: e.w, h: e.h, bg: e.bg, fg: e.fg, pos: [base[0], e.y ?? 2.2, base[2]], ry: (e.ry ?? 0) * Math.PI / 180, s: t < 0 ? 0 : k });
+      continue;
+    }
+    out.push({ type: e.type, parts });
+  }
+  return out;
+};

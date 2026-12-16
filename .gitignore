@@ -1,0 +1,11 @@
+.env
+node_modules/
+__pycache__/
+projects/*/web/
+projects/*/frames/
+projects/*/stills/
+projects/*/out/
+*.wav
+*.mp3
+*.mp4
+!tools/fonts/*
