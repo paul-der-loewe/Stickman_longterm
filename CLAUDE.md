@@ -13,7 +13,7 @@ Lies vor der Arbeit: `docs/SCENE_FORMAT.md` (Szenenformat), `docs/kit/RULEBOOK.m
    - Jeder Satz muss spielbar sein: ein Verb, das eine Figur tun kann, oder ein Ding, das die Kamera zeigen kann.
    - Zahlen ausschreiben, wie sie gesprochen werden. Audio-Tags wie `[thoughtful]`, `[short pause]` sind erlaubt.
    - **FREIGABE 1: Skript vom Nutzer bestätigen lassen.**
-2. **Stimme (Vidrush Voice Studio)**: `vidrush_voiceover_quote` → Preis nennen → nach OK `vidrush_voiceover_generate` (ein Take, Stimme mit dem Nutzer abgestimmt) → `vidrush_voiceover_get` bis fertig → `audioUrl` nach `projects/<slug>/work/voice.mp3` laden (curl).
+2. **Stimme (Vidrush Voice Studio)**: `vidrush_voiceover_quote` → Preis nennen → nach OK `vidrush_voiceover_generate` (ein Take; Standardstimme: ElevenLabs „Otto English – German Accent“, providerVoiceId `vIERrrzU4FdRcAQVRMYE`, voiceType `default`, languageCode `de`) → `vidrush_voiceover_get` bis fertig → `audioUrl` nach `projects/<slug>/work/voice.mp3` laden (curl).
 3. **Timing**: `python3 tools/timing.py projects/<slug>/work/voice.mp3 projects/<slug>/script.txt` → `work/words.json`, `work/phrases.json`.
 4. **Besetzung**: neue Figuren für jedes Video in `scene.json` → `cast`. Design-Sheet zeigen.
 5. **Szenenplan** `projects/<slug>/scene.json` (Format: `docs/SCENE_FORMAT.md`), Zeiten über `"word": i`:
