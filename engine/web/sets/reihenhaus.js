@@ -30,9 +30,12 @@ export default function reihenhaus(c) {
     add(box(1.5, 0.08, 0.8), M.woodDark, -1.6, 2.35, D / 2 + 0.4, g);
     const num = sign(h.n, 0.5, 0.4, { bg: '#f6f1e2' }, g); num.position.set(-0.75, 2.0, D / 2 + 0.06);
     add(box(2.0, 1.4, 0.08), M.glass, 1.2, 1.5, D / 2 + 0.03, g, { cast: false });
+    for (const [fw, fh, fx, fy] of [[2.2, 0.1, 1.2, 2.25], [0.1, 1.5, 0.15, 1.5], [0.1, 1.5, 2.25, 1.5], [0.08, 1.4, 1.2, 1.5]]) add(box(fw, fh, 0.12), M.white, fx, fy, D / 2 + 0.07, g);
+    for (const cx of [0.45, 1.95]) add(box(0.5, 1.3, 0.04), colorMat('#efe6d2'), cx, 1.52, D / 2 + 0.06, g, { cast: false });
     add(box(2.2, 0.1, 0.2), M.white, 1.2, 0.76, D / 2 + 0.08, g);
     for (const sx of [-1.4, 1.4]) {
       const win = add(box(1.4, 1.2, 0.08), M.glass, sx, 4.3, D / 2 + 0.03, g, { cast: false }); lit.push(win);
+      for (const [fw, fh, fx, fy] of [[1.6, 0.1, sx, 4.95], [0.1, 1.3, sx - 0.75, 4.3], [0.1, 1.3, sx + 0.75, 4.3], [0.07, 1.2, sx, 4.3]]) add(box(fw, fh, 0.12), M.white, fx, fy, D / 2 + 0.07, g);
       add(box(1.6, 0.1, 0.2), M.white, sx, 3.66, D / 2 + 0.08, g);
       const fb = add(box(1.4, 0.22, 0.25), M.woodDark, sx, 3.85, D / 2 + 0.18, g);
       for (let i = 0; i < 4; i++) add(new THREE.SphereGeometry(0.1, 8, 6), colorMat(['#e2453c', '#f0bf3a', '#e07a9a'][i % 3]), sx - 0.5 + i * 0.33, 4.02, D / 2 + 0.2, g);
@@ -53,14 +56,14 @@ export default function reihenhaus(c) {
       add(box(0.025, 0.45, 0.025), M.leaf, 0, 0.22, 0, t); add(new THREE.SphereGeometry(0.07, 8, 6), colorMat(['#e2453c', '#f0bf3a', '#e07a9a', '#f4f2ee'][i % 4]), 0, 0.48, 0, t).scale.set(1, 1.3, 1); tulips.push(t); }
   }
   // Hecke zwischen 17 und 19 (Herr Kaiser misst sie), Zäune zwischen den anderen
-  const hedge = add(tbox(0.7, 1.3, 3.4, 1), M.leaf, 0, 0.65, -2.3, root);
-  for (let i = 0; i < 10; i++) add(new THREE.SphereGeometry(0.28, 8, 6), i % 2 ? M.leaf2 : M.leaf, (r() - 0.5) * 0.4, 1.2 + r() * 0.2, -3.8 + i * 0.33, root);
+  add(tbox(0.55, 0.7, 3.2, 1), M.leaf2, 0, 0.35, -2.3, root);
+  for (let i = 0; i < 9; i++) for (const yy of [0.45, 0.85]) { const b = add(new THREE.SphereGeometry(0.42 - yy * 0.12, 10, 8), (i + (yy > 0.5)) % 2 ? M.leaf2 : M.leaf, (r() - 0.5) * 0.12, yy + r() * 0.08, -3.75 + i * 0.36, root); b.scale.set(0.9, 0.85, 1); }
   for (const fx of [-6, 6]) for (let z = -3.8; z <= -0.9; z += 0.3) add(box(0.06, 0.8, 0.06), M.white, fx, 0.4, z, root);
   for (const fx of [-6, 6]) add(box(0.05, 0.06, 3.0), M.white, fx, 0.7, -2.35, root);
   // Mülltonnen, Bollerwagen, Schuppen, Gartenzwerg
-  for (const [x, col] of [[-5.2, '#2a2a30'], [-4.6, '#3d6fb8'], [5.0, '#6b4a2a']]) { const t = new THREE.Group(); t.position.set(x, 0, -1.2); root.add(t);
+  for (const [x, col] of [[-5.5, '#2a2a30'], [-4.85, '#3d6fb8'], [5.3, '#6b4a2a']]) { const t = new THREE.Group(); t.position.set(x, 0, -1.0); root.add(t);
     add(tbox(0.55, 1.0, 0.6, 1), colorMat(col), 0, 0.5, 0, t); add(box(0.6, 0.08, 0.66), colorMat(col), 0, 1.04, 0, t); }
-  const wagon = new THREE.Group(); wagon.position.set(-4.0, 0, -2.4); root.add(wagon);
+  const wagon = new THREE.Group(); wagon.position.set(-5.0, 0, -2.9); root.add(wagon);
   add(tbox(1.1, 0.35, 0.6, 1), M.red, 0, 0.42, 0, wagon); for (const wx of [-0.38, 0.38]) for (const wz of [-0.32, 0.32]) add(new THREE.CylinderGeometry(0.15, 0.15, 0.06, 12), M.black, wx, 0.15, wz, wagon).rotation.x = Math.PI / 2;
   add(box(0.05, 0.05, 0.9), M.black, 0.75, 0.55, 0, wagon).rotation.y = Math.PI / 2;
   const shed = new THREE.Group(); shed.position.set(-7.4, 0, -3.4); root.add(shed);
@@ -72,7 +75,7 @@ export default function reihenhaus(c) {
   add(new THREE.CylinderGeometry(0.06, 0.08, 4.2, 8), M.iron, 0, 2.1, 0, lamp); const bulb = add(new THREE.SphereGeometry(0.2, 10, 8), M.lampOn, 0, 4.3, 0, lamp, { cast: false });
   const st = sign('LINDENSTRASSE', 1.9, 0.38, { bg: '#f6f1e2' }, root); st.position.set(12.4, 2.6, -0.4);
   add(new THREE.CylinderGeometry(0.04, 0.04, 2.8, 8), M.iron, 12.4, 1.4, -0.45, root);
-  for (const tx of [-12, -4, 4, 12]) { const t = new THREE.Group(); t.position.set(tx, 0, 8.5); root.add(t);
+  for (const tx of [-15, 15]) { const t = new THREE.Group(); t.position.set(tx, 0, 7.5); root.add(t);
     add(new THREE.CylinderGeometry(0.15, 0.2, 2.4, 8), M.trunk, 0, 1.2, 0, t); for (let i = 0; i < 5; i++) add(new THREE.SphereGeometry(0.9, 10, 8), i % 2 ? M.leaf : M.leaf2, (r() - 0.5) * 1.2, 2.9 + r() * 0.8, (r() - 0.5) * 1.0, t); }
   // Gully vor Nr. 17 (dort läuft das Grundwasser hin)
   add(box(0.5, 0.02, 0.35), M.iron, -3.0, 0.02, 1.0, root);
@@ -81,8 +84,8 @@ export default function reihenhaus(c) {
   const smoke = []; for (let i = 0; i < 6; i++) smoke.push(add(new THREE.SphereGeometry(0.3, 8, 6), colorMat('#e9e6ee'), 0, 0, 0, root, { cast: false }));
 
   return {
-    anchors: { center: [0, -0.4], benDoor: [-4.6, -2.6], ben: [-2.2, -1.8], kaiserDoor: [1.4, -2.6], kaiser: [2.0, -1.4],
-      hedge: [0.9, -0.1], benGarden: [-2.2, -2.2], kaiserGarden: [3.4, -2.2], tonne: [-4.9, -0.4], wagon: [-4.0, -1.6],
+    anchors: { center: [0, -0.4], benDoor: [-4.3, -2.0], ben: [-2.2, -1.8], kaiserDoor: [1.4, -2.6], kaiser: [2.0, -1.4],
+      hedge: [0.9, -0.1], benGarden: [-2.2, -2.2], kaiserGarden: [3.4, -2.2], tonne: [-3.0, -0.3], wagon: [-4.0, -2.0],
       street: [0, 2.6], left: [-6.5, -0.4], right: [6.5, -0.4], gully: [-3.0, 1.4], front: [0, 3.4] },
     bounds: { x: [-14, 14], y: [0.4, 9], z: [-3.2, 16] },
     update(f) {

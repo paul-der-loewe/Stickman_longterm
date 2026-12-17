@@ -5,7 +5,7 @@
 //   imbiss (x  5)   Theke, Dönerspieß (dreht sich), Schild, Lüftungsrohr
 //   bowling(x 10)   Bahn aus Regenrinnen, Kegel, Kugel
 //   bunker (x 15)   Kaisers Raum: Werkbank, Kerzen, Modelleisenbahn (fährt), Helm
-// Durchgehend: Schienen mit Lore an der Rückwand, Decke mit Balken (nur hinten, damit die Kamera frei ist).
+// Schienen mit Lore nur im Tunnel; Decke mit Balken über dem ganzen Gang.
 export default function untergrund(c) {
   const { THREE, root, add, box, tbox, ground, M, colorMat, sign, rng } = c;
   const r = rng(c.seed);
@@ -14,16 +14,16 @@ export default function untergrund(c) {
   ground(X1 - X0, 12, M.dirt, 1.5, root, (X0 + X1) / 2, 0, 1.6);
   // Rückwand und Decke (Decke nur über dem hinteren Teil)
   add(tbox(X1 - X0, H + 0.4, 0.4, 1.5), earth, (X0 + X1) / 2, (H + 0.4) / 2, ZB - 0.2, root);
-  add(tbox(X1 - X0, 0.35, 6.4, 1.5), earth, (X0 + X1) / 2, H + 0.18, ZB + 3.0, root);
-  add(tbox(X1 - X0, 0.7, 0.4, 1.5), earth, (X0 + X1) / 2, H - 0.1, ZB + 6.1, root);   // vordere Deckenkante
+  add(tbox(X1 - X0, 0.35, 14, 1.5), earth, (X0 + X1) / 2, H + 0.18, ZB + 6.8, root);   // Decke bis über die Kamera
   for (let x = X0 + 0.8; x < X1; x += 2.2) { add(tbox(0.22, 0.22, 6.2, 1), beamM, x, H - 0.1, ZB + 3.0, root); }
   // Seitenwände zwischen den Räumen (mit Durchgang)
   for (const wx of [-10, -4, 2.2, 7.8, 12.6]) { add(tbox(0.5, H, 1.4, 1), earth, wx, H / 2, ZB + 0.7, root); add(tbox(0.5, 0.6, 1.6, 1), earth, wx, H - 0.3, ZB + 2.0, root); }
-  for (const wx of [X0, X1]) add(tbox(0.4, H + 0.4, 9, 1.5), earth, wx, (H + 0.4) / 2, 0, root);
+  for (const wx of [X0, X1]) add(tbox(0.4, H + 0.4, 18, 1.5), earth, wx, (H + 0.4) / 2, 0, root);
   // Schienen + Lore entlang der Rückwand
-  for (const rz of [ZB + 0.6, ZB + 1.1]) add(box(X1 - X0 - 1, 0.05, 0.05), M.iron, (X0 + X1) / 2, 0.08, rz, root);
-  for (let x = X0 + 1; x < X1 - 0.5; x += 0.6) add(box(0.12, 0.05, 0.9), M.woodDark, x, 0.03, ZB + 0.85, root);
-  const lore = new THREE.Group(); lore.position.set(4.0, 0, ZB + 0.85); root.add(lore);
+  const RX0 = -9.7, RX1 = -4.3;   // Schienen nur im Tunnel
+  for (const rz of [ZB + 0.6, ZB + 1.1]) add(box(RX1 - RX0, 0.05, 0.05), M.iron, (RX0 + RX1) / 2, 0.08, rz, root);
+  for (let x = RX0 + 0.2; x < RX1; x += 0.6) add(box(0.12, 0.05, 0.9), M.woodDark, x, 0.03, ZB + 0.85, root);
+  const lore = new THREE.Group(); lore.position.set(-6.35, 0, ZB + 0.85); root.add(lore);
   add(tbox(1.2, 0.6, 0.8, 1), colorMat('#7a8a94'), 0, 0.55, 0, lore); add(box(1.25, 0.08, 0.85), M.iron, 0, 0.88, 0, lore);
   for (const wx of [-0.4, 0.4]) for (const wz of [-0.25, 0.25]) add(new THREE.CylinderGeometry(0.13, 0.13, 0.06, 12), M.black, wx, 0.15, wz, lore).rotation.x = Math.PI / 2;
   add(new THREE.SphereGeometry(0.07, 8, 6), M.gold, 0.55, 0.95, 0.3, lore);
@@ -33,7 +33,7 @@ export default function untergrund(c) {
     add(box(0.015, 0.4, 0.015), M.black, 0, -0.2, 0, g); add(new THREE.SphereGeometry(0.09, 10, 8), M.lampOn, 0, -0.45, 0, g, { cast: false }); bulbs.push(g); }
 
   // ---- keller ----
-  { const kx = -13; ground(6.5, 6, M.stone, 1, root, kx, 0.02, -1.2);
+  { const kx = -13; ground(6.5, 6, colorMat('#a59d8f'), 1, root, kx, 0.02, -1.2);
     add(tbox(6.5, H, 0.2, 2), M.plaster3, kx, H / 2, ZB + 0.1, root);       // verputzte Kellerwand
     add(box(1.4, 1.7, 0.25), colorMat('#2a1f18'), kx + 2.2, 0.85, ZB + 0.2, root, { cast: false });   // das Loch
     add(tbox(1.6, 0.25, 0.3, 1), lehm, kx + 2.2, 1.75, ZB + 0.25, root);
@@ -44,16 +44,16 @@ export default function untergrund(c) {
     const sack = sign('KARTOFFELN', 0.9, 0.25, { bg: '#e7d7b0' }, reg); sack.position.set(0, 1.95, 0.26);
     const kessel = new THREE.Group(); kessel.position.set(kx - 2.2, 0, ZB + 0.7); root.add(kessel);
     add(new THREE.CylinderGeometry(0.45, 0.45, 1.5, 16), colorMat('#b84a2c'), 0, 0.75, 0, kessel); add(new THREE.CylinderGeometry(0.08, 0.08, 1.6, 8), M.iron, 0.2, 2.2, 0, kessel);
-    for (let i = 0; i < 6; i++) add(tbox(1.0, 0.18, 0.28, 1), M.stone, kx - 2.6, 0.1 + i * 0.36, 0.4 - i * 0.28, root);   // Treppe
+    for (let i = 0; i < 6; i++) { const top = 0.3 + i * 0.3; add(tbox(1.0, top, 0.36, 1), colorMat('#8f8a80'), kx - 2.6, top / 2, 0.2 - i * 0.36, root); }   // Treppe (massiv)
     const sh = add(box(0.05, 1.6, 0.05), M.woodDark, kx + 3.0, 0.8, ZB + 0.6, root); sh.rotation.z = 0.25;         // Schaufel an der Wand
     add(box(0.25, 0.35, 0.03), M.iron, kx + 2.8, 0.18, ZB + 0.6, root); }
 
   // ---- tunnel ----
   const pumpParts = [];
-  { const tx = -7; for (let x = tx - 2.6; x <= tx + 2.6; x += 1.3) { add(tbox(0.18, 2.4, 0.18, 1), beamM, x, 1.2, ZB + 0.4, root);
+  { const tx = -7; for (let x = tx - 2.6; x <= tx + 2.6; x += 1.3) { add(tbox(0.18, 2.4, 0.18, 1), beamM, x, 1.2, ZB + 0.27, root);
       add(tbox(0.2, 0.2, 3.0, 1), beamM, x, 2.45, ZB + 1.6, root); }
-    const puddle = add(new THREE.CylinderGeometry(1.0, 1.0, 0.02, 24), colorMat('#5f8fb0'), tx + 1.2, 0.02, -1.6, root, { cast: false }); puddle.scale.z = 0.6;
-    const pump = new THREE.Group(); pump.position.set(tx + 2.3, 0, -2.6); root.add(pump);
+    for (const [px, pz, pr] of [[0.9, -1.9, 0.55], [1.4, -1.6, 0.45], [0.6, -1.5, 0.35]]) { const pd = add(new THREE.CylinderGeometry(pr, pr, 0.01, 20), colorMat('#4a6a80'), tx + px, 0.012, pz, root, { cast: false }); pd.scale.z = 0.55; }
+    const pump = new THREE.Group(); pump.position.set(tx + 2.3, 0, -2.2); root.add(pump);
     add(tbox(0.5, 0.6, 0.5, 1), M.red, 0, 0.3, 0, pump); const hose = add(new THREE.TorusGeometry(0.4, 0.05, 6, 16, Math.PI), M.black, -0.5, 0.4, 0, pump); pumpParts.push(pump);
     const bike = new THREE.Group(); bike.position.set(tx - 1.5, 0, -2.4); root.add(bike);     // Fahrrad-Dynamo
     for (const wx of [-0.5, 0.5]) { const w = add(new THREE.TorusGeometry(0.32, 0.04, 6, 20), M.black, wx, 0.36, 0, bike); pumpParts.push(w); }
@@ -63,9 +63,9 @@ export default function untergrund(c) {
   // ---- kino ----
   let screenMesh;
   { const cx = -1;
-    add(box(3.6, 2.0, 0.06), M.white, cx, 1.55, ZB + 0.12, root, { cast: false });
-    screenMesh = add(box(3.4, 1.85, 0.02), new THREE.MeshBasicMaterial({ color: '#9cc4f0' }), cx, 1.55, ZB + 0.16, root, { cast: false });
-    const k = sign('KINO', 1.0, 0.35, { bg: '#c7352f', fg: '#fff4c8' }, root); k.position.set(cx, 2.8, ZB + 0.2);
+    add(box(3.6, 2.0, 0.06), M.white, cx, 1.4, ZB + 0.12, root, { cast: false });
+    screenMesh = add(box(3.4, 1.85, 0.02), new THREE.MeshBasicMaterial({ color: '#9cc4f0' }), cx, 1.4, ZB + 0.16, root, { cast: false });
+    const k = sign('KINO', 1.0, 0.35, { bg: '#c7352f', fg: '#fff4c8' }, root); k.position.set(cx, 2.65, ZB + 0.2);
     for (const [sx, sz, col] of [[-2.1, -1.4, '#e8822e'], [-1.0, -1.0, '#3d6fb8'], [0.1, -1.4, '#7a4fa0'], [1.0, -0.8, '#3f9a5a']]) { const s = add(new THREE.SphereGeometry(0.42, 14, 10), colorMat(col), cx + sx, 0.3, sz, root); s.scale.set(1.1, 0.7, 1.0); }
     const proj = new THREE.Group(); proj.position.set(cx + 2.0, 0, 0.4); root.add(proj);
     add(tbox(0.5, 0.7, 0.5, 1), M.woodDark, 0, 0.35, 0, proj); add(box(0.4, 0.2, 0.35), M.black, 0, 0.82, 0, proj);
@@ -76,23 +76,25 @@ export default function untergrund(c) {
   let spit;
   { const ix = 5;
     add(tbox(3.0, 1.05, 0.8, 1), colorMat('#d9cbb0'), ix, 0.52, -2.2, root); add(box(3.1, 0.06, 0.9), M.iron, ix, 1.07, -2.2, root);
-    const s = sign('IMBISS UNTER NULL', 2.6, 0.5, { bg: '#f0bf3a' }, root); s.position.set(ix, 2.55, ZB + 0.2);
-    spit = new THREE.Group(); spit.position.set(ix + 0.8, 1.1, -3.4); root.add(spit);
+    const s = sign('IMBISS UNTER NULL', 2.6, 0.5, { bg: '#f0bf3a' }, root); s.position.set(ix, 2.45, ZB + 0.2);
+    add(tbox(2.4, 1.0, 0.6, 1), M.iron, ix + 0.6, 0.5, -3.55, root);   // Grill-Theke hinten
+    spit = new THREE.Group(); spit.position.set(ix + 0.8, 1.0, -3.5); root.add(spit);
+    add(new THREE.CylinderGeometry(0.2, 0.2, 0.04, 12), M.iron, 0, 0.02, 0, spit);
     add(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 6), M.iron, 0, 0.55, 0, spit);
     const meat = add(new THREE.CylinderGeometry(0.16, 0.24, 0.7, 10), colorMat('#9a5a2e'), 0, 0.5, 0, spit); for (let i = 0; i < 5; i++) add(box(0.05, 0.7, 0.05), colorMat('#6e3d1c'), Math.cos(i) * 0.2, 0.5, Math.sin(i) * 0.2, spit);
-    add(tbox(0.5, 0.9, 0.12, 1), colorMat('#c94b2a'), ix + 1.3, 1.5, -3.7, root);      // Grill-Rückwand (glüht)
+    add(tbox(0.6, 0.8, 0.12, 1), colorMat('#c94b2a'), ix + 1.5, 1.4, -3.75, root);      // Grill-Rückwand (glüht)
     add(new THREE.CylinderGeometry(0.15, 0.15, 2.0, 10), M.iron, ix - 1.2, 2.1, -3.7, root);   // Lüftungsrohr
     const menu = sign('DÖNER 4,50\nAYRAN 1,50', 1.0, 0.7, { bg: '#26222a', fg: '#f6f1e2' }, root); menu.position.set(ix - 0.6, 1.9, ZB + 0.2); }
 
   // ---- bowling ----
   const pins = [];
   { const bx = 10.2;
-    for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.1, 0.1, 3.4, 10, 1, true, 0, Math.PI), M.grey, bx + s * 0.55, 0.1, -2.0, root).rotation.x = Math.PI / 2;
+    for (const s of [-1, 1]) { add(box(0.16, 0.03, 3.4), M.grey, bx + s * 0.58, 0.02, -2.0, root); add(box(0.03, 0.12, 3.4), M.grey, bx + s * 0.67, 0.06, -2.0, root); }
     ground(1.0, 3.4, M.plank, 1, root, bx, 0.03, -2.0);
     for (const [px, pz] of [[0, 0], [-0.15, -0.2], [0.15, -0.2], [-0.3, -0.4], [0, -0.4], [0.3, -0.4]]) { const p = new THREE.Group(); p.position.set(bx + px, 0.03, -3.4 + pz); root.add(p);
       add(new THREE.CylinderGeometry(0.05, 0.07, 0.32, 10), M.white, 0, 0.16, 0, p); add(new THREE.SphereGeometry(0.06, 8, 6), M.white, 0, 0.35, 0, p); add(box(0.11, 0.03, 0.11), M.red, 0, 0.27, 0, p); pins.push(p); }
-    add(new THREE.SphereGeometry(0.17, 14, 10), colorMat('#3b2a6a'), bx + 0.1, 0.2, 0.2, root);
-    const s = sign('BOWLING', 1.3, 0.35, { bg: '#3d6fb8', fg: '#ffffff' }, root); s.position.set(bx, 2.6, ZB + 0.2); }
+    add(new THREE.SphereGeometry(0.17, 14, 10), colorMat('#3b2a6a'), bx + 1.1, 0.17, -0.3, root);
+    const s = sign('BOWLING', 1.3, 0.35, { bg: '#3d6fb8', fg: '#ffffff' }, root); s.position.set(bx, 2.4, ZB + 0.2); }
 
   // ---- bunker (Herr Kaiser seit 1984) ----
   const flames = [], train = new THREE.Group();
@@ -110,12 +112,12 @@ export default function untergrund(c) {
     for (let i = 0; i < 4; i++) { const w = add(box(0.16, 0.1, 0.09), colorMat(i ? ['#3f9a5a', '#c7352f', '#f0bf3a'][i - 1] : '#26222a'), 0, 0.05, 0, train); w.userData.i = i; }
     add(new THREE.ConeGeometry(0.15, 0.3, 10), M.green, kx - 1.6, 0.97, -1.2, root);
     const helm = add(new THREE.SphereGeometry(0.2, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.yellow, kx + 1.6, 0.95, -3.2, root);
-    const s = sign('SEIT 1984', 1.2, 0.35, { bg: '#e7d7b0' }, root); s.position.set(kx, 2.5, ZB + 0.2); }
+    const s = sign('SEIT 1984', 1.2, 0.35, { bg: '#e7d7b0' }, root); s.position.set(kx, 2.35, ZB + 0.2); }
 
   return {
     anchors: { center: [-1, 0.6], keller: [-13, -0.6], regal: [-12.6, -2.6], loch: [-10.8, -2.4], treppe: [-15.4, 0.2],
-      tunnel: [-7, -0.8], pumpe: [-4.9, -2.0], dynamo: [-8.5, -1.6], kino: [-1, -0.2], leinwand: [-1, -2.8],
-      imbiss: [5, -1.2], theke: [5, -1.5], bowling: [10.2, -0.6], lore: [4.0, -2.6], bunker: [16.6, -0.4], werkbank: [16.8, -2.4], bahn: [14.2, -0.3],
+      tunnel: [-7, -0.8], pumpe: [-5.6, -1.6], dynamo: [-8.5, -1.6], kino: [-1, -0.2], leinwand: [-1, -2.8],
+      imbiss: [5, -1.2], theke: [5, -1.5], bowling: [9.0, 0.0], lore: [-6.35, -2.2], bunker: [16.2, -0.4], werkbank: [16.8, -2.4], bahn: [14.6, -0.2],
       left: [-4, 0.6], right: [4, 0.6], front: [0, 2.6] },
     bounds: { x: [-15.8, 17.8], y: [0.45, 2.55], z: [-3.0, 9] },
     update(f) {
