@@ -17,7 +17,8 @@ export default function untergrund(c) {
   add(tbox(X1 - X0, 0.35, 14, 1.5), earth, (X0 + X1) / 2, H + 0.18, ZB + 6.8, root);   // Decke bis über die Kamera
   for (let x = X0 + 0.8; x < X1; x += 2.2) { add(tbox(0.22, 0.22, 6.2, 1), beamM, x, H - 0.1, ZB + 3.0, root); }
   // Seitenwände zwischen den Räumen (mit Durchgang)
-  for (const wx of [-10, -4, 2.2, 7.8, 12.6]) { add(tbox(0.5, H, 1.4, 1), earth, wx, H / 2, ZB + 0.7, root); add(tbox(0.5, 0.6, 1.6, 1), earth, wx, H - 0.3, ZB + 2.0, root); }
+  const WALLS = [-10, -4, 2.2, 7.8, 12.6];
+  for (const wx of WALLS) add(tbox(0.5, H, 1.4, 1), earth, wx, H / 2, ZB + 0.7, root);
   for (const wx of [X0, X1]) add(tbox(0.4, H + 0.4, 18, 1.5), earth, wx, (H + 0.4) / 2, 0, root);
   // Schienen + Lore entlang der Rückwand
   const RX0 = -9.7, RX1 = -4.3;   // Schienen nur im Tunnel
@@ -29,7 +30,7 @@ export default function untergrund(c) {
   add(new THREE.SphereGeometry(0.07, 8, 6), M.gold, 0.55, 0.95, 0.3, lore);
   // Glühbirnen-Kette (schwingt)
   const bulbs = [];
-  for (let x = X0 + 1.5; x < X1 - 1; x += 1.8) { const g = new THREE.Group(); g.position.set(x, H - 0.2, ZB + 2.0); root.add(g);
+  for (let x = X0 + 1.5; x < X1 - 1; x += 1.8) { if (WALLS.some((w) => Math.abs(w - x) < 0.6)) continue; const g = new THREE.Group(); g.position.set(x, H - 0.2, ZB + 2.0); root.add(g);
     add(box(0.015, 0.4, 0.015), M.black, 0, -0.2, 0, g); add(new THREE.SphereGeometry(0.09, 10, 8), M.lampOn, 0, -0.45, 0, g, { cast: false }); bulbs.push(g); }
 
   // ---- keller ----
@@ -65,6 +66,9 @@ export default function untergrund(c) {
   { const cx = -1;
     add(box(3.6, 2.0, 0.06), M.white, cx, 1.4, ZB + 0.12, root, { cast: false });
     screenMesh = add(box(3.4, 1.85, 0.02), new THREE.MeshBasicMaterial({ color: '#9cc4f0' }), cx, 1.4, ZB + 0.16, root, { cast: false });
+    const film = new THREE.Group(); film.position.set(cx, 1.4, ZB + 0.18); root.add(film);
+    add(new THREE.CircleGeometry(0.3, 20), new THREE.MeshBasicMaterial({ color: '#ffd84a' }), 0.9, 0.35, 0.01, film, { cast: false });
+    for (const [hx, hr, hc] of [[-0.85, 0.8, '#4f9a4a'], [0.4, 1.1, '#3f8a3e']]) { const hm = add(new THREE.CircleGeometry(hr, 24, 0, Math.PI), new THREE.MeshBasicMaterial({ color: hc }), hx, -0.92, 0.02 + hr * 0.001, film, { cast: false }); hm.scale.y = 0.55; }
     const k = sign('KINO', 1.0, 0.35, { bg: '#c7352f', fg: '#fff4c8' }, root); k.position.set(cx, 2.65, ZB + 0.2);
     for (const [sx, sz, col] of [[-2.1, -1.4, '#e8822e'], [-1.0, -1.0, '#3d6fb8'], [0.1, -1.4, '#7a4fa0'], [1.0, -0.8, '#3f9a5a']]) { const s = add(new THREE.SphereGeometry(0.42, 14, 10), colorMat(col), cx + sx, 0.3, sz, root); s.scale.set(1.1, 0.7, 1.0); }
     const proj = new THREE.Group(); proj.position.set(cx + 2.0, 0, 0.4); root.add(proj);
@@ -77,12 +81,12 @@ export default function untergrund(c) {
   { const ix = 5;
     add(tbox(3.0, 1.05, 0.8, 1), colorMat('#d9cbb0'), ix, 0.52, -2.2, root); add(box(3.1, 0.06, 0.9), M.iron, ix, 1.07, -2.2, root);
     const s = sign('IMBISS UNTER NULL', 2.6, 0.5, { bg: '#f0bf3a' }, root); s.position.set(ix, 2.45, ZB + 0.2);
-    add(tbox(2.4, 1.0, 0.6, 1), M.iron, ix + 0.6, 0.5, -3.55, root);   // Grill-Theke hinten
-    spit = new THREE.Group(); spit.position.set(ix + 0.8, 1.0, -3.5); root.add(spit);
+    add(tbox(3.0, 1.0, 0.6, 1), M.iron, ix, 0.5, -3.55, root);   // Grill-Theke hinten
+    spit = new THREE.Group(); spit.position.set(ix + 0.5, 1.0, -3.5); root.add(spit);
     add(new THREE.CylinderGeometry(0.2, 0.2, 0.04, 12), M.iron, 0, 0.02, 0, spit);
     add(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 6), M.iron, 0, 0.55, 0, spit);
     const meat = add(new THREE.CylinderGeometry(0.16, 0.24, 0.7, 10), colorMat('#9a5a2e'), 0, 0.5, 0, spit); for (let i = 0; i < 5; i++) add(box(0.05, 0.7, 0.05), colorMat('#6e3d1c'), Math.cos(i) * 0.2, 0.5, Math.sin(i) * 0.2, spit);
-    add(tbox(0.6, 0.8, 0.12, 1), colorMat('#c94b2a'), ix + 1.5, 1.4, -3.75, root);      // Grill-Rückwand (glüht)
+    add(tbox(0.6, 0.8, 0.12, 1), colorMat('#c94b2a'), ix + 1.15, 1.4, -3.75, root);      // Grill-Rückwand (glüht)
     add(new THREE.CylinderGeometry(0.15, 0.15, 2.0, 10), M.iron, ix - 1.2, 2.1, -3.7, root);   // Lüftungsrohr
     const menu = sign('DÖNER 4,50\nAYRAN 1,50', 1.0, 0.7, { bg: '#26222a', fg: '#f6f1e2' }, root); menu.position.set(ix - 0.6, 1.9, ZB + 0.2); }
 
@@ -103,8 +107,8 @@ export default function untergrund(c) {
     const bench = new THREE.Group(); bench.position.set(kx + 1.0, 0, -3.3); root.add(bench);
     add(tbox(2.2, 0.08, 0.7, 1), M.wood, 0, 0.9, 0, bench); for (const sx of [-1, 1]) add(box(0.08, 0.9, 0.6), M.woodDark, sx, 0.45, 0, bench);
     for (let i = 0; i < 4; i++) add(box(0.05, 0.25 + r() * 0.1, 0.05), M.iron, -0.8 + i * 0.25, 1.1, -0.2, bench);
-    for (const [x, z] of [[kx - 1.6, -3.6], [kx + 0.1, -3.7], [kx + 2.1, -3.0]]) { add(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 8), M.white, x, 1.07, z, root);
-      const fl = add(new THREE.SphereGeometry(0.05, 6, 5), M.lampOn, x, 1.27, z, root, { cast: false }); fl.scale.y = 1.8; flames.push(fl); }
+    for (const [x, z, y] of [[kx + 0.15, -3.3, 0.94], [kx + 1.9, -3.4, 0.94], [kx - 1.7, -1.1, 0.82]]) { add(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 8), M.white, x, y + 0.15, z, root);
+      const fl = add(new THREE.SphereGeometry(0.05, 6, 5), M.lampOn, x, y + 0.36, z, root, { cast: false }); fl.scale.y = 1.8; flames.push(fl); }
     // Tisch mit Modelleisenbahn (Kreis)
     add(tbox(2.4, 0.08, 1.6, 1), M.wood, kx - 0.8, 0.78, -1.6, root); for (const sx of [-1.1, 1.1]) for (const sz of [-0.7, 0.7]) add(box(0.07, 0.76, 0.07), M.woodDark, kx - 0.8 + sx, 0.38, -1.6 + sz, root);
     add(new THREE.TorusGeometry(0.6, 0.02, 4, 40), M.iron, kx - 0.8, 0.83, -1.6, root).rotation.x = Math.PI / 2;
