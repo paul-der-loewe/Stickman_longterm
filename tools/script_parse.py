@@ -3,6 +3,7 @@
 Format von script.txt:
   Normale Zeilen spricht der Erzähler.
   [Figurname]: Kurzer Satz.     <- diese Zeile spricht die Figur (Name = cast-ID oder cast.name)
+  Zeilen, die mit # beginnen, sind Notizen (Kapitel-Überschriften) und werden nicht gesprochen.
   Audio-Tags wie [short pause] oder [laughs] dürfen überall stehen. Ein Tag mit Doppelpunkt
   direkt am Zeilenanfang ist immer ein Sprecher.
 """
@@ -27,7 +28,7 @@ def segments(text, cast=None, max_chars=2500):
     out = []
     for line in text.splitlines():
         line = line.strip()
-        if not line: continue
+        if not line or line.startswith("#"): continue
         m = SPEAKER.match(line)
         if m:
             who = m.group(1).strip().lower()
