@@ -15,15 +15,16 @@ export default function untergrund(c) {
   // Rückwand und Decke (Decke nur über dem hinteren Teil)
   add(tbox(X1 - X0, H + 0.4, 0.4, 1.5), earth, (X0 + X1) / 2, (H + 0.4) / 2, ZB - 0.2, root);
   add(tbox(X1 - X0, 0.35, 14, 1.5), earth, (X0 + X1) / 2, H + 0.18, ZB + 6.8, root);   // Decke bis über die Kamera
-  for (let x = X0 + 0.8; x < X1; x += 2.2) { add(tbox(0.22, 0.22, 6.2, 1), beamM, x, H - 0.1, ZB + 3.0, root); }
+  for (let x = X0 + 0.8; x < X1; x += 2.2) { if (x < -15) continue; add(tbox(0.22, 0.22, 6.2, 1), beamM, x, H - 0.1, ZB + 3.0, root); }
   // Seitenwände zwischen den Räumen (mit Durchgang)
   const WALLS = [-10, -4, 2.2, 7.8, 12.6];
   for (const wx of WALLS) add(tbox(0.5, H, 1.4, 1), earth, wx, H / 2, ZB + 0.7, root);
   for (const wx of [X0, X1]) add(tbox(0.4, H + 0.4, 18, 1.5), earth, wx, (H + 0.4) / 2, 0, root);
   // Schienen + Lore entlang der Rückwand
-  const RX0 = -9.7, RX1 = -4.3;   // Schienen nur im Tunnel
+  const RX0 = -9.3, RX1 = -4.75;   // Schienen nur im Tunnel, mit Prellböcken an beiden Enden
   for (const rz of [ZB + 0.6, ZB + 1.1]) add(box(RX1 - RX0, 0.05, 0.05), M.iron, (RX0 + RX1) / 2, 0.08, rz, root);
   for (let x = RX0 + 0.2; x < RX1; x += 0.6) add(box(0.12, 0.05, 0.9), M.woodDark, x, 0.03, ZB + 0.85, root);
+  for (const [bx, sgn] of [[RX0, 1], [RX1, -1]]) { add(tbox(0.25, 0.45, 0.9, 1), M.woodDark, bx - sgn * 0.05, 0.22, ZB + 0.85, root); add(box(0.08, 0.12, 0.7), M.red, bx + sgn * 0.1, 0.35, ZB + 0.85, root); }
   const lore = new THREE.Group(); lore.position.set(-6.35, 0, ZB + 0.85); root.add(lore);
   add(tbox(1.2, 0.6, 0.8, 1), colorMat('#7a8a94'), 0, 0.55, 0, lore); add(box(1.25, 0.08, 0.85), M.iron, 0, 0.88, 0, lore);
   for (const wx of [-0.4, 0.4]) for (const wz of [-0.25, 0.25]) add(new THREE.CylinderGeometry(0.13, 0.13, 0.06, 12), M.black, wx, 0.15, wz, lore).rotation.x = Math.PI / 2;
@@ -34,7 +35,7 @@ export default function untergrund(c) {
     add(box(0.015, 0.4, 0.015), M.black, 0, -0.2, 0, g); add(new THREE.SphereGeometry(0.09, 10, 8), M.lampOn, 0, -0.45, 0, g, { cast: false }); bulbs.push(g); }
 
   // ---- keller ----
-  { const kx = -13; ground(6.5, 6, colorMat('#a59d8f'), 1, root, kx, 0.02, -1.2);
+  { const kx = -13; ground(6.5, 10, colorMat('#a59d8f'), 1, root, kx, 0.02, 0.8);
     add(tbox(6.5, H, 0.2, 2), M.plaster3, kx, H / 2, ZB + 0.1, root);       // verputzte Kellerwand
     add(box(1.4, 1.7, 0.25), colorMat('#2a1f18'), kx + 2.2, 0.85, ZB + 0.2, root, { cast: false });   // das Loch
     add(tbox(1.6, 0.25, 0.3, 1), lehm, kx + 2.2, 1.75, ZB + 0.25, root);
@@ -45,21 +46,37 @@ export default function untergrund(c) {
     const sack = sign('KARTOFFELN', 0.9, 0.25, { bg: '#e7d7b0' }, reg); sack.position.set(0, 1.95, 0.26);
     const kessel = new THREE.Group(); kessel.position.set(kx - 2.2, 0, ZB + 0.7); root.add(kessel);
     add(new THREE.CylinderGeometry(0.45, 0.45, 1.5, 16), colorMat('#b84a2c'), 0, 0.75, 0, kessel); add(new THREE.CylinderGeometry(0.08, 0.08, 1.6, 8), M.iron, 0.2, 2.2, 0, kessel);
-    for (let i = 0; i < 6; i++) { const top = 0.3 + i * 0.3; add(tbox(1.0, top, 0.36, 1), colorMat('#8f8a80'), kx - 2.6, top / 2, 0.2 - i * 0.36, root); }   // Treppe (massiv)
+    const stx = kx - 2.6, stone = colorMat('#8f8a80');      // Treppe hoch ins Haus: 9 Stufen bis zur Luke in der Decke
+    for (let i = 0; i < 9; i++) { const top = 0.31 * (i + 1); add(tbox(1.0, top, 0.32, 1), stone, stx, top / 2, 0.6 - i * 0.32, root); }
+    const hatch = add(new THREE.PlaneGeometry(1.1, 1.9), new THREE.MeshBasicMaterial({ color: '#fff1c8', side: THREE.DoubleSide }), stx, H - 0.005, -1.45, root, { cast: false }); hatch.rotation.x = Math.PI / 2;
+    for (const [w, d, x, z] of [[1.3, 0.1, stx, -0.45], [1.3, 0.1, stx, -2.45], [0.1, 2.1, stx - 0.6, -1.45], [0.1, 2.1, stx + 0.6, -1.45]]) add(box(w, 0.12, d), M.woodDark, x, H - 0.06, z, root);
+    const lid = add(tbox(1.1, 0.06, 1.0, 1), M.plank, stx + 0.62, H - 0.5, -1.45, root); lid.rotation.z = 1.35;   // aufgeklappte Lukenklappe
+    for (let i = 0; i < 3; i++) add(box(0.05, 0.9, 0.05), M.iron, stx + 0.48, 0.31 * (i * 3 + 1) + 0.45, 0.6 - i * 3 * 0.32, root);
+    const rail = add(box(0.05, 0.05, 2.15), M.iron, stx + 0.48, 1.55, -0.04, root); rail.rotation.x = Math.atan2(0.31 * 6, 0.32 * 6);
     const sh = add(box(0.05, 1.6, 0.05), M.woodDark, kx + 3.0, 0.8, ZB + 0.6, root); sh.rotation.z = 0.25;         // Schaufel an der Wand
     add(box(0.25, 0.35, 0.03), M.iron, kx + 2.8, 0.18, ZB + 0.6, root); }
 
   // ---- tunnel ----
   const pumpParts = [];
-  { const tx = -7; for (let x = tx - 2.6; x <= tx + 2.6; x += 1.3) { add(tbox(0.18, 2.4, 0.18, 1), beamM, x, 1.2, ZB + 0.27, root);
-      add(tbox(0.2, 0.2, 3.0, 1), beamM, x, 2.45, ZB + 1.6, root); }
+  { const tx = -7; for (let x = tx - 2.6; x <= tx + 2.6; x += 1.3) add(tbox(0.18, H, 0.18, 1), beamM, x, H / 2, ZB + 0.27, root);
+    add(tbox(5.6, 0.22, 0.24, 1), beamM, tx, 2.5, ZB + 0.27, root);   // Kappbalken auf den Pfosten
+    for (let x = tx - 1.95; x <= tx + 2; x += 1.3) { const br = add(box(0.1, 0.7, 0.1), beamM, x, 2.2, ZB + 0.3, root); br.rotation.z = 0.9; }
     for (const [px, pz, pr] of [[0.9, -1.9, 0.55], [1.4, -1.6, 0.45], [0.6, -1.5, 0.35]]) { const pd = add(new THREE.CylinderGeometry(pr, pr, 0.01, 20), colorMat('#4a6a80'), tx + px, 0.012, pz, root, { cast: false }); pd.scale.z = 0.55; }
     const pump = new THREE.Group(); pump.position.set(tx + 2.3, 0, -2.2); root.add(pump);
     add(tbox(0.5, 0.6, 0.5, 1), M.red, 0, 0.3, 0, pump); const hose = add(new THREE.TorusGeometry(0.4, 0.05, 6, 16, Math.PI), M.black, -0.5, 0.4, 0, pump); pumpParts.push(pump);
     const bike = new THREE.Group(); bike.position.set(tx - 1.5, 0, -2.4); root.add(bike);     // Fahrrad-Dynamo
-    for (const wx of [-0.5, 0.5]) { const w = add(new THREE.TorusGeometry(0.32, 0.04, 6, 20), M.black, wx, 0.36, 0, bike); pumpParts.push(w); }
-    add(box(1.0, 0.05, 0.05), M.red, 0, 0.6, 0, bike); add(box(0.05, 0.5, 0.05), M.red, 0.2, 0.62, 0, bike); add(box(0.25, 0.05, 0.12), M.black, 0.2, 0.9, 0, bike);
-    add(box(0.05, 1.2, 0.05), M.black, -0.7, 1.2, 0, bike).rotation.z = 0.6; }
+    const tube = (a, b, mat, rad = 0.025) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+      const t = add(new THREE.CylinderGeometry(rad, rad, L, 8), mat, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0, bike); t.rotation.z = Math.atan2(dx, dy) * -1; return t; };
+    const RH = [-0.52, 0.36], FH = [0.52, 0.36], BB = [-0.05, 0.36], SEAT = [-0.2, 0.86], HEAD = [0.38, 0.84];
+    for (const hub of [RH, FH]) { const w = new THREE.Group(); w.position.set(hub[0], hub[1], 0); bike.add(w);
+      add(new THREE.TorusGeometry(0.32, 0.035, 6, 24), M.black, 0, 0, 0, w); for (let k = 0; k < 3; k++) add(box(0.6, 0.012, 0.012), M.iron, 0, 0, 0, w).rotation.z = k * Math.PI / 3; pumpParts.push(w); }
+    for (const [a, b] of [[SEAT, HEAD], [HEAD, BB], [BB, SEAT], [BB, RH], [SEAT, RH]]) tube(a, b, M.red);
+    tube(HEAD, FH, M.iron); tube(SEAT, [-0.24, 0.96], M.iron); add(box(0.26, 0.05, 0.12), M.black, -0.26, 0.98, 0, bike);
+    tube(HEAD, [0.34, 1.02], M.iron); add(box(0.04, 0.04, 0.45), M.black, 0.34, 1.02, 0, bike);
+    add(box(0.05, 0.22, 0.05), M.iron, BB[0], BB[1], 0.06, bike).rotation.z = 0.5; add(box(0.12, 0.03, 0.08), M.black, BB[0] + 0.05, BB[1] - 0.1, 0.1, bike);
+    for (const sz of [-0.15, 0.15]) tube([-0.52, 0.36], [-0.62, 0.0], M.iron).position.z = sz;   // Ständer am Hinterrad
+    add(new THREE.CylinderGeometry(0.04, 0.04, 0.12, 8), M.gold, -0.6, 0.66, 0.05, bike);   // Dynamo am Hinterrad
+    const cab = add(box(0.02, 0.02, 1.5), M.black, -0.6, 0.7, -0.75, bike); cab.rotation.x = -0.35; }
 
   // ---- kino ----
   let screenMesh;

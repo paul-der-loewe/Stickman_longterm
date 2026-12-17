@@ -1,5 +1,5 @@
 // Set "reihenhaus": Reihenhauszeile (Nr. 15, 17, 19, 21) mit Vorgärten, Hecke zwischen 17 und 19, Mülltonnen,
-// Bollerwagen, Schuppen, Tulpenbeete, Briefkästen, Straße mit Gehweg, Laterne, Straßenschild "LINDENSTRASSE".
+// Bollerwagen, Tulpenbeete, Briefkästen, Straße mit Gehweg, Laterne, Straßenschild "LINDENSTRASSE".
 // Koordinaten: Häuser stehen hinten (z ≈ -7), Vorgärten z -4..-1, Gehweg z ~0, Straße z 1..6. Kamera von +z.
 export default function reihenhaus(c) {
   const { THREE, root, add, box, tbox, ground, M, colorMat, sign, rng } = c;
@@ -60,14 +60,12 @@ export default function reihenhaus(c) {
   for (let i = 0; i < 9; i++) for (const yy of [0.45, 0.85]) { const b = add(new THREE.SphereGeometry(0.42 - yy * 0.12, 10, 8), (i + (yy > 0.5)) % 2 ? M.leaf2 : M.leaf, (r() - 0.5) * 0.12, yy + r() * 0.08, -3.75 + i * 0.36, root); b.scale.set(0.9, 0.85, 1); }
   for (const fx of [-6, 6]) for (let z = -3.8; z <= -0.9; z += 0.3) add(box(0.06, 0.8, 0.06), M.white, fx, 0.4, z, root);
   for (const fx of [-6, 6]) add(box(0.05, 0.06, 3.0), M.white, fx, 0.7, -2.35, root);
-  // Mülltonnen, Bollerwagen, Schuppen, Gartenzwerg
+  // Mülltonnen, Bollerwagen, Gartenzwerg
   for (const [x, col] of [[-5.5, '#2a2a30'], [-4.85, '#3d6fb8'], [5.3, '#6b4a2a']]) { const t = new THREE.Group(); t.position.set(x, 0, -1.0); root.add(t);
     add(tbox(0.55, 1.0, 0.6, 1), colorMat(col), 0, 0.5, 0, t); add(box(0.6, 0.08, 0.66), colorMat(col), 0, 1.04, 0, t); }
   const wagon = new THREE.Group(); wagon.position.set(-5.0, 0, -2.9); root.add(wagon);
   add(tbox(1.1, 0.35, 0.6, 1), M.red, 0, 0.42, 0, wagon); for (const wx of [-0.38, 0.38]) for (const wz of [-0.32, 0.32]) add(new THREE.CylinderGeometry(0.15, 0.15, 0.06, 12), M.black, wx, 0.15, wz, wagon).rotation.x = Math.PI / 2;
   add(box(0.05, 0.05, 0.9), M.black, 0.75, 0.55, 0, wagon).rotation.y = Math.PI / 2;
-  const shed = new THREE.Group(); shed.position.set(-7.4, 0, -3.4); root.add(shed);
-  add(tbox(1.6, 2.0, 1.4, 1), M.plank, 0, 1.0, 0, shed); add(box(1.8, 0.1, 1.6), M.woodDark, 0, 2.05, 0, shed);
   const gnome = new THREE.Group(); gnome.position.set(4.2, 0.03, -2.0); root.add(gnome);
   add(new THREE.ConeGeometry(0.16, 0.3, 10), M.blue, 0, 0.15, 0, gnome); add(new THREE.SphereGeometry(0.1, 8, 6), M.skin, 0, 0.36, 0, gnome); add(new THREE.ConeGeometry(0.1, 0.25, 10), M.red, 0, 0.55, 0, gnome);
   // Laterne, Straßenschild, Bäume auf der anderen Straßenseite
