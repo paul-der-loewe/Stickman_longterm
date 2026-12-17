@@ -73,5 +73,9 @@ Gezeichnet mit `engine/characters/rick.js`. Felder:
 |---|---|---|
 | `street` | `center`, `left`, `right`, `far`, `shop`, `bank`, `stall`, `bench`, `crates`, `front` | Rauch, Vögel, Bäume im Wind, Fahne |
 | `office` | `center`, `desk`, `behindDesk`, `left`, `right`, `door`, `window`, `cooler`, `shelf`, `front` | Ventilator, Uhr, Bildschirm, Wasserspender, Staub im Licht |
+| `reihenhaus` | `center`, `ben`, `benDoor`, `benGarden`, `kaiser`, `kaiserDoor`, `kaiserGarden`, `hedge`, `tonne`, `wagon`, `gully`, `street`, `left`, `right`, `front` | Tulpen im Wind, Vögel, Schornsteinrauch, Laterne |
+| `untergrund` | `keller`, `regal`, `loch`, `treppe`, `tunnel`, `pumpe`, `dynamo`, `kino`, `leinwand`, `imbiss`, `theke`, `lore`, `bowling`, `bunker`, `werkbank`, `bahn`, `center`, `left`, `right`, `front` | schwingende Glühbirnen, Dönerspieß, Kino-Leinwand flackert, Kerzen, Modelleisenbahn fährt |
+
+Licht im `untergrund` immer `interior`. Die Räume liegen nebeneinander entlang x (Keller links, Bunker rechts); ein Shot sollte auf einen Raum zielen.
 
 Neue Sets: `engine/web/sets/<name>.js` anlegen und in `sets/index.js` eintragen. Ein Set liefert `anchors`, `bounds` (Kamera-Grenzen) und `update(f)` für die Umgebungsbewegung.
