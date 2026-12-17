@@ -1,0 +1,2200 @@
+{
+ "duration": 610.272653,
+ "frames30": 18308,
+ "words": 1352,
+ "wps": 2.22,
+ "speakers": [
+  "ben",
+  "erzaehler",
+  "kaiser",
+  "mia",
+  "murat",
+  "wendt"
+ ],
+ "phrases": [
+  {
+   "text": "Unter deinem Reihenhaus liegt eine ganze Stadt.",
+   "sp": "erzaehler",
+   "s": 0.0,
+   "e": 2.44,
+   "w0": 0,
+   "w1": 6
+  },
+  {
+   "text": "Mit Kino, Imbiss und eigener U-Bahn.",
+   "sp": "erzaehler",
+   "s": 2.51,
+   "e": 5.4,
+   "w0": 7,
+   "w1": 12
+  },
+  {
+   "text": "Und niemand in deiner Straße weiß davon.",
+   "sp": "erzaehler",
+   "s": 5.51,
+   "e": 8.68,
+   "w0": 13,
+   "w1": 19
+  },
+  {
+   "text": "Noch nicht.",
+   "sp": "erzaehler",
+   "s": 9.667,
+   "e": 10.64,
+   "w0": 20,
+   "w1": 21
+  },
+  {
+   "text": "Aber fangen wir vorne an.",
+   "sp": "erzaehler",
+   "s": 10.736,
+   "e": 12.4,
+   "w0": 22,
+   "w1": 26
+  },
+  {
+   "text": "Du wohnst in der Lindenstraße, Hausnummer siebzehn.",
+   "sp": "erzaehler",
+   "s": 12.507,
+   "e": 15.64,
+   "w0": 27,
+   "w1": 33
+  },
+  {
+   "text": "Zweiundsechzig Quadratmeter, vier Leute, ein Bad.",
+   "sp": "erzaehler",
+   "s": 15.82,
+   "e": 19.8,
+   "w0": 34,
+   "w1": 39
+  },
+  {
+   "text": "Dein Zimmer ist so klein, dass du die Tür nur aufkriegst,",
+   "sp": "erzaehler",
+   "s": 19.947,
+   "e": 23.12,
+   "w0": 40,
+   "w1": 50
+  },
+  {
+   "text": "wenn du vorher ins Bett springst.",
+   "sp": "erzaehler",
+   "s": 23.152,
+   "e": 24.72,
+   "w0": 51,
+   "w1": 56
+  },
+  {
+   "text": "Ben!",
+   "sp": "mia",
+   "s": 25.07,
+   "e": 25.63,
+   "w0": 57,
+   "w1": 57
+  },
+  {
+   "text": "Du hast schon wieder meinen Schreibtisch mit deinen Socken zugestellt!",
+   "sp": "mia",
+   "s": 25.817,
+   "e": 29.63,
+   "w0": 58,
+   "w1": 67
+  },
+  {
+   "text": "Das ist Mia, deine kleine Schwester.",
+   "sp": "erzaehler",
+   "s": 29.98,
+   "e": 31.86,
+   "w0": 68,
+   "w1": 73
+  },
+  {
+   "text": "Sie hat das größere Zimmer.",
+   "sp": "erzaehler",
+   "s": 31.93,
+   "e": 33.26,
+   "w0": 74,
+   "w1": 78
+  },
+  {
+   "text": "Sie ist acht.",
+   "sp": "erzaehler",
+   "s": 33.36,
+   "e": 34.66,
+   "w0": 79,
+   "w1": 81
+  },
+  {
+   "text": "Nebenan wohnt Herr Kaiser.",
+   "sp": "erzaehler",
+   "s": 34.79,
+   "e": 36.66,
+   "w0": 82,
+   "w1": 85
+  },
+  {
+   "text": "Herr Kaiser misst jeden Samstag mit dem Zollstock nach,",
+   "sp": "erzaehler",
+   "s": 36.716,
+   "e": 39.9,
+   "w0": 86,
+   "w1": 94
+  },
+  {
+   "text": "ob deine Hecke einen Zentimeter zu weit in seinen Garten wächst.",
+   "sp": "erzaehler",
+   "s": 39.953,
+   "e": 42.86,
+   "w0": 95,
+   "w1": 105
+  },
+  {
+   "text": "Zwei Komma drei Zentimeter.",
+   "sp": "kaiser",
+   "s": 43.21,
+   "e": 44.97,
+   "w0": 106,
+   "w1": 109
+  },
+  {
+   "text": "Ich schreibe das auf.",
+   "sp": "kaiser",
+   "s": 45.17,
+   "e": 46.73,
+   "w0": 110,
+   "w1": 113
+  },
+  {
+   "text": "Und dann stehst du im Keller.",
+   "sp": "erzaehler",
+   "s": 47.08,
+   "e": 48.68,
+   "w0": 114,
+   "w1": 119
+  },
+  {
+   "text": "Neun Quadratmeter.",
+   "sp": "erzaehler",
+   "s": 48.813,
+   "e": 50.36,
+   "w0": 120,
+   "w1": 121
+  },
+  {
+   "text": "Ein Kartoffelregal, ein alter Heizkessel und eine nackte Wand aus Lehm.",
+   "sp": "erzaehler",
+   "s": 50.46,
+   "e": 55.001,
+   "w0": 122,
+   "w1": 132
+  },
+  {
+   "text": "Du klopfst dagegen.",
+   "sp": "erzaehler",
+   "s": 55.293,
+   "e": 56.84,
+   "w0": 133,
+   "w1": 135
+  },
+  {
+   "text": "Es klingt hohl.",
+   "sp": "erzaehler",
+   "s": 57.16,
+   "e": 58.52,
+   "w0": 136,
+   "w1": 138
+  },
+  {
+   "text": "Und du denkst:",
+   "sp": "erzaehler",
+   "s": 59.705,
+   "e": 60.36,
+   "w0": 139,
+   "w1": 141
+  },
+  {
+   "text": "Wenn oben kein Platz ist, dann eben unten.",
+   "sp": "erzaehler",
+   "s": 60.488,
+   "e": 63.88,
+   "w0": 142,
+   "w1": 149
+  },
+  {
+   "text": "Neun Quadratmeter.",
+   "sp": "ben",
+   "s": 64.23,
+   "e": 65.67,
+   "w0": 150,
+   "w1": 151
+  },
+  {
+   "text": "Ich brauche mehr.",
+   "sp": "ben",
+   "s": 65.85,
+   "e": 67.71,
+   "w0": 152,
+   "w1": 154
+  },
+  {
+   "text": "Viel mehr.",
+   "sp": "ben",
+   "s": 67.883,
+   "e": 68.87,
+   "w0": 155,
+   "w1": 156
+  },
+  {
+   "text": "Du holst die Schaufel aus dem Schuppen.",
+   "sp": "erzaehler",
+   "s": 69.22,
+   "e": 71.06,
+   "w0": 157,
+   "w1": 163
+  },
+  {
+   "text": "Du schiebst das Kartoffelregal zur Seite.",
+   "sp": "erzaehler",
+   "s": 71.167,
+   "e": 73.38,
+   "w0": 164,
+   "w1": 169
+  },
+  {
+   "text": "Und du gräbst den ersten Meter.",
+   "sp": "erzaehler",
+   "s": 73.52,
+   "e": 75.74,
+   "w0": 170,
+   "w1": 175
+  },
+  {
+   "text": "Nach einer Stunde hast du ein Loch,",
+   "sp": "erzaehler",
+   "s": 75.828,
+   "e": 77.66,
+   "w0": 176,
+   "w1": 182
+  },
+  {
+   "text": "so groß wie eine Badewanne.",
+   "sp": "erzaehler",
+   "s": 77.727,
+   "e": 79.62,
+   "w0": 183,
+   "w1": 187
+  },
+  {
+   "text": "Und ein Problem, an das du nicht gedacht hast.",
+   "sp": "erzaehler",
+   "s": 79.74,
+   "e": 82.78,
+   "w0": 188,
+   "w1": 196
+  },
+  {
+   "text": "Wohin mit der ganzen Erde?",
+   "sp": "erzaehler",
+   "s": 83.0,
+   "e": 85.38,
+   "w0": 197,
+   "w1": 201
+  },
+  {
+   "text": "Ein Meter Tunnel sind ungefähr eineinhalb Tonnen Erde.",
+   "sp": "erzaehler",
+   "s": 85.58,
+   "e": 89.061,
+   "w0": 202,
+   "w1": 209
+  },
+  {
+   "text": "Du willst nicht einen Meter.",
+   "sp": "erzaehler",
+   "s": 89.327,
+   "e": 91.54,
+   "w0": 210,
+   "w1": 214
+  },
+  {
+   "text": "Du willst zehn.",
+   "sp": "erzaehler",
+   "s": 91.647,
+   "e": 93.18,
+   "w0": 215,
+   "w1": 217
+  },
+  {
+   "text": "Also rufst du den einzigen Menschen an,",
+   "sp": "erzaehler",
+   "s": 93.284,
+   "e": 95.58,
+   "w0": 218,
+   "w1": 224
+  },
+  {
+   "text": "der verrückt genug ist, mitzumachen.",
+   "sp": "erzaehler",
+   "s": 95.63,
+   "e": 97.62,
+   "w0": 225,
+   "w1": 229
+  },
+  {
+   "text": "Bruder, es ist elf Uhr nachts.",
+   "sp": "murat",
+   "s": 97.97,
+   "e": 99.49,
+   "w0": 230,
+   "w1": 235
+  },
+  {
+   "text": "Was willst du?",
+   "sp": "murat",
+   "s": 99.51,
+   "e": 100.37,
+   "w0": 236,
+   "w1": 238
+  },
+  {
+   "text": "Das ist Murat.",
+   "sp": "erzaehler",
+   "s": 100.72,
+   "e": 101.96,
+   "w0": 239,
+   "w1": 241
+  },
+  {
+   "text": "Murat hat zwei Dinge:",
+   "sp": "erzaehler",
+   "s": 102.07,
+   "e": 103.68,
+   "w0": 242,
+   "w1": 245
+  },
+  {
+   "text": "einen Bollerwagen und keine Fragen.",
+   "sp": "erzaehler",
+   "s": 103.733,
+   "e": 106.44,
+   "w0": 246,
+   "w1": 250
+  },
+  {
+   "text": "Zwanzig Minuten später steht er in deinem Keller und starrt in das Loch.",
+   "sp": "erzaehler",
+   "s": 106.613,
+   "e": 110.32,
+   "w0": 251,
+   "w1": 263
+  },
+  {
+   "text": "Okay.",
+   "sp": "murat",
+   "s": 111.71,
+   "e": 112.11,
+   "w0": 264,
+   "w1": 264
+  },
+  {
+   "text": "Das ist kein Keller mehr.",
+   "sp": "murat",
+   "s": 112.21,
+   "e": 113.39,
+   "w0": 265,
+   "w1": 269
+  },
+  {
+   "text": "Das ist ein Bergwerk.",
+   "sp": "murat",
+   "s": 113.45,
+   "e": 114.67,
+   "w0": 270,
+   "w1": 273
+  },
+  {
+   "text": "Kein Bergwerk.",
+   "sp": "ben",
+   "s": 115.02,
+   "e": 116.26,
+   "w0": 274,
+   "w1": 275
+  },
+  {
+   "text": "Eine Stadt.",
+   "sp": "ben",
+   "s": 116.316,
+   "e": 117.1,
+   "w0": 276,
+   "w1": 277
+  },
+  {
+   "text": "Ihr schmuggelt die Erde nachts raus.",
+   "sp": "erzaehler",
+   "s": 117.45,
+   "e": 119.33,
+   "w0": 278,
+   "w1": 283
+  },
+  {
+   "text": "In Rucksäcken, in Blumenkübeln, in einem Koffer mit Urlaubsaufkleber.",
+   "sp": "erzaehler",
+   "s": 119.423,
+   "e": 123.93,
+   "w0": 284,
+   "w1": 292
+  },
+  {
+   "text": "Um drei Uhr nachts fragt eine Nachbarin,",
+   "sp": "erzaehler",
+   "s": 124.197,
+   "e": 126.77,
+   "w0": 293,
+   "w1": 299
+  },
+  {
+   "text": "warum ihr einen Koffer voller Erde spazieren fahrt.",
+   "sp": "erzaehler",
+   "s": 126.84,
+   "e": 129.53,
+   "w0": 300,
+   "w1": 307
+  },
+  {
+   "text": "Wir ziehen um.",
+   "sp": "murat",
+   "s": 129.88,
+   "e": 131.04,
+   "w0": 308,
+   "w1": 310
+  },
+  {
+   "text": "Ganz langsam.",
+   "sp": "murat",
+   "s": 131.22,
+   "e": 132.28,
+   "w0": 311,
+   "w1": 312
+  },
+  {
+   "text": "Eine Woche lang verteilt ihr die Erde in jedem Beet der Straße.",
+   "sp": "erzaehler",
+   "s": 132.63,
+   "e": 135.91,
+   "w0": 313,
+   "w1": 324
+  },
+  {
+   "text": "Vierzehn Tonnen.",
+   "sp": "erzaehler",
+   "s": 135.95,
+   "e": 137.43,
+   "w0": 325,
+   "w1": 326
+  },
+  {
+   "text": "Die Tulpen in der Lindenstraße wachsen in diesem Frühling so hoch wie noch nie.",
+   "sp": "erzaehler",
+   "s": 137.47,
+   "e": 141.27,
+   "w0": 327,
+   "w1": 340
+  },
+  {
+   "text": "Und dann passiert es.",
+   "sp": "erzaehler",
+   "s": 141.55,
+   "e": 144.03,
+   "w0": 341,
+   "w1": 344
+  },
+  {
+   "text": "Herr Kaiser steht am Samstag in seinem Garten.",
+   "sp": "erzaehler",
+   "s": 144.134,
+   "e": 146.91,
+   "w0": 345,
+   "w1": 352
+  },
+  {
+   "text": "Mit dem Zollstock.",
+   "sp": "erzaehler",
+   "s": 146.98,
+   "e": 147.99,
+   "w0": 353,
+   "w1": 355
+  },
+  {
+   "text": "Und er misst nicht die Hecke.",
+   "sp": "erzaehler",
+   "s": 148.15,
+   "e": 150.23,
+   "w0": 356,
+   "w1": 361
+  },
+  {
+   "text": "Er misst den Rasen.",
+   "sp": "erzaehler",
+   "s": 150.337,
+   "e": 151.59,
+   "w0": 362,
+   "w1": 365
+  },
+  {
+   "text": "Der Boden ist drei Zentimeter höher als letzte Woche.",
+   "sp": "kaiser",
+   "s": 151.94,
+   "e": 155.14,
+   "w0": 366,
+   "w1": 374
+  },
+  {
+   "text": "Das gibt es nicht.",
+   "sp": "kaiser",
+   "s": 155.36,
+   "e": 156.82,
+   "w0": 375,
+   "w1": 378
+  },
+  {
+   "text": "Du winkst freundlich rüber.",
+   "sp": "erzaehler",
+   "s": 157.57,
+   "e": 159.33,
+   "w0": 379,
+   "w1": 382
+  },
+  {
+   "text": "Murat versteckt den Bollerwagen hinter der Mülltonne.",
+   "sp": "erzaehler",
+   "s": 159.47,
+   "e": 162.13,
+   "w0": 383,
+   "w1": 389
+  },
+  {
+   "text": "Herr Kaiser schreibt etwas in sein Notizbuch.",
+   "sp": "erzaehler",
+   "s": 162.258,
+   "e": 165.97,
+   "w0": 390,
+   "w1": 396
+  },
+  {
+   "text": "Und zum ersten Mal unterstreicht er es zweimal.",
+   "sp": "erzaehler",
+   "s": 166.915,
+   "e": 170.61,
+   "w0": 397,
+   "w1": 404
+  },
+  {
+   "text": "Nach drei Wochen ist der Tunnel zwölf Meter lang.",
+   "sp": "erzaehler",
+   "s": 170.77,
+   "e": 174.13,
+   "w0": 405,
+   "w1": 413
+  },
+  {
+   "text": "Und am Ende gräbst du einen Raum.",
+   "sp": "erzaehler",
+   "s": 174.23,
+   "e": 176.61,
+   "w0": 414,
+   "w1": 420
+  },
+  {
+   "text": "Vier mal fünf Meter.",
+   "sp": "erzaehler",
+   "s": 176.73,
+   "e": 178.53,
+   "w0": 421,
+   "w1": 424
+  },
+  {
+   "text": "Zwanzig Quadratmeter.",
+   "sp": "erzaehler",
+   "s": 178.663,
+   "e": 180.57,
+   "w0": 425,
+   "w1": 426
+  },
+  {
+   "text": "Das ist mehr als dein Zimmer.",
+   "sp": "erzaehler",
+   "s": 180.7,
+   "e": 182.69,
+   "w0": 427,
+   "w1": 432
+  },
+  {
+   "text": "Das ist mehr als Mias Zimmer.",
+   "sp": "erzaehler",
+   "s": 182.77,
+   "e": 185.45,
+   "w0": 433,
+   "w1": 438
+  },
+  {
+   "text": "Du stützt die Decke mit alten Balken vom Sperrmüll.",
+   "sp": "erzaehler",
+   "s": 185.677,
+   "e": 189.17,
+   "w0": 439,
+   "w1": 447
+  },
+  {
+   "text": "Für Strom baut Murat einen Fahrrad-Dynamo.",
+   "sp": "erzaehler",
+   "s": 189.27,
+   "e": 192.57,
+   "w0": 448,
+   "w1": 453
+  },
+  {
+   "text": "Wer Licht will, muss strampeln.",
+   "sp": "erzaehler",
+   "s": 192.66,
+   "e": 195.01,
+   "w0": 454,
+   "w1": 458
+  },
+  {
+   "text": "Und dann baut ihr das Wichtigste:",
+   "sp": "erzaehler",
+   "s": 195.13,
+   "e": 197.65,
+   "w0": 459,
+   "w1": 464
+  },
+  {
+   "text": "ein Kino.",
+   "sp": "erzaehler",
+   "s": 197.75,
+   "e": 199.21,
+   "w0": 465,
+   "w1": 466
+  },
+  {
+   "text": "Ein Beamer, drei Sitzsäcke und ein Popcorn-Topf.",
+   "sp": "erzaehler",
+   "s": 199.36,
+   "e": 203.41,
+   "w0": 467,
+   "w1": 473
+  },
+  {
+   "text": "Die erste Vorstellung läuft am Freitag.",
+   "sp": "erzaehler",
+   "s": 203.55,
+   "e": 205.97,
+   "w0": 474,
+   "w1": 479
+  },
+  {
+   "text": "Der Film ist so laut, dass oben im Keller die Kartoffeln im Regal zittern.",
+   "sp": "erzaehler",
+   "s": 206.13,
+   "e": 211.33,
+   "w0": 480,
+   "w1": 493
+  },
+  {
+   "text": "Genau in dem Moment steht Mia hinter dir.",
+   "sp": "erzaehler",
+   "s": 211.45,
+   "e": 214.29,
+   "w0": 494,
+   "w1": 501
+  },
+  {
+   "text": "Mit Taschenlampe.",
+   "sp": "erzaehler",
+   "s": 214.35,
+   "e": 215.61,
+   "w0": 502,
+   "w1": 503
+  },
+  {
+   "text": "Im Schlafanzug.",
+   "sp": "erzaehler",
+   "s": 215.703,
+   "e": 216.77,
+   "w0": 504,
+   "w1": 505
+  },
+  {
+   "text": "Ich sage Mama nichts.",
+   "sp": "mia",
+   "s": 217.12,
+   "e": 219.56,
+   "w0": 506,
+   "w1": 509
+  },
+  {
+   "text": "Für zehn Euro die Woche.",
+   "sp": "mia",
+   "s": 220.69,
+   "e": 222.56,
+   "w0": 510,
+   "w1": 514
+  },
+  {
+   "text": "Du verhandelst.",
+   "sp": "erzaehler",
+   "s": 222.91,
+   "e": 223.95,
+   "w0": 515,
+   "w1": 516
+  },
+  {
+   "text": "Ihr einigt euch auf acht Euro und den besten Sitzsack.",
+   "sp": "erzaehler",
+   "s": 224.03,
+   "e": 227.95,
+   "w0": 517,
+   "w1": 526
+  },
+  {
+   "text": "Mia wird eure erste Bewohnerin.",
+   "sp": "erzaehler",
+   "s": 228.13,
+   "e": 230.51,
+   "w0": 527,
+   "w1": 531
+  },
+  {
+   "text": "Am nächsten Tag bringt sie zwei Freundinnen mit.",
+   "sp": "erzaehler",
+   "s": 230.617,
+   "e": 233.11,
+   "w0": 532,
+   "w1": 539
+  },
+  {
+   "text": "Am Tag danach fünf.",
+   "sp": "erzaehler",
+   "s": 233.203,
+   "e": 235.07,
+   "w0": 540,
+   "w1": 543
+  },
+  {
+   "text": "Und dann, in vier Metern Tiefe, stößt deine Schaufel auf etwas Nasses.",
+   "sp": "erzaehler",
+   "s": 235.19,
+   "e": 239.79,
+   "w0": 544,
+   "w1": 555
+  },
+  {
+   "text": "Wasser.",
+   "sp": "erzaehler",
+   "s": 239.95,
+   "e": 241.47,
+   "w0": 556,
+   "w1": 556
+  },
+  {
+   "text": "Grundwasser.",
+   "sp": "erzaehler",
+   "s": 241.563,
+   "e": 242.91,
+   "w0": 557,
+   "w1": 557
+  },
+  {
+   "text": "Es sprudelt aus dem Boden wie aus einem kaputten Gartenschlauch.",
+   "sp": "erzaehler",
+   "s": 243.07,
+   "e": 247.15,
+   "w0": 558,
+   "w1": 567
+  },
+  {
+   "text": "Murat!",
+   "sp": "ben",
+   "s": 247.5,
+   "e": 248.06,
+   "w0": 568,
+   "w1": 568
+  },
+  {
+   "text": "Pumpe!",
+   "sp": "ben",
+   "s": 248.3,
+   "e": 248.94,
+   "w0": 569,
+   "w1": 569
+  },
+  {
+   "text": "Sofort!",
+   "sp": "ben",
+   "s": 249.12,
+   "e": 250.14,
+   "w0": 570,
+   "w1": 570
+  },
+  {
+   "text": "Ihr pumpt die ganze Nacht.",
+   "sp": "erzaehler",
+   "s": 250.49,
+   "e": 251.89,
+   "w0": 571,
+   "w1": 575
+  },
+  {
+   "text": "Das Wasser läuft in den Gully vor dem Haus.",
+   "sp": "erzaehler",
+   "s": 251.96,
+   "e": 254.09,
+   "w0": 576,
+   "w1": 584
+  },
+  {
+   "text": "Laut.",
+   "sp": "erzaehler",
+   "s": 254.21,
+   "e": 254.89,
+   "w0": 585,
+   "w1": 585
+  },
+  {
+   "text": "Sehr laut.",
+   "sp": "erzaehler",
+   "s": 254.997,
+   "e": 256.05,
+   "w0": 586,
+   "w1": 587
+  },
+  {
+   "text": "Und genau um zwei Uhr nachts geht nebenan ein Licht an.",
+   "sp": "erzaehler",
+   "s": 256.16,
+   "e": 260.37,
+   "w0": 588,
+   "w1": 598
+  },
+  {
+   "text": "Herr Kaiser kann nicht schlafen.",
+   "sp": "erzaehler",
+   "s": 260.506,
+   "e": 262.25,
+   "w0": 599,
+   "w1": 603
+  },
+  {
+   "text": "Seit Wochen hört er es.",
+   "sp": "erzaehler",
+   "s": 262.41,
+   "e": 264.33,
+   "w0": 604,
+   "w1": 608
+  },
+  {
+   "text": "Ein Kratzen.",
+   "sp": "erzaehler",
+   "s": 264.43,
+   "e": 265.53,
+   "w0": 609,
+   "w1": 610
+  },
+  {
+   "text": "Ein Schaben.",
+   "sp": "erzaehler",
+   "s": 265.65,
+   "e": 267.01,
+   "w0": 611,
+   "w1": 612
+  },
+  {
+   "text": "Ein Pumpen.",
+   "sp": "erzaehler",
+   "s": 267.1,
+   "e": 268.73,
+   "w0": 613,
+   "w1": 614
+  },
+  {
+   "text": "Er kauft ein Stethoskop.",
+   "sp": "erzaehler",
+   "s": 268.943,
+   "e": 270.97,
+   "w0": 615,
+   "w1": 618
+  },
+  {
+   "text": "Für neunzehn Euro neunzig.",
+   "sp": "erzaehler",
+   "s": 271.05,
+   "e": 273.01,
+   "w0": 619,
+   "w1": 622
+  },
+  {
+   "text": "Er legt es an die Kellerwand.",
+   "sp": "erzaehler",
+   "s": 273.157,
+   "e": 275.25,
+   "w0": 623,
+   "w1": 628
+  },
+  {
+   "text": "Und er hört Murat singen.",
+   "sp": "erzaehler",
+   "s": 275.38,
+   "e": 277.65,
+   "w0": 629,
+   "w1": 633
+  },
+  {
+   "text": "Falsch.",
+   "sp": "erzaehler",
+   "s": 277.83,
+   "e": 278.73,
+   "w0": 634,
+   "w1": 634
+  },
+  {
+   "text": "Aber laut.",
+   "sp": "erzaehler",
+   "s": 278.794,
+   "e": 280.09,
+   "w0": 635,
+   "w1": 636
+  },
+  {
+   "text": "Da gräbt jemand.",
+   "sp": "kaiser",
+   "s": 280.44,
+   "e": 282.12,
+   "w0": 637,
+   "w1": 639
+  },
+  {
+   "text": "Unter meinem Haus!",
+   "sp": "kaiser",
+   "s": 282.227,
+   "e": 283.72,
+   "w0": 640,
+   "w1": 642
+  },
+  {
+   "text": "Am Morgen hat seine Kellerwand einen Riss.",
+   "sp": "erzaehler",
+   "s": 284.07,
+   "e": 286.39,
+   "w0": 643,
+   "w1": 649
+  },
+  {
+   "text": "Nur einen kleinen.",
+   "sp": "erzaehler",
+   "s": 286.57,
+   "e": 287.99,
+   "w0": 650,
+   "w1": 652
+  },
+  {
+   "text": "Aber Herr Kaiser misst ihn.",
+   "sp": "erzaehler",
+   "s": 288.134,
+   "e": 289.831,
+   "w0": 653,
+   "w1": 657
+  },
+  {
+   "text": "Vier Millimeter.",
+   "sp": "erzaehler",
+   "s": 290.03,
+   "e": 291.11,
+   "w0": 658,
+   "w1": 659
+  },
+  {
+   "text": "Er klingelt bei dir.",
+   "sp": "erzaehler",
+   "s": 291.377,
+   "e": 293.03,
+   "w0": 660,
+   "w1": 663
+  },
+  {
+   "text": "Du öffnest die Tür.",
+   "sp": "erzaehler",
+   "s": 293.137,
+   "e": 294.31,
+   "w0": 664,
+   "w1": 667
+  },
+  {
+   "text": "Voller Lehm.",
+   "sp": "erzaehler",
+   "s": 294.67,
+   "e": 295.91,
+   "w0": 668,
+   "w1": 669
+  },
+  {
+   "text": "Mit einer Stirnlampe auf dem Kopf.",
+   "sp": "erzaehler",
+   "s": 296.07,
+   "e": 298.15,
+   "w0": 670,
+   "w1": 675
+  },
+  {
+   "text": "Guten Morgen, Herr Kaiser.",
+   "sp": "ben",
+   "s": 298.5,
+   "e": 299.7,
+   "w0": 676,
+   "w1": 679
+  },
+  {
+   "text": "Ich, ähm, gärtnere.",
+   "sp": "ben",
+   "s": 299.88,
+   "e": 301.86,
+   "w0": 680,
+   "w1": 682
+  },
+  {
+   "text": "Hinter dir im Flur taucht Murat auf.",
+   "sp": "erzaehler",
+   "s": 302.21,
+   "e": 304.131,
+   "w0": 683,
+   "w1": 689
+  },
+  {
+   "text": "Auch voller Lehm.",
+   "sp": "erzaehler",
+   "s": 304.258,
+   "e": 305.69,
+   "w0": 690,
+   "w1": 692
+  },
+  {
+   "text": "Mit einer Spitzhacke über der Schulter.",
+   "sp": "erzaehler",
+   "s": 305.76,
+   "e": 307.65,
+   "w0": 693,
+   "w1": 698
+  },
+  {
+   "text": "Hallo, Herr Kaiser.",
+   "sp": "murat",
+   "s": 308.0,
+   "e": 308.8,
+   "w0": 699,
+   "w1": 701
+  },
+  {
+   "text": "Ich gärtnere auch.",
+   "sp": "murat",
+   "s": 308.9,
+   "e": 310.56,
+   "w0": 702,
+   "w1": 704
+  },
+  {
+   "text": "Herr Kaiser sagt nichts.",
+   "sp": "erzaehler",
+   "s": 310.91,
+   "e": 312.51,
+   "w0": 705,
+   "w1": 708
+  },
+  {
+   "text": "Er schaut auf deine Stirnlampe.",
+   "sp": "erzaehler",
+   "s": 312.643,
+   "e": 314.75,
+   "w0": 709,
+   "w1": 713
+  },
+  {
+   "text": "Dann auf deine Schaufel.",
+   "sp": "erzaehler",
+   "s": 314.83,
+   "e": 316.55,
+   "w0": 714,
+   "w1": 717
+  },
+  {
+   "text": "Dann wieder auf die Stirnlampe.",
+   "sp": "erzaehler",
+   "s": 316.638,
+   "e": 318.63,
+   "w0": 718,
+   "w1": 722
+  },
+  {
+   "text": "Er dreht sich um und geht.",
+   "sp": "erzaehler",
+   "s": 318.803,
+   "e": 320.95,
+   "w0": 723,
+   "w1": 728
+  },
+  {
+   "text": "Und du denkst:",
+   "sp": "erzaehler",
+   "s": 321.04,
+   "e": 322.39,
+   "w0": 729,
+   "w1": 731
+  },
+  {
+   "text": "Puh.",
+   "sp": "erzaehler",
+   "s": 322.65,
+   "e": 323.71,
+   "w0": 732,
+   "w1": 732
+  },
+  {
+   "text": "Das war knapp.",
+   "sp": "erzaehler",
+   "s": 323.83,
+   "e": 325.63,
+   "w0": 733,
+   "w1": 735
+  },
+  {
+   "text": "Aber Herr Kaiser geht nicht nach Hause.",
+   "sp": "erzaehler",
+   "s": 325.774,
+   "e": 328.35,
+   "w0": 736,
+   "w1": 742
+  },
+  {
+   "text": "Er geht zur Post.",
+   "sp": "erzaehler",
+   "s": 328.483,
+   "e": 330.19,
+   "w0": 743,
+   "w1": 746
+  },
+  {
+   "text": "Und er schickt einen Brief.",
+   "sp": "erzaehler",
+   "s": 330.33,
+   "e": 332.55,
+   "w0": 747,
+   "w1": 751
+  },
+  {
+   "text": "Ans Bauamt.",
+   "sp": "erzaehler",
+   "s": 332.66,
+   "e": 333.99,
+   "w0": 752,
+   "w1": 753
+  },
+  {
+   "text": "Mit Fotos.",
+   "sp": "erzaehler",
+   "s": 334.08,
+   "e": 335.35,
+   "w0": 754,
+   "w1": 755
+  },
+  {
+   "text": "Mit einer Skizze.",
+   "sp": "erzaehler",
+   "s": 335.4,
+   "e": 336.351,
+   "w0": 756,
+   "w1": 758
+  },
+  {
+   "text": "Und mit zwölf Seiten Messprotokoll.",
+   "sp": "erzaehler",
+   "s": 336.55,
+   "e": 339.23,
+   "w0": 759,
+   "w1": 763
+  },
+  {
+   "text": "Drei Tage später klingelt es wieder.",
+   "sp": "erzaehler",
+   "s": 339.79,
+   "e": 342.67,
+   "w0": 764,
+   "w1": 769
+  },
+  {
+   "text": "Diesmal ist es nicht Herr Kaiser.",
+   "sp": "erzaehler",
+   "s": 343.182,
+   "e": 344.751,
+   "w0": 770,
+   "w1": 775
+  },
+  {
+   "text": "Vor der Tür steht Frau Wendt.",
+   "sp": "erzaehler",
+   "s": 344.97,
+   "e": 347.51,
+   "w0": 776,
+   "w1": 781
+  },
+  {
+   "text": "Grauer Anzug, Klemmbrett, Brille.",
+   "sp": "erzaehler",
+   "s": 347.58,
+   "e": 350.63,
+   "w0": 782,
+   "w1": 785
+  },
+  {
+   "text": "Sie lächelt nicht.",
+   "sp": "erzaehler",
+   "s": 350.78,
+   "e": 352.51,
+   "w0": 786,
+   "w1": 788
+  },
+  {
+   "text": "Sie hat seit neunzehnhundertachtundneunzig nicht gelächelt.",
+   "sp": "erzaehler",
+   "s": 352.63,
+   "e": 356.35,
+   "w0": 789,
+   "w1": 794
+  },
+  {
+   "text": "Bauamt.",
+   "sp": "wendt",
+   "s": 356.7,
+   "e": 357.34,
+   "w0": 795,
+   "w1": 795
+  },
+  {
+   "text": "Uns liegt eine Beschwerde vor.",
+   "sp": "wendt",
+   "s": 357.5,
+   "e": 359.34,
+   "w0": 796,
+   "w1": 800
+  },
+  {
+   "text": "Unerlaubte Erdarbeiten.",
+   "sp": "wendt",
+   "s": 359.42,
+   "e": 361.1,
+   "w0": 801,
+   "w1": 802
+  },
+  {
+   "text": "Ich möchte Ihren Keller sehen.",
+   "sp": "wendt",
+   "s": 361.18,
+   "e": 362.62,
+   "w0": 803,
+   "w1": 807
+  },
+  {
+   "text": "Du hast genau elf Sekunden.",
+   "sp": "erzaehler",
+   "s": 362.97,
+   "e": 365.05,
+   "w0": 808,
+   "w1": 812
+  },
+  {
+   "text": "Murat schiebt das Kartoffelregal vor den Tunnel.",
+   "sp": "erzaehler",
+   "s": 365.33,
+   "e": 368.65,
+   "w0": 813,
+   "w1": 819
+  },
+  {
+   "text": "Mia setzt sich davor und tut so,",
+   "sp": "erzaehler",
+   "s": 368.73,
+   "e": 370.61,
+   "w0": 820,
+   "w1": 826
+  },
+  {
+   "text": "als würde sie Kartoffeln zählen.",
+   "sp": "erzaehler",
+   "s": 370.64,
+   "e": 372.61,
+   "w0": 827,
+   "w1": 831
+  },
+  {
+   "text": "Frau Wendt kommt die Treppe runter.",
+   "sp": "erzaehler",
+   "s": 372.714,
+   "e": 374.57,
+   "w0": 832,
+   "w1": 837
+  },
+  {
+   "text": "Sie klopft an die Wände.",
+   "sp": "erzaehler",
+   "s": 374.73,
+   "e": 376.41,
+   "w0": 838,
+   "w1": 842
+  },
+  {
+   "text": "Sie leuchtet in jede Ecke.",
+   "sp": "erzaehler",
+   "s": 376.49,
+   "e": 378.77,
+   "w0": 843,
+   "w1": 847
+  },
+  {
+   "text": "Neun Quadratmeter.",
+   "sp": "erzaehler",
+   "s": 378.97,
+   "e": 380.73,
+   "w0": 848,
+   "w1": 849
+  },
+  {
+   "text": "Alles normal.",
+   "sp": "erzaehler",
+   "s": 380.863,
+   "e": 382.41,
+   "w0": 850,
+   "w1": 851
+  },
+  {
+   "text": "Dann bleibt sie stehen.",
+   "sp": "erzaehler",
+   "s": 382.538,
+   "e": 384.41,
+   "w0": 852,
+   "w1": 855
+  },
+  {
+   "text": "Sie hält die Hand ans Kartoffelregal.",
+   "sp": "erzaehler",
+   "s": 384.55,
+   "e": 387.41,
+   "w0": 856,
+   "w1": 861
+  },
+  {
+   "text": "Und sie spürt einen Luftzug.",
+   "sp": "erzaehler",
+   "s": 387.56,
+   "e": 389.69,
+   "w0": 862,
+   "w1": 866
+  },
+  {
+   "text": "Warum zieht es hinter Ihren Kartoffeln?",
+   "sp": "wendt",
+   "s": 390.04,
+   "e": 391.88,
+   "w0": 867,
+   "w1": 872
+  },
+  {
+   "text": "Das sind ganz besondere Kartoffeln.",
+   "sp": "mia",
+   "s": 392.23,
+   "e": 394.47,
+   "w0": 873,
+   "w1": 877
+  },
+  {
+   "text": "Die atmen.",
+   "sp": "mia",
+   "s": 394.65,
+   "e": 395.99,
+   "w0": 878,
+   "w1": 879
+  },
+  {
+   "text": "Frau Wendt schaut Mia lange an.",
+   "sp": "erzaehler",
+   "s": 396.34,
+   "e": 398.34,
+   "w0": 880,
+   "w1": 885
+  },
+  {
+   "text": "Mia schaut zurück und blinzelt nicht ein einziges Mal.",
+   "sp": "erzaehler",
+   "s": 398.46,
+   "e": 402.06,
+   "w0": 886,
+   "w1": 894
+  },
+  {
+   "text": "Frau Wendt schreibt etwas auf ihr Klemmbrett.",
+   "sp": "erzaehler",
+   "s": 402.164,
+   "e": 404.66,
+   "w0": 895,
+   "w1": 901
+  },
+  {
+   "text": "Dann geht sie die Treppe wieder hoch.",
+   "sp": "erzaehler",
+   "s": 404.74,
+   "e": 406.66,
+   "w0": 902,
+   "w1": 908
+  },
+  {
+   "text": "Ich komme in sieben Tagen wieder.",
+   "sp": "wendt",
+   "s": 407.01,
+   "e": 408.65,
+   "w0": 909,
+   "w1": 914
+  },
+  {
+   "text": "Mit einem Bodenradar.",
+   "sp": "wendt",
+   "s": 408.72,
+   "e": 409.97,
+   "w0": 915,
+   "w1": 917
+  },
+  {
+   "text": "Der sieht alles.",
+   "sp": "wendt",
+   "s": 410.09,
+   "e": 411.25,
+   "w0": 918,
+   "w1": 920
+  },
+  {
+   "text": "Sieben Tage.",
+   "sp": "erzaehler",
+   "s": 411.6,
+   "e": 412.76,
+   "w0": 921,
+   "w1": 922
+  },
+  {
+   "text": "Ein Radar.",
+   "sp": "erzaehler",
+   "s": 412.85,
+   "e": 414.04,
+   "w0": 923,
+   "w1": 924
+  },
+  {
+   "text": "Und unter deinem Haus liegt ein Kino für acht Kinder.",
+   "sp": "erzaehler",
+   "s": 414.15,
+   "e": 417.8,
+   "w0": 925,
+   "w1": 934
+  },
+  {
+   "text": "Du hast zwei Möglichkeiten.",
+   "sp": "erzaehler",
+   "s": 417.973,
+   "e": 420.12,
+   "w0": 935,
+   "w1": 938
+  },
+  {
+   "text": "Alles zuschütten.",
+   "sp": "erzaehler",
+   "s": 420.267,
+   "e": 421.52,
+   "w0": 939,
+   "w1": 940
+  },
+  {
+   "text": "Oder es so groß machen, dass niemand mehr Nein sagen kann.",
+   "sp": "erzaehler",
+   "s": 422.39,
+   "e": 426.44,
+   "w0": 941,
+   "w1": 951
+  },
+  {
+   "text": "Du entscheidest dich für Möglichkeit zwei.",
+   "sp": "erzaehler",
+   "s": 426.64,
+   "e": 429.24,
+   "w0": 952,
+   "w1": 957
+  },
+  {
+   "text": "Natürlich.",
+   "sp": "erzaehler",
+   "s": 429.35,
+   "e": 430.4,
+   "w0": 958,
+   "w1": 958
+  },
+  {
+   "text": "Murat.",
+   "sp": "ben",
+   "s": 430.75,
+   "e": 431.39,
+   "w0": 959,
+   "w1": 959
+  },
+  {
+   "text": "Wie viele Cousins hast du?",
+   "sp": "ben",
+   "s": 431.43,
+   "e": 432.83,
+   "w0": 960,
+   "w1": 964
+  },
+  {
+   "text": "Kommt drauf an.",
+   "sp": "murat",
+   "s": 433.18,
+   "e": 433.98,
+   "w0": 965,
+   "w1": 967
+  },
+  {
+   "text": "Wie viel Döner hast du?",
+   "sp": "murat",
+   "s": 434.02,
+   "e": 435.1,
+   "w0": 968,
+   "w1": 972
+  },
+  {
+   "text": "Murat ruft seine Cousins an.",
+   "sp": "erzaehler",
+   "s": 435.45,
+   "e": 437.41,
+   "w0": 973,
+   "w1": 977
+  },
+  {
+   "text": "Alle sieben.",
+   "sp": "erzaehler",
+   "s": 437.498,
+   "e": 438.81,
+   "w0": 978,
+   "w1": 979
+  },
+  {
+   "text": "Die Cousins bringen einen Minibagger, der eigentlich einem Onkel gehört.",
+   "sp": "erzaehler",
+   "s": 438.93,
+   "e": 442.65,
+   "w0": 980,
+   "w1": 989
+  },
+  {
+   "text": "Ihr arbeitet in drei Schichten.",
+   "sp": "erzaehler",
+   "s": 442.87,
+   "e": 445.77,
+   "w0": 990,
+   "w1": 994
+  },
+  {
+   "text": "Tag eins:",
+   "sp": "erzaehler",
+   "s": 445.93,
+   "e": 447.09,
+   "w0": 995,
+   "w1": 996
+  },
+  {
+   "text": "ein Imbiss mit Dönerspieß und Lüftungsrohr.",
+   "sp": "erzaehler",
+   "s": 447.16,
+   "e": 450.21,
+   "w0": 997,
+   "w1": 1002
+  },
+  {
+   "text": "Tag zwei:",
+   "sp": "erzaehler",
+   "s": 450.34,
+   "e": 451.49,
+   "w0": 1003,
+   "w1": 1004
+  },
+  {
+   "text": "eine Bowlingbahn aus Regenrinnen.",
+   "sp": "erzaehler",
+   "s": 451.546,
+   "e": 454.09,
+   "w0": 1005,
+   "w1": 1008
+  },
+  {
+   "text": "Tag drei:",
+   "sp": "erzaehler",
+   "s": 454.23,
+   "e": 455.53,
+   "w0": 1009,
+   "w1": 1010
+  },
+  {
+   "text": "Schienen.",
+   "sp": "erzaehler",
+   "s": 455.65,
+   "e": 456.85,
+   "w0": 1011,
+   "w1": 1011
+  },
+  {
+   "text": "Ihr baut eine Lore, die von deinem Keller bis unter das Haus Nummer fünfundzwanzig fährt.",
+   "sp": "erzaehler",
+   "s": 456.94,
+   "e": 462.29,
+   "w0": 1012,
+   "w1": 1026
+  },
+  {
+   "text": "Mit Klingel.",
+   "sp": "erzaehler",
+   "s": 462.4,
+   "e": 463.81,
+   "w0": 1027,
+   "w1": 1028
+  },
+  {
+   "text": "Am Tag vier gräbst du nach links.",
+   "sp": "erzaehler",
+   "s": 463.983,
+   "e": 466.37,
+   "w0": 1029,
+   "w1": 1035
+  },
+  {
+   "text": "Unter das Haus von Herrn Kaiser.",
+   "sp": "erzaehler",
+   "s": 466.43,
+   "e": 468.69,
+   "w0": 1036,
+   "w1": 1041
+  },
+  {
+   "text": "Und deine Schaufel kracht durch eine Wand.",
+   "sp": "erzaehler",
+   "s": 468.84,
+   "e": 472.01,
+   "w0": 1042,
+   "w1": 1048
+  },
+  {
+   "text": "Dahinter ist ein Raum.",
+   "sp": "erzaehler",
+   "s": 472.17,
+   "e": 474.17,
+   "w0": 1049,
+   "w1": 1052
+  },
+  {
+   "text": "Ein alter Raum.",
+   "sp": "erzaehler",
+   "s": 474.29,
+   "e": 476.01,
+   "w0": 1053,
+   "w1": 1055
+  },
+  {
+   "text": "Mit Kerzen, mit einer Werkbank und mit einer Modelleisenbahn,",
+   "sp": "erzaehler",
+   "s": 476.15,
+   "e": 481.61,
+   "w0": 1056,
+   "w1": 1064
+  },
+  {
+   "text": "die über drei Tische geht.",
+   "sp": "erzaehler",
+   "s": 481.67,
+   "e": 483.73,
+   "w0": 1065,
+   "w1": 1069
+  },
+  {
+   "text": "Und in der Mitte sitzt Herr Kaiser.",
+   "sp": "erzaehler",
+   "s": 483.88,
+   "e": 486.77,
+   "w0": 1070,
+   "w1": 1076
+  },
+  {
+   "text": "Mit Helm.",
+   "sp": "erzaehler",
+   "s": 486.92,
+   "e": 487.85,
+   "w0": 1077,
+   "w1": 1078
+  },
+  {
+   "text": "Junge.",
+   "sp": "kaiser",
+   "s": 488.2,
+   "e": 488.6,
+   "w0": 1079,
+   "w1": 1079
+  },
+  {
+   "text": "Ich grabe hier seit neunzehnhundertvierundachtzig.",
+   "sp": "kaiser",
+   "s": 488.7,
+   "e": 491.4,
+   "w0": 1080,
+   "w1": 1084
+  },
+  {
+   "text": "Du starrst ihn an.",
+   "sp": "erzaehler",
+   "s": 491.75,
+   "e": 493.19,
+   "w0": 1085,
+   "w1": 1088
+  },
+  {
+   "text": "Er starrt zurück.",
+   "sp": "erzaehler",
+   "s": 493.35,
+   "e": 494.91,
+   "w0": 1089,
+   "w1": 1091
+  },
+  {
+   "text": "Dann zeigt er auf deine Lore.",
+   "sp": "erzaehler",
+   "s": 494.998,
+   "e": 497.19,
+   "w0": 1092,
+   "w1": 1097
+  },
+  {
+   "text": "Eure Schienen sind schief.",
+   "sp": "kaiser",
+   "s": 497.54,
+   "e": 499.14,
+   "w0": 1098,
+   "w1": 1101
+  },
+  {
+   "text": "Zwei Komma drei Millimeter.",
+   "sp": "kaiser",
+   "s": 499.5,
+   "e": 501.7,
+   "w0": 1102,
+   "w1": 1105
+  },
+  {
+   "text": "Gib mir den Zollstock.",
+   "sp": "kaiser",
+   "s": 501.8,
+   "e": 503.14,
+   "w0": 1106,
+   "w1": 1109
+  },
+  {
+   "text": "Ab diesem Moment hat deine Stadt einen Chefingenieur.",
+   "sp": "erzaehler",
+   "s": 503.49,
+   "e": 506.05,
+   "w0": 1110,
+   "w1": 1117
+  },
+  {
+   "text": "Er misst alles.",
+   "sp": "erzaehler",
+   "s": 506.237,
+   "e": 507.57,
+   "w0": 1118,
+   "w1": 1120
+  },
+  {
+   "text": "Und zum ersten Mal ist das richtig nützlich.",
+   "sp": "erzaehler",
+   "s": 507.71,
+   "e": 510.61,
+   "w0": 1121,
+   "w1": 1128
+  },
+  {
+   "text": "Tag sieben.",
+   "sp": "erzaehler",
+   "s": 511.03,
+   "e": 513.29,
+   "w0": 1129,
+   "w1": 1130
+  },
+  {
+   "text": "Es klingelt.",
+   "sp": "erzaehler",
+   "s": 513.49,
+   "e": 514.61,
+   "w0": 1131,
+   "w1": 1132
+  },
+  {
+   "text": "Frau Wendt steht vor der Tür.",
+   "sp": "erzaehler",
+   "s": 514.85,
+   "e": 517.25,
+   "w0": 1133,
+   "w1": 1138
+  },
+  {
+   "text": "Mit dem Radar.",
+   "sp": "erzaehler",
+   "s": 517.31,
+   "e": 518.29,
+   "w0": 1139,
+   "w1": 1141
+  },
+  {
+   "text": "Frau Wendt schiebt das Radar über deinen Rasen.",
+   "sp": "erzaehler",
+   "s": 518.546,
+   "e": 521.97,
+   "w0": 1142,
+   "w1": 1149
+  },
+  {
+   "text": "Es piept.",
+   "sp": "erzaehler",
+   "s": 522.023,
+   "e": 523.01,
+   "w0": 1150,
+   "w1": 1151
+  },
+  {
+   "text": "Es piept lauter.",
+   "sp": "erzaehler",
+   "s": 523.063,
+   "e": 524.05,
+   "w0": 1152,
+   "w1": 1154
+  },
+  {
+   "text": "Dann piept es nicht mehr.",
+   "sp": "erzaehler",
+   "s": 524.178,
+   "e": 526.05,
+   "w0": 1155,
+   "w1": 1159
+  },
+  {
+   "text": "Es pfeift.",
+   "sp": "erzaehler",
+   "s": 526.183,
+   "e": 527.17,
+   "w0": 1160,
+   "w1": 1161
+  },
+  {
+   "text": "Auf dem Bildschirm ist kein Keller.",
+   "sp": "erzaehler",
+   "s": 527.45,
+   "e": 530.09,
+   "w0": 1162,
+   "w1": 1167
+  },
+  {
+   "text": "Auf dem Bildschirm ist ein Hohlraum.",
+   "sp": "erzaehler",
+   "s": 530.16,
+   "e": 532.81,
+   "w0": 1168,
+   "w1": 1173
+  },
+  {
+   "text": "Unter der ganzen Lindenstraße.",
+   "sp": "erzaehler",
+   "s": 532.883,
+   "e": 534.77,
+   "w0": 1174,
+   "w1": 1177
+  },
+  {
+   "text": "Vierhundert Meter lang.",
+   "sp": "erzaehler",
+   "s": 535.05,
+   "e": 536.85,
+   "w0": 1178,
+   "w1": 1180
+  },
+  {
+   "text": "Frau Wendt wird blass.",
+   "sp": "erzaehler",
+   "s": 536.93,
+   "e": 538.29,
+   "w0": 1181,
+   "w1": 1184
+  },
+  {
+   "text": "Sie schaut auf dich.",
+   "sp": "erzaehler",
+   "s": 538.45,
+   "e": 539.65,
+   "w0": 1185,
+   "w1": 1188
+  },
+  {
+   "text": "Dann auf Herrn Kaiser.",
+   "sp": "erzaehler",
+   "s": 539.778,
+   "e": 541.25,
+   "w0": 1189,
+   "w1": 1192
+  },
+  {
+   "text": "Dann auf Mia, die ein Ticket verkauft.",
+   "sp": "erzaehler",
+   "s": 541.378,
+   "e": 543.81,
+   "w0": 1193,
+   "w1": 1199
+  },
+  {
+   "text": "Das ist illegal.",
+   "sp": "wendt",
+   "s": 544.16,
+   "e": 545.28,
+   "w0": 1200,
+   "w1": 1202
+  },
+  {
+   "text": "Das ist gefährlich.",
+   "sp": "wendt",
+   "s": 545.34,
+   "e": 546.96,
+   "w0": 1203,
+   "w1": 1205
+  },
+  {
+   "text": "Das ist der größte Verstoß, den ich in meiner Laufbahn gesehen habe.",
+   "sp": "wendt",
+   "s": 546.98,
+   "e": 550.16,
+   "w0": 1206,
+   "w1": 1217
+  },
+  {
+   "text": "Sie klappt ihr Klemmbrett zu.",
+   "sp": "erzaehler",
+   "s": 550.51,
+   "e": 551.87,
+   "w0": 1218,
+   "w1": 1222
+  },
+  {
+   "text": "Sie atmet tief ein.",
+   "sp": "erzaehler",
+   "s": 552.01,
+   "e": 553.39,
+   "w0": 1223,
+   "w1": 1226
+  },
+  {
+   "text": "Ich muss das von innen prüfen.",
+   "sp": "wendt",
+   "s": 553.74,
+   "e": 555.38,
+   "w0": 1227,
+   "w1": 1232
+  },
+  {
+   "text": "Gründlich.",
+   "sp": "wendt",
+   "s": 555.473,
+   "e": 556.3,
+   "w0": 1233,
+   "w1": 1233
+  },
+  {
+   "text": "Bitte Helm aufsetzen.",
+   "sp": "ben",
+   "s": 556.65,
+   "e": 558.41,
+   "w0": 1234,
+   "w1": 1236
+  },
+  {
+   "text": "Und nicht die Kartoffeln erschrecken.",
+   "sp": "ben",
+   "s": 558.53,
+   "e": 560.25,
+   "w0": 1237,
+   "w1": 1241
+  },
+  {
+   "text": "Du führst sie runter.",
+   "sp": "erzaehler",
+   "s": 560.6,
+   "e": 561.76,
+   "w0": 1242,
+   "w1": 1245
+  },
+  {
+   "text": "Durch das Kino.",
+   "sp": "erzaehler",
+   "s": 561.807,
+   "e": 562.8,
+   "w0": 1246,
+   "w1": 1248
+  },
+  {
+   "text": "An der Bowlingbahn vorbei.",
+   "sp": "erzaehler",
+   "s": 562.867,
+   "e": 564.36,
+   "w0": 1249,
+   "w1": 1252
+  },
+  {
+   "text": "Herr Kaiser fährt sie in der Lore bis zum Imbiss.",
+   "sp": "erzaehler",
+   "s": 564.424,
+   "e": 566.761,
+   "w0": 1253,
+   "w1": 1262
+  },
+  {
+   "text": "Nach zwei Stunden kommt Frau Wendt wieder hoch.",
+   "sp": "erzaehler",
+   "s": 566.904,
+   "e": 569.8,
+   "w0": 1263,
+   "w1": 1270
+  },
+  {
+   "text": "Mit einem Döner in der Hand.",
+   "sp": "erzaehler",
+   "s": 569.86,
+   "e": 571.52,
+   "w0": 1271,
+   "w1": 1276
+  },
+  {
+   "text": "Und sie lächelt.",
+   "sp": "erzaehler",
+   "s": 571.65,
+   "e": 573.24,
+   "w0": 1277,
+   "w1": 1279
+  },
+  {
+   "text": "Zum ersten Mal seit neunzehnhundertachtundneunzig.",
+   "sp": "erzaehler",
+   "s": 573.34,
+   "e": 576.6,
+   "w0": 1280,
+   "w1": 1284
+  },
+  {
+   "text": "Ich brauche Stützbalken aus Stahl.",
+   "sp": "wendt",
+   "s": 576.95,
+   "e": 578.95,
+   "w0": 1285,
+   "w1": 1289
+  },
+  {
+   "text": "Notausgänge.",
+   "sp": "wendt",
+   "s": 579.13,
+   "e": 580.23,
+   "w0": 1290,
+   "w1": 1290
+  },
+  {
+   "text": "Und einen Vereinsnamen.",
+   "sp": "wendt",
+   "s": 580.51,
+   "e": 582.71,
+   "w0": 1291,
+   "w1": 1293
+  },
+  {
+   "text": "Und ich will freitags auf die Bowlingbahn.",
+   "sp": "wendt",
+   "s": 584.45,
+   "e": 587.11,
+   "w0": 1294,
+   "w1": 1300
+  },
+  {
+   "text": "So wird aus deinem Loch im Keller der Kulturverein Lindenstraße unter null.",
+   "sp": "erzaehler",
+   "s": 587.46,
+   "e": 592.02,
+   "w0": 1301,
+   "w1": 1312
+  },
+  {
+   "text": "Aber jede Superkraft hat einen Haken.",
+   "sp": "erzaehler",
+   "s": 592.308,
+   "e": 595.86,
+   "w0": 1313,
+   "w1": 1318
+  },
+  {
+   "text": "Herr Kaiser misst jetzt jeden Samstag deinen Rasen.",
+   "sp": "erzaehler",
+   "s": 595.956,
+   "e": 599.54,
+   "w0": 1319,
+   "w1": 1326
+  },
+  {
+   "text": "Und jede Woche ist er einen Millimeter tiefer.",
+   "sp": "erzaehler",
+   "s": 599.64,
+   "e": 603.22,
+   "w0": 1327,
+   "w1": 1334
+  },
+  {
+   "text": "Ben.",
+   "sp": "kaiser",
+   "s": 603.57,
+   "e": 603.97,
+   "w0": 1335,
+   "w1": 1335
+  },
+  {
+   "text": "Wir müssen reden.",
+   "sp": "kaiser",
+   "s": 604.21,
+   "e": 605.81,
+   "w0": 1336,
+   "w1": 1338
+  },
+  {
+   "text": "Und was würdest du unter deinem Haus bauen?",
+   "sp": "erzaehler",
+   "s": 606.16,
+   "e": 608.72,
+   "w0": 1339,
+   "w1": 1346
+  },
+  {
+   "text": "Schreib es in die Kommentare.",
+   "sp": "erzaehler",
+   "s": 608.76,
+   "e": 610.24,
+   "w0": 1347,
+   "w1": 1351
+  }
+ ]
+}
