@@ -12,6 +12,10 @@ export const TOTAL = SCENE.frames || (SHOTS[SHOTS.length - 1].b + 1);
 export const SETS_USED = [...new Set(SHOTS.map((s) => s.set))];
 export const SET_SPACING = 400;
 const CAST = SCENE.cast || {};
+// Figuren-Sprache: SPEECH[castId] = [[f0, f1], ...], MOUTH = "0123..." (Öffnung pro Frame aus der Lautstärke)
+const SPEECH = SCENE.speech || {}, MOUTH = SCENE.mouth || '';
+const MOUTH_OPEN = [0, 0.3, 0.65, 1];
+const speaking = (who, f) => (SPEECH[who] || []).some(([a, b]) => f >= a && f <= b);
 const VFOV = 32, ASPECT = WIDTH / HEIGHT, TAN_H = Math.tan((VFOV / 2) * Math.PI / 180) * ASPECT;
 
 let lastShot = 0;
@@ -98,7 +102,12 @@ const actorState = (S, A, f, SETS) => {
   // eyes dart unless the scene fixed the gaze
   const dart = Math.floor((f + seed * 3) / (14 + seed % 9));
   opts.look = q(clamp(st.look + (lookSet ? 0 : 0.35 * Math.sin(dart * 2.3 + seed)), -1, 1), 1);
-  if (f < talkUntil) opts.talk = (Math.floor(f / 3) + seed) % 3 === 0 ? 0 : (Math.floor(f / 3) % 2 ? 1 : 0.3);
+  if (speaking(A.who, f)) {
+    // eigene Zeile im Skript: Mund folgt der Lautstärke (leicht geglättet, damit er nicht flackert)
+    const lv = MOUTH ? Math.max(+MOUTH[f] || 0, Math.round(((+MOUTH[f - 1] || 0) + (+MOUTH[f + 1] || 0)) / 2.5)) : ((Math.floor(f / 3) + seed) % 3 ? 2 : 0);
+    if (lv) opts.talk = MOUTH_OPEN[lv];
+    else opts.talk = 0.01;   // kurz zu, aber Sprech-Mund statt Ausdrucks-Mund
+  } else if (f < talkUntil) opts.talk = (Math.floor(f / 3) + seed) % 3 === 0 ? 0 : (Math.floor(f / 3) % 2 ? 1 : 0.3);
   if (walkPhase != null) opts.walk = q(walkPhase, 2);
   const flip = st.face === 'left';
   // body life: breathing bob, hop, squash on landing

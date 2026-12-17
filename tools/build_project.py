@@ -8,6 +8,7 @@ scene.json (von Claude geschrieben) benutzt Sekunden oder Wort-Indizes, die Engi
   - Shots: Start per "t"/"word"; das Ende ist der Start des naechsten Shots (letzter Shot: Ende der Tonspur / "duration")
   - "dur", "talk" in Beats/FX: Sekunden -> Frames; Actor "from"/"until": Sekunden -> Frames
   - "kicks", "flash": Liste aus Sekunden oder {"word": i}
+  - Figuren-Sätze: words.json "sp" -> scene.speech (Frame-Bereiche je cast-ID), work/mouth.json -> scene.mouth
 Kopiert engine/web, baut toon.js (toonbase + Figuren + optionale <slug>_cast.js) und schreibt web/scene.js.
 """
 import json, os, sys, shutil, glob
@@ -52,7 +53,20 @@ for i, s in enumerate(shots):
     for k in ("kicks", "flash"):
         if k in s: s[k] = [fr(sec(x)) for x in s[k]]
     if s["b"] < s["a"]: sys.exit(f"Shot {s.get('id')} hat keine Laenge (Startzeiten pruefen)")
-scene = {"fps": fps, "width": S.get("width", 1920), "height": S.get("height", 1080), "frames": total, "cast": S.get("cast", {}), "shots": shots}
+# Wer spricht wann? Aus words.json ("sp") -> Frame-Bereiche je Figur; dazu die Mundkurve aus work/mouth.json
+speech = {}
+for w in words:
+    sp = w.get("sp")
+    if not sp or sp == "erzaehler": continue
+    f0, f1 = fr(w["s"]), fr(w["e"])
+    r = speech.setdefault(sp, [])
+    if r and f0 - r[-1][1] <= 6: r[-1][1] = max(r[-1][1], f1)
+    else: r.append([f0, f1])
+mpath = os.path.join(proj, "work", "mouth.json")
+mouth = json.load(open(mpath))["levels"] if os.path.exists(mpath) else ""
+cast = {k: {kk: vv for kk, vv in v.items() if kk not in ("voice",)} for k, v in S.get("cast", {}).items()}
+scene = {"fps": fps, "width": S.get("width", 1920), "height": S.get("height", 1080), "frames": total, "cast": cast, "shots": shots,
+         "speech": speech, "mouth": mouth}
 
 web = os.path.join(proj, "web")
 if os.path.exists(web): shutil.rmtree(web)
@@ -66,4 +80,5 @@ for cast in glob.glob(os.path.join(proj, "*_cast.js")): parts.append(open(cast, 
 open(os.path.join(web, "toon.js"), "w", encoding="utf-8").write("\n".join(parts))
 open(os.path.join(web, "scene.js"), "w", encoding="utf-8").write("export default " + json.dumps(scene, ensure_ascii=False) + ";\n")
 print(f"{os.path.relpath(web, ROOT)}: {len(shots)} Shots, {total} Frames ({total / fps:.1f} s)")
+for sp, r in speech.items(): print(f"  spricht: {sp:<10} {len(r)} Einsätze, {sum(b - a for a, b in r) / fps:.1f} s")
 for s in shots: print(f"  {s.get('id', '?'):<16} f{s['a']:>5}-{s['b']:<5} {s['set']:<8} {s.get('cam', {}).get('type', '-')}")

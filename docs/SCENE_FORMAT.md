@@ -11,12 +11,14 @@ Claude schreibt pro Video eine `projects/<slug>/scene.json`. `tools/build_projec
 ## Oberste Ebene
 ```json
 { "title": "...", "fps": 30, "duration": 20,          // duration nur ohne Tonspur
+  "narrator": { "id": "5KvpaGteYkNayiswuX2h", "name": "Helmut - Distinctive and Authentic" },  // von voices.py
   "cast": { "<id>": { Figur } },
   "shots": [ { Shot }, ... ] }
 ```
 
 ## Figur (`cast`)
 Gezeichnet mit `engine/characters/rick.js`. Felder:
+- Stimme: `name` (so heißt die Figur im Skript, `[name]: …`), `gender` (`m`/`w`), `age` (`kind`/`jung`/`mittel`/`alt`). `voice` trägt `tools/voices.py` selbst ein, nicht von Hand ändern (neu wählen: `voices.py … --neu <id>`).
 - `outfit`: `tee`, `suit`, `trench`, `lab`, `toga`, `hoodie`, `vest`, `pilot`, `school`, `overalls`, `dress`, `uniform`, `apron`
 - Farben: `top`, `pants`, `shirt`, `tie`, `trim`, `sash`
 - Kopf: `hat` (`cap`, `fedora`, `hardhat`, `straw`, `pilot`, `beanie`, `tophat`, `flatcap`, `bowler`, `gendarme`) mit `hatCol`; oder `hairStyle` (`hair`, `bun`, `long`, `pigtails`, `curly`, `spiky`, `bald`) mit `hair`
@@ -53,7 +55,7 @@ Gezeichnet mit `engine/characters/rick.js`. Felder:
 - Arme `L`/`R`: `hang`, `hip`, `wave`, `up`, `point`, `hold`, `holdUp`, `staff`, `chin`, `mouth`, `cross`, `thumb`
 - Requisiten `propL`/`propR`: `pipe`, `clipboard`, `flask`, `pitchfork`, `wrench`, `briefcase`, `scroll`, `phone`, `book`, `magnifier`, `coffee`, `coin`, `envelope`, `bill`, `cash`, `cigar`
 - `face`: `left`/`right` spiegelt die Figur. Beim Gehen automatisch in Laufrichtung.
-- Beats wechseln Ausdruck, Arme (weich überblendet), Requisiten, Blick; `talk` bewegt den Mund; `walkTo` lässt laufen; `hop` springt; `squash` staucht.
+- Beats wechseln Ausdruck, Arme (weich überblendet), Requisiten, Blick; `talk` bewegt den Mund von Hand (für eigene Skript-Zeilen nicht nötig: die bewegen den Mund automatisch nach `work/words.json` + `work/mouth.json`); `walkTo` lässt laufen; `hop` springt; `squash` staucht.
 - Automatisch: Blinzeln, Atmen, Kopfneigung, Augenbewegungen.
 
 ### Effekte (`fx`) – alle echt 3D

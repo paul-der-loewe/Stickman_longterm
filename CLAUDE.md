@@ -12,33 +12,45 @@ Lies vor der Arbeit: `docs/SCENE_FORMAT.md` (Szenenformat), `docs/kit/RULEBOOK.m
    - Immer eine Geschichte (Person, Trick, Wendung), nie ein Erklärvideo. Konkrete Zahlen, eine Pointe etwa alle 15 s, Präsens.
    - Jeder Satz muss spielbar sein: ein Verb, das eine Figur tun kann, oder ein Ding, das die Kamera zeigen kann.
    - Zahlen ausschreiben, wie sie gesprochen werden. Audio-Tags wie `[thoughtful]`, `[short pause]` sind erlaubt.
+   - **Mehrere Stimmen:** Normale Zeilen spricht der Erzähler. Figuren sprechen kurze Sätze in einer eigenen Zeile: `[Figurname]: Heute werde ich reich!` (Name = cast-ID oder `name` der Figur). Figuren-Sätze kurz halten (1–2 Sätze), der Erzähler trägt die Geschichte. Etwa alle 20–40 s ein Figuren-Satz.
    - **FREIGABE 1: Skript vom Nutzer bestätigen lassen.**
-2. **Stimme (ElevenLabs über `tools/tts.py`, oder Vidrush Voice Studio)**: `python3 tools/tts.py projects/<slug>/script.txt projects/<slug>/work/voice.mp3` zeigt Kosten, erst nach OK mit `--yes`. Gratis-Tarif: 10.000 Zeichen/Monat, Standardstimme „Otto - Casual and Normal“ (`FTNCalFNG5bRnkkaP5Ug`); „Otto - German Accent“ geht per API erst ab bezahltem Tarif oder über Vidrush. Vidrush-Weg: `vidrush_voiceover_quote` → Preis nennen → nach OK `vidrush_voiceover_generate` (ein Take; Standardstimme: ElevenLabs „Otto English – German Accent“, providerVoiceId `vIERrrzU4FdRcAQVRMYE`, voiceType `default`, languageCode `de`) → `vidrush_voiceover_get` bis fertig → `audioUrl` nach `projects/<slug>/work/voice.mp3` laden (curl).
-3. **Timing**: `python3 tools/timing.py projects/<slug>/work/voice.mp3 projects/<slug>/script.txt` → `work/words.json`, `work/phrases.json`.
-4. **Besetzung**: neue Figuren für jedes Video in `scene.json` → `cast`. Design-Sheet zeigen.
-5. **Szenenplan** `projects/<slug>/scene.json` (Format: `docs/SCENE_FORMAT.md`), Zeiten über `"word": i`:
+2. **Besetzung + Stimmen** (vor der Tonaufnahme):
+   - Jede Figur in `scene.json` → `cast` bekommt `name` (wie im Skript), `gender` (`m`/`w`) und `age` (`kind`/`jung`/`mittel`/`alt`).
+   - `python3 tools/voices.py projects/<slug>` wählt die Stimmen automatisch aus der ElevenLabs-Bibliothek, nur nach Geschlecht und Alter (Akzent egal, beliebteste zuerst). Keine zwei Figuren mit derselben Stimme oder demselben Sprecher, keine wie der Erzähler. Die Wahl steht danach fest in `scene.json` (`voice` je Figur, `narrator` oben).
+   - Erzähler: ElevenLabs „Helmut - Distinctive and Authentic“ (`5KvpaGteYkNayiswuX2h`).
+   - Hörproben (kostenlos, ca. 7 s, oft Englisch): `projects/<slug>/voices/<figur>.mp3` und alle zusammen in `voices/alle.mp3`, Liste in `voices/LISTE.md`. **Dem Nutzer die Liste „Figur → Stimme“ mit Hörproben zeigen, bevor die Tonspur entsteht.** Deutsche Proben: `--deutsch` (kostet ca. 90 Zeichen je Stimme, erst nach OK `--yes`). Eine Figur neu besetzen: `--neu <id>`.
+   - Bibliotheks-Stimmen müssen in „Meine Stimmen“ liegen (Starter: 10 Plätze). voices.py legt sie mit „SM “ vorne an; `--aufraeumen` löscht „SM “-Stimmen, die das Projekt nicht braucht.
+3. **Stimme (ElevenLabs Starter, 40.000 Zeichen/Monat)**: `python3 tools/tts.py projects/<slug>/script.txt projects/<slug>/work/voice.mp3` zeigt Kosten je Sprecher, erst nach OK mit `--yes` (ein Take). Erzeugt jeden Abschnitt mit der richtigen Stimme (Modell `eleven_v3`, Deutsch), setzt sie mit kurzen Pausen zusammen und schreibt `work/segments.json` (Sprecher, Zeiten, Zeichen-Zeitstempel). Ein Video mit 8–10 min braucht etwa 9.000 Zeichen.
+   - Alternative Vidrush (nur eine Stimme): `vidrush_voiceover_quote` → Preis nennen → nach OK `vidrush_voiceover_generate` (ein Take, providerVoiceId der Stimme, languageCode `de`) → `vidrush_voiceover_get` → `audioUrl` nach `work/voice.mp3` laden.
+4. **Timing**: `python3 tools/timing.py projects/<slug>/work/voice.mp3 projects/<slug>/script.txt` → `work/words.json` (jedes Wort mit Sprecher `sp`), `work/phrases.json`, `work/mouth.json` (Mundöffnung pro Frame). Nutzt die Zeitstempel aus `segments.json`; ohne sie Whisper.
+   - Mund: Die Figur, deren Zeile gerade läuft, bewegt den Mund automatisch im Takt der Lautstärke (4 Stufen). Dafür muss sie im Shot als Darsteller stehen (`who` = cast-ID) und ihr Gesicht sichtbar sein. Während der Erzähler spricht, bleiben die Münder zu (außer bei `talk`-Beats).
+   - Figuren-Sätze im Szenenplan immer mit Close/Medium auf die sprechende Figur zeigen, die anderen reagieren.
+5. **Aussehen**: Figuren in `cast` gestalten (Outfit, Haare …), passend zu Geschlecht und Alter (`kind: true`, `size` ~0.75 für Kinder). Design-Sheet zeigen.
+6. **Szenenplan** `projects/<slug>/scene.json` (Format: `docs/SCENE_FORMAT.md`), Zeiten über `"word": i`:
    - Neue Einstellung spätestens alle 2–3 s (Langform darf etwas ruhiger sein als Shorts, nie über 4 s).
    - Jeder Satzteil bekommt eine Handlung der Figur UND eine Kamerabewegung. Gesichter wechseln alle 0,5–1 s.
    - In mindestens einem Viertel der Shots 3+ Figuren (Reaktionen). Jedes Substantiv bekommt ein Bild (Schild, Requisite, Effekt).
    - Ein Set pro Kapitel-Abschnitt, Wechsel per Reißschwenk. Kamera-Typen und Blickwinkel abwechseln, nie zweimal hintereinander dieselbe Bildgröße.
-6. **Bauen + Prüfen**: `python3 tools/build_project.py projects/<slug>`, dann ein Standbild aus der Mitte jedes Shots: `node tools/render.mjs projects/<slug> projects/<slug>/stills mid 0.5` und Kontaktbogen ansehen. Leere Bilder, abgeschnittene Gesichter, Verdeckungen korrigieren.
+7. **Bauen + Prüfen**: `python3 tools/build_project.py projects/<slug>`, dann ein Standbild aus der Mitte jedes Shots: `node tools/render.mjs projects/<slug> projects/<slug>/stills mid 0.5` und Kontaktbogen ansehen. Leere Bilder, abgeschnittene Gesichter, Verdeckungen korrigieren.
    - **FREIGABE 2: Kontaktbogen vom Nutzer bestätigen lassen.**
-7. **Ton**: Untertitel `python3 tools/captions.py projects/<slug>/work/words.json projects/<slug>/work/captions.ass`; Mischung (Stimme + Musik ~20 dB leiser + Effekte) nach `work/mix.wav`. Bis die Mischung automatisiert ist: `ffmpeg -i work/voice.mp3 -ar 48000 -ac 2 work/mix.wav`.
-8. **Render-Paket**: `python3 tools/package.py projects/<slug> --name <Titel>` → Ordner `package/` auf den PC kopieren, `RENDER.bat` doppelklicken. Gerendert wird nur auf dem PC des Nutzers, die Cloud macht nur Standbilder.
+8. **Ton**: Untertitel `python3 tools/captions.py projects/<slug>/work/words.json projects/<slug>/work/captions.ass`; Mischung (Stimme + Musik ~20 dB leiser + Effekte) nach `work/mix.wav`. Bis die Mischung automatisiert ist: `ffmpeg -i work/voice.mp3 -ar 48000 -ac 2 work/mix.wav`.
+9. **Render-Paket**: `python3 tools/package.py projects/<slug> --name <Titel>` → Ordner `package/` auf den PC kopieren, `RENDER.bat` doppelklicken. Gerendert wird nur auf dem PC des Nutzers, die Cloud macht nur Standbilder.
 
 ## Regeln
 - Stil übernehmen, nicht kopieren: eigene Figuren, Geschichten und Sets. Keine Figuren, Namen oder Logos fremder Kanäle.
 - Figuren sind die einzigen 2D-Elemente. Alles andere (Münzen, Schilder, Rauch, Effekte) ist echtes 3D mit Umriss.
 - Figuren bleiben unbeleuchtet (Gesichter immer weiß), egal welches Licht im Set ist.
-- Vidrush: erst Preis nennen, dann auf OK warten, ein Take. Keine API-Keys ins Repo.
+- ElevenLabs/Vidrush: erst Kosten nennen, dann auf OK warten, ein Take. Keine API-Keys ins Repo und nie im Chat; in der Cloud kommt der Schlüssel über das Netzwerk-Geheimnis (api.elevenlabs.io, Header `xi-api-key`), auf dem PC über `ELEVENLABS_API_KEY`.
 - Nie ein altes Render überschreiben (RENDER.bat nummeriert selbst hoch).
 
 ## Aufbau
 ```
 engine/web/        Renderer (main.js), Director (director.js), Sets (sets/*.js), three.js, Texturen (paint.js)
 engine/characters/ Figuren-Renderer (rick.js, rick_ext.js) aus dem Kit
-tools/             build_project.py, render.mjs (Cloud-Standbilder), timing.py, captions.py, package.py, pc/ (PC-Render)
-projects/<slug>/   script.txt, scene.json, work/ (voice.mp3, words.json, captions.ass, mix.wav)
+tools/             voices.py (Stimmenwahl), tts.py (Ton), script_parse.py, timing.py, build_project.py,
+                   render.mjs (Cloud-Standbilder), captions.py, package.py, pc/ (PC-Render)
+projects/<slug>/   script.txt, scene.json, voices/ (Hörproben, LISTE.md),
+                   work/ (voice.mp3, segments.json, words.json, mouth.json, captions.ass, mix.wav)
 docs/              SCENE_FORMAT.md, kit/ (Original-Doku des Kits)
 blender/           Blender-Weg aus dem Kit (noch nicht an 16:9 angepasst)
 ```

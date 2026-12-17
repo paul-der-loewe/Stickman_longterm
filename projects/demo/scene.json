@@ -1,431 +1,499 @@
 {
- "title": "Demo: Der Kassierer (ohne Ton)",
- "fps": 30,
- "duration": 20,
- "cast": {
-  "hero": {
-   "outfit": "suit",
-   "top": "#3d6fb8",
-   "tie": "#c7352f",
-   "hairStyle": "hair",
-   "hair": "#3a2a22"
+  "title": "Demo: Der Kassierer (ohne Ton)",
+  "fps": 30,
+  "duration": 20,
+  "cast": {
+    "hero": {
+      "outfit": "suit",
+      "top": "#3d6fb8",
+      "tie": "#c7352f",
+      "hairStyle": "hair",
+      "hair": "#3a2a22",
+      "name": "Paul",
+      "gender": "m",
+      "age": "jung",
+      "voice": {
+        "id": "UgBBYS2sOqTuMpoF3BR0",
+        "name": "Mark - Natural Conversations",
+        "owner": "024c9393c6380665357f60b1062c863cd635d79791f13d6f0a834a319d5ff56c",
+        "lang": "en",
+        "accent": "american",
+        "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/f94e260200764678babc807b935bfb0b/voices/UgBBYS2sOqTuMpoF3BR0/0Oc7jiXwWN9kRTXfQsmw.mp3"
+      }
+    },
+    "boss": {
+      "outfit": "suit",
+      "top": "#2b2f3d",
+      "tie": "#f0bf3a",
+      "hat": "tophat",
+      "moustache": true,
+      "name": "Krause",
+      "gender": "m",
+      "age": "alt",
+      "voice": {
+        "id": "NOpBlnGInO9m6vDvFkFC",
+        "name": "Spuds Oxley - Grandpa ",
+        "owner": "ae23ca715ed6b339e4ad22f2d45dd40b36a6449e031b4f8970bfe29524bd1bbc",
+        "lang": "en",
+        "accent": "american",
+        "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/64971298bfc24086b69026970a21f1f9/voices/NOpBlnGInO9m6vDvFkFC/M4xySW4rr1SbAKKwMAtI.mp3"
+      }
+    },
+    "m1": {
+      "outfit": "tee",
+      "top": "#e8822e",
+      "pants": "#3b3f52",
+      "hat": "cap",
+      "hatCol": "#3f9a5a",
+      "name": "Kalle",
+      "gender": "m",
+      "age": "mittel",
+      "voice": {
+        "id": "IRHApOXLvnW57QJPQH2P",
+        "name": "Adam - American, Dark and Tough",
+        "owner": "7f002cc08b25f133975f64e7400e04182de633b1fc447e277e57871888ffead6",
+        "lang": "en",
+        "accent": "american",
+        "preview": "https://api.us.elevenlabs.io/v1/voices/IRHApOXLvnW57QJPQH2P/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiNEdXZzBVd1FLWGJpVkZPMFRybDRqTURTVGI4MiIsImZpbGVuYW1lIjoiNzc1ODgyMmYtYzk4Yy00ZGI5LWFiMGEtMTg2YjZhMTNiZTFhLm1wMyIsInRpbWVzdGFtcCI6MTc5NzQ5MDgwMDAwMDAwMH0%3D"
+      }
+    },
+    "m2": {
+      "outfit": "dress",
+      "top": "#7a4fa0",
+      "hairStyle": "bun",
+      "hair": "#5a3b2a",
+      "name": "Frau Berg",
+      "gender": "w",
+      "age": "mittel",
+      "voice": {
+        "id": "1qEiC6qsybMkmnNdVMbK",
+        "name": "Monika Sogam - Calm and Natural",
+        "owner": "f87f057c2250691953ac2e6227859706764bd08c88a055a18c74261957885a51",
+        "lang": "hi",
+        "accent": "standard",
+        "preview": "https://api.us.elevenlabs.io/v1/voices/1qEiC6qsybMkmnNdVMbK/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI1MTRkOTRlOTI0MWM0OGU4Yjc5MDUzNzU3MjljNDM2ZiIsImZpbGVuYW1lIjoiSG9UNEE0OHJwMVp4RlYyYUFRdlQubXAzIiwidGltZXN0YW1wIjoxNzk3NDkwODAwMDAwMDAwfQ%3D%3D"
+      }
+    },
+    "kid": {
+      "outfit": "school",
+      "top": "#e0574f",
+      "hairStyle": "pigtails",
+      "hair": "#6b4226",
+      "kid": true,
+      "size": 0.75,
+      "name": "Mia",
+      "gender": "w",
+      "age": "kind",
+      "voice": {
+        "id": "nDJIICjR9zfJExIFeSCN",
+        "name": "Emmaline - young British girl",
+        "owner": "2d45e341c1672ec1b7a9c952a12dc504a49a8b21a672441a7a5f4e9fa1ee4029",
+        "lang": "en",
+        "accent": "british",
+        "preview": "https://storage.googleapis.com/eleven-public-prod/custom/voices/nDJIICjR9zfJExIFeSCN/QCyFH02mR1zeVFE0bC4x.mp3"
+      }
+    }
   },
-  "boss": {
-   "outfit": "suit",
-   "top": "#2b2f3d",
-   "tie": "#f0bf3a",
-   "hat": "tophat",
-   "moustache": true
-  },
-  "m1": {
-   "outfit": "tee",
-   "top": "#e8822e",
-   "pants": "#3b3f52",
-   "hat": "cap",
-   "hatCol": "#3f9a5a"
-  },
-  "m2": {
-   "outfit": "dress",
-   "top": "#7a4fa0",
-   "hairStyle": "bun",
-   "hair": "#5a3b2a"
+  "shots": [
+    {
+      "id": "hook",
+      "t": 0,
+      "set": "street",
+      "light": "day",
+      "cam": {
+        "type": "push_in",
+        "target": "hero",
+        "from": "wide",
+        "to": "full",
+        "az": -18,
+        "thirds": "left"
+      },
+      "actors": [
+        {
+          "who": "hero",
+          "at": [
+            -5,
+            1
+          ],
+          "expr": "grin",
+          "R": "holdUp",
+          "propR": "cash",
+          "beats": [
+            {
+              "t": 0.3,
+              "walkTo": "shop",
+              "dur": 2.4
+            },
+            {
+              "t": 2.8,
+              "expr": "beam",
+              "L": "wave",
+              "hop": 0.15
+            }
+          ]
+        },
+        {
+          "who": "m1",
+          "at": [
+            2,
+            -1
+          ],
+          "expr": "bored",
+          "L": "hip"
+        }
+      ],
+      "fx": [
+        {
+          "type": "coins",
+          "t": 1.2,
+          "at": "hero",
+          "n": 16,
+          "dur": 1.5
+        },
+        {
+          "type": "sign",
+          "text": "HEUTE\nJACKPOT!",
+          "at": [
+            -1.2,
+            -4.6
+          ],
+          "y": 1.4,
+          "w": 1.2,
+          "h": 0.8,
+          "t": 0.6,
+          "bg": "#ffe9a8"
+        }
+      ]
+    },
+    {
+      "id": "spott",
+      "t": 3.6,
+      "set": "street",
+      "light": "day",
+      "cam": {
+        "type": "orbit",
+        "target": [
+          "hero",
+          "m1",
+          "m2"
+        ],
+        "framing": "full",
+        "az": 10,
+        "sweep": 24
+      },
+      "actors": [
+        {
+          "who": "hero",
+          "expr": "smile",
+          "beats": [
+            {
+              "t": 4.6,
+              "expr": "nervous"
+            },
+            {
+              "t": 5.8,
+              "expr": "stern",
+              "L": "cross",
+              "R": "cross"
+            }
+          ]
+        },
+        {
+          "who": "m1",
+          "at": [
+            -3.6,
+            -3.2
+          ],
+          "expr": "laugh",
+          "R": "point",
+          "L": "hang",
+          "beats": [
+            {
+              "t": 3.9,
+              "talk": 1.2
+            },
+            {
+              "t": 5.2,
+              "L": "hip",
+              "expr": "smirk"
+            }
+          ]
+        },
+        {
+          "who": "m2",
+          "at": [
+            -7.6,
+            -3.6
+          ],
+          "expr": "smirk",
+          "L": "mouth",
+          "beats": [
+            {
+              "t": 4.4,
+              "expr": "laugh",
+              "R": "point"
+            },
+            {
+              "t": 5.6,
+              "talk": 1.0
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "exclaim",
+          "t": 4.6,
+          "at": "hero",
+          "dur": 1.0
+        }
+      ]
+    },
+    {
+      "id": "idee",
+      "t": 7.0,
+      "set": "street",
+      "light": "day",
+      "cam": {
+        "type": "push_in",
+        "target": "hero",
+        "from": "medium",
+        "to": "close",
+        "az": 25,
+        "thirds": "right"
+      },
+      "actors": [
+        {
+          "who": "hero",
+          "expr": "think",
+          "R": "chin",
+          "beats": [
+            {
+              "t": 8.2,
+              "expr": "sly",
+              "look": 0.6
+            },
+            {
+              "t": 9.2,
+              "expr": "grin",
+              "R": "up",
+              "hop": 0.1
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "question",
+          "t": 7.2,
+          "at": "hero",
+          "dur": 1.6
+        },
+        {
+          "type": "sparkle",
+          "t": 9.2,
+          "at": "hero",
+          "dur": 0.8
+        }
+      ]
+    },
+    {
+      "id": "buero",
+      "t": 10.0,
+      "set": "office",
+      "light": "interior",
+      "cam": {
+        "type": "truck",
+        "target": [
+          "hero",
+          "boss"
+        ],
+        "framing": "full",
+        "az": -8,
+        "dist": 1.2,
+        "in": "whip"
+      },
+      "actors": [
+        {
+          "who": "boss",
+          "at": "behindDesk",
+          "expr": "stern",
+          "L": "cross",
+          "R": "cross",
+          "beats": [
+            {
+              "t": 11.0,
+              "talk": 1.4,
+              "R": "point",
+              "expr": "angry"
+            }
+          ]
+        },
+        {
+          "who": "hero",
+          "at": [
+            2.5,
+            0.8
+          ],
+          "expr": "smugsmile",
+          "beats": [
+            {
+              "t": 10.2,
+              "walkTo": [
+                1.6,
+                -1.3
+              ],
+              "dur": 1.6
+            },
+            {
+              "t": 12.4,
+              "R": "holdUp",
+              "propR": "bill",
+              "talk": 1.4
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "sign",
+          "text": "CHEF",
+          "at": [
+            0,
+            -2.1
+          ],
+          "y": 0.95,
+          "w": 0.7,
+          "h": 0.25,
+          "t": 10.0
+        }
+      ]
+    },
+    {
+      "id": "schock",
+      "t": 14.0,
+      "set": "office",
+      "light": "interior",
+      "kicks": [
+        14.6
+      ],
+      "cam": {
+        "type": "push_in",
+        "target": "boss",
+        "from": "medium",
+        "to": "close",
+        "az": 12
+      },
+      "actors": [
+        {
+          "who": "boss",
+          "expr": "shock",
+          "L": "up",
+          "R": "up",
+          "beats": [
+            {
+              "t": 14.6,
+              "squash": true
+            },
+            {
+              "t": 15.6,
+              "expr": "nervous",
+              "L": "mouth",
+              "R": "mouth"
+            }
+          ]
+        },
+        {
+          "who": "hero",
+          "expr": "smirk",
+          "R": "holdUp",
+          "propR": "bill"
+        }
+      ],
+      "fx": [
+        {
+          "type": "coins",
+          "t": 14.5,
+          "at": "boss",
+          "n": 30,
+          "dur": 2.0,
+          "r": 1.4
+        },
+        {
+          "type": "exclaim",
+          "t": 14.6,
+          "at": "boss",
+          "dur": 1.2
+        }
+      ]
+    },
+    {
+      "id": "ende",
+      "t": 17.0,
+      "set": "office",
+      "light": "interior",
+      "cam": {
+        "type": "pull_back",
+        "target": [
+          "hero",
+          "boss"
+        ],
+        "from": "full",
+        "to": "wide",
+        "az": -15
+      },
+      "actors": [
+        {
+          "who": "boss",
+          "expr": "shock",
+          "L": "mouth",
+          "R": "hang",
+          "beats": [
+            {
+              "t": 17.8,
+              "expr": "nervous"
+            }
+          ]
+        },
+        {
+          "who": "hero",
+          "expr": "beam",
+          "L": "wave",
+          "R": "up",
+          "beats": [
+            {
+              "t": 17.3,
+              "hop": 0.2
+            },
+            {
+              "t": 18.4,
+              "hop": 0.2
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "confetti",
+          "t": 17.0,
+          "at": "hero",
+          "n": 50,
+          "dur": 2.5,
+          "r": 2.0
+        },
+        {
+          "type": "bills",
+          "t": 17.4,
+          "at": "boss",
+          "n": 20,
+          "dur": 2.0
+        }
+      ]
+    }
+  ],
+  "narrator": {
+    "id": "5KvpaGteYkNayiswuX2h",
+    "name": "Helmut - Distinctive and Authentic",
+    "owner": "2cf3785cce84abdefb1ef5e0d850a14e8566318dcfc9240163df12ad681955ae"
   }
- },
- "shots": [
-  {
-   "id": "hook",
-   "t": 0,
-   "set": "street",
-   "light": "day",
-   "cam": {
-    "type": "push_in",
-    "target": "hero",
-    "from": "wide",
-    "to": "full",
-    "az": -18,
-    "thirds": "left"
-   },
-   "actors": [
-    {
-     "who": "hero",
-     "at": [
-      -5,
-      1
-     ],
-     "expr": "grin",
-     "R": "holdUp",
-     "propR": "cash",
-     "beats": [
-      {
-       "t": 0.3,
-       "walkTo": "shop",
-       "dur": 2.4
-      },
-      {
-       "t": 2.8,
-       "expr": "beam",
-       "L": "wave",
-       "hop": 0.15
-      }
-     ]
-    },
-    {
-     "who": "m1",
-     "at": [
-      2,
-      -1
-     ],
-     "expr": "bored",
-     "L": "hip"
-    }
-   ],
-   "fx": [
-    {
-     "type": "coins",
-     "t": 1.2,
-     "at": "hero",
-     "n": 16,
-     "dur": 1.5
-    },
-    {
-     "type": "sign",
-     "text": "HEUTE\nJACKPOT!",
-     "at": [
-      -1.2,
-      -4.6
-     ],
-     "y": 1.4,
-     "w": 1.2,
-     "h": 0.8,
-     "t": 0.6,
-     "bg": "#ffe9a8"
-    }
-   ]
-  },
-  {
-   "id": "spott",
-   "t": 3.6,
-   "set": "street",
-   "light": "day",
-   "cam": {
-    "type": "orbit",
-    "target": [
-     "hero",
-     "m1",
-     "m2"
-    ],
-    "framing": "full",
-    "az": 10,
-    "sweep": 24
-   },
-   "actors": [
-    {
-     "who": "hero",
-     "expr": "smile",
-     "beats": [
-      {
-       "t": 4.6,
-       "expr": "nervous"
-      },
-      {
-       "t": 5.8,
-       "expr": "stern",
-       "L": "cross",
-       "R": "cross"
-      }
-     ]
-    },
-    {
-     "who": "m1",
-     "at": [
-      -3.6,
-      -3.2
-     ],
-     "expr": "laugh",
-     "R": "point",
-     "L": "hang",
-     "beats": [
-      {
-       "t": 3.9,
-       "talk": 1.2
-      },
-      {
-       "t": 5.2,
-       "L": "hip",
-       "expr": "smirk"
-      }
-     ]
-    },
-    {
-     "who": "m2",
-     "at": [
-      -7.6,
-      -3.6
-     ],
-     "expr": "smirk",
-     "L": "mouth",
-     "beats": [
-      {
-       "t": 4.4,
-       "expr": "laugh",
-       "R": "point"
-      },
-      {
-       "t": 5.6,
-       "talk": 1.0
-      }
-     ]
-    }
-   ],
-   "fx": [
-    {
-     "type": "exclaim",
-     "t": 4.6,
-     "at": "hero",
-     "dur": 1.0
-    }
-   ]
-  },
-  {
-   "id": "idee",
-   "t": 7.0,
-   "set": "street",
-   "light": "day",
-   "cam": {
-    "type": "push_in",
-    "target": "hero",
-    "from": "medium",
-    "to": "close",
-    "az": 25,
-    "thirds": "right"
-   },
-   "actors": [
-    {
-     "who": "hero",
-     "expr": "think",
-     "R": "chin",
-     "beats": [
-      {
-       "t": 8.2,
-       "expr": "sly",
-       "look": 0.6
-      },
-      {
-       "t": 9.2,
-       "expr": "grin",
-       "R": "up",
-       "hop": 0.1
-      }
-     ]
-    }
-   ],
-   "fx": [
-    {
-     "type": "question",
-     "t": 7.2,
-     "at": "hero",
-     "dur": 1.6
-    },
-    {
-     "type": "sparkle",
-     "t": 9.2,
-     "at": "hero",
-     "dur": 0.8
-    }
-   ]
-  },
-  {
-   "id": "buero",
-   "t": 10.0,
-   "set": "office",
-   "light": "interior",
-   "cam": {
-    "type": "truck",
-    "target": [
-     "hero",
-     "boss"
-    ],
-    "framing": "full",
-    "az": -8,
-    "dist": 1.2,
-    "in": "whip"
-   },
-   "actors": [
-    {
-     "who": "boss",
-     "at": "behindDesk",
-     "expr": "stern",
-     "L": "cross",
-     "R": "cross",
-     "beats": [
-      {
-       "t": 11.0,
-       "talk": 1.4,
-       "R": "point",
-       "expr": "angry"
-      }
-     ]
-    },
-    {
-     "who": "hero",
-     "at": [
-      2.5,
-      0.8
-     ],
-     "expr": "smugsmile",
-     "beats": [
-      {
-       "t": 10.2,
-       "walkTo": [
-        1.6,
-        -1.3
-       ],
-       "dur": 1.6
-      },
-      {
-       "t": 12.4,
-       "R": "holdUp",
-       "propR": "bill",
-       "talk": 1.4
-      }
-     ]
-    }
-   ],
-   "fx": [
-    {
-     "type": "sign",
-     "text": "CHEF",
-     "at": [
-      0,
-      -2.1
-     ],
-     "y": 0.95,
-     "w": 0.7,
-     "h": 0.25,
-     "t": 10.0
-    }
-   ]
-  },
-  {
-   "id": "schock",
-   "t": 14.0,
-   "set": "office",
-   "light": "interior",
-   "kicks": [
-    14.6
-   ],
-   "cam": {
-    "type": "push_in",
-    "target": "boss",
-    "from": "medium",
-    "to": "close",
-    "az": 12
-   },
-   "actors": [
-    {
-     "who": "boss",
-     "expr": "shock",
-     "L": "up",
-     "R": "up",
-     "beats": [
-      {
-       "t": 14.6,
-       "squash": true
-      },
-      {
-       "t": 15.6,
-       "expr": "nervous",
-       "L": "mouth",
-       "R": "mouth"
-      }
-     ]
-    },
-    {
-     "who": "hero",
-     "expr": "smirk",
-     "R": "holdUp",
-     "propR": "bill"
-    }
-   ],
-   "fx": [
-    {
-     "type": "coins",
-     "t": 14.5,
-     "at": "boss",
-     "n": 30,
-     "dur": 2.0,
-     "r": 1.4
-    },
-    {
-     "type": "exclaim",
-     "t": 14.6,
-     "at": "boss",
-     "dur": 1.2
-    }
-   ]
-  },
-  {
-   "id": "ende",
-   "t": 17.0,
-   "set": "office",
-   "light": "interior",
-   "cam": {
-    "type": "pull_back",
-    "target": [
-     "hero",
-     "boss"
-    ],
-    "from": "full",
-    "to": "wide",
-    "az": -15
-   },
-   "actors": [
-    {
-     "who": "boss",
-     "expr": "shock",
-     "L": "mouth",
-     "R": "hang",
-     "beats": [
-      {
-       "t": 17.8,
-       "expr": "nervous"
-      }
-     ]
-    },
-    {
-     "who": "hero",
-     "expr": "beam",
-     "L": "wave",
-     "R": "up",
-     "beats": [
-      {
-       "t": 17.3,
-       "hop": 0.2
-      },
-      {
-       "t": 18.4,
-       "hop": 0.2
-      }
-     ]
-    }
-   ],
-   "fx": [
-    {
-     "type": "confetti",
-     "t": 17.0,
-     "at": "hero",
-     "n": 50,
-     "dur": 2.5,
-     "r": 2.0
-    },
-    {
-     "type": "bills",
-     "t": 17.4,
-     "at": "boss",
-     "n": 20,
-     "dur": 2.0
-    }
-   ]
-  }
- ]
 }

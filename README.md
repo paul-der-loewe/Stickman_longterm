@@ -5,9 +5,9 @@ Automatische deutsche Stickman-Videos (8–10 Minuten, 16:9) aus einer kurzen Th
 Aufbauend auf dem [Ricks Clips Style Kit](docs/kit/) von @caesarscales (MIT-Lizenz, siehe `docs/kit/LICENSE_KIT.txt`). Neu gegenüber dem Kit: Die Welt und die Einstellungen werden nicht mehr für jedes Video von Hand programmiert. Ein Szenenplan (`scene.json`) beschreibt Sets, Figuren, Aktionen und Kamerabewegungen, und die Engine setzt ihn automatisch um.
 
 ## Ablauf
-1. Thema → Gliederung → Skript (Freigabe)
-2. Stimme mit Vidrush Voice Studio
-3. Wort-Timing mit Whisper
+1. Thema → Gliederung → Skript mit Erzähler und kurzen Figuren-Sätzen `[Name]: …` (Freigabe)
+2. Stimmen automatisch aus der ElevenLabs-Bibliothek nach Geschlecht und Alter (`tools/voices.py`), Liste mit Hörproben
+3. Tonspur mit ElevenLabs (`tools/tts.py`), Wort-Timing, Sprecher und Mundbewegung (`tools/timing.py`)
 4. Szenenplan `scene.json` → Engine → Kontaktbogen (Freigabe)
 5. Untertitel + Tonmischung
 6. Render-Paket → `RENDER.bat` auf dem PC
