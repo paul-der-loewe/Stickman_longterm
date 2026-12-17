@@ -104,7 +104,12297 @@
    "glow": "#3dff8a"
   }
  },
- "shots": [],
+ "shots": [
+  {
+   "id": "s000_0",
+   "word": 0,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "crane",
+    "target": "center",
+    "framing": "establish",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "grin"
+    },
+    {
+     "who": "kaiser",
+     "at": "kaiserGarden",
+     "expr": "neutral"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -4.6,
+      -1.4
+     ],
+     "expr": "smile"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "LINDENSTRASSE",
+     "at": [
+      0.0,
+      -1.2
+     ],
+     "w": 2.38,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 0,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s001_1",
+   "word": 7,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "kino",
+    "framing": "wide",
+    "az": 12,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": "kino",
+     "expr": "beam",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.4,
+      0.3
+     ],
+     "expr": "laugh"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -2.2,
+      0.3
+     ],
+     "expr": "grin",
+     "R": "wave"
+    }
+   ],
+   "fx": [
+    {
+     "type": "confetti",
+     "at": "kino",
+     "word": 7,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s002_2",
+   "word": 13,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "truck",
+    "target": "hedge",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "hedge",
+     "expr": "stern",
+     "R": "hold",
+     "propR": "zollstock"
+    },
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "smirk",
+     "L": "hip"
+    },
+    {
+     "who": "mia",
+     "at": [
+      0.85,
+      -2.05
+     ],
+     "expr": "bored",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "question",
+     "at": "kaiser",
+     "word": 13,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s003_2.5",
+   "word": 16,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "medium",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "smirk",
+     "L": "hip"
+    },
+    {
+     "who": "kaiser",
+     "at": "hedge",
+     "expr": "stern",
+     "R": "hold",
+     "propR": "zollstock"
+    },
+    {
+     "who": "mia",
+     "at": [
+      0.85,
+      -2.05
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s004_3",
+   "word": 20,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "sly"
+    },
+    {
+     "who": "kaiser",
+     "at": "hedge",
+     "expr": "stern"
+    }
+   ]
+  },
+  {
+   "id": "s005_4",
+   "word": 22,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "pull_back",
+    "target": "front",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "smile",
+     "R": "wave"
+    },
+    {
+     "who": "mia",
+     "at": "benDoor",
+     "expr": "neutral"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -1.75,
+      -3.0
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s006_5",
+   "word": 27,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "benDoor",
+    "framing": "full",
+    "az": 16,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -3.4,
+      -1.4
+     ],
+     "expr": "grin",
+     "R": "point"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -1.9,
+      -2.5
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -4.15,
+      -3.0
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "NR. 17",
+     "at": [
+      -4.6,
+      -2.6
+     ],
+     "w": 1.26,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 27,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s007_6",
+   "word": 34,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "medium",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "nervous"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -1.0,
+      -1.6
+     ],
+     "expr": "angry",
+     "L": "hip"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -0.1,
+      -2.8
+     ],
+     "expr": "nervous",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "62 QM\n4 LEUTE\n1 BAD",
+     "at": [
+      0.2,
+      -1.8
+     ],
+     "w": 1.42,
+     "h": 1.04,
+     "y": 2.35,
+     "word": 34,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s008_6.5",
+   "word": 37,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": [
+     "mia",
+     "ben"
+    ],
+    "framing": "full",
+    "az": 12,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "nervous"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -1.0,
+      -1.6
+     ],
+     "expr": "angry",
+     "L": "hip"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -0.1,
+      -2.8
+     ],
+     "expr": "nervous",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "1 BAD!",
+     "at": [
+      0.2,
+      -1.8
+     ],
+     "w": 1.26,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 37,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s009_7",
+   "word": 40,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "shock",
+     "L": "up",
+     "R": "up"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "MEIN ZIMMER:\n6 QM",
+     "at": [
+      -1.0,
+      -1.8
+     ],
+     "w": 2.22,
+     "h": 0.8,
+     "y": 2.35,
+     "word": 40,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s010_8",
+   "word": 51,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "truck",
+    "target": "ben",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "laugh",
+     "beats": [
+      {
+       "word": 51,
+       "dt": 0.4,
+       "hop": 0.25,
+       "squash": true
+      }
+     ]
+    },
+    {
+     "who": "mia",
+     "at": [
+      -0.7,
+      -2.9
+     ],
+     "expr": "laugh",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -2.95,
+      -3.0
+     ],
+     "expr": "laugh",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "at": "ben",
+     "word": 51,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s011_9",
+   "word": 57,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "mia",
+    "framing": "close",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": "benDoor",
+     "expr": "angry",
+     "R": "point"
+    },
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "nervous"
+    }
+   ],
+   "fx": [
+    {
+     "type": "exclaim",
+     "at": "mia",
+     "word": 57,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s012_10",
+   "word": 58,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": [
+     "mia",
+     "ben"
+    ],
+    "framing": "medium",
+    "az": -24,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": "benDoor",
+     "expr": "angry",
+     "R": "point",
+     "L": "hip"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -3.0,
+      -1.6
+     ],
+     "expr": "nervous",
+     "L": "chin"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -2.15,
+      -2.9
+     ],
+     "expr": "nervous",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "SOCKEN!",
+     "at": [
+      -3.6,
+      -2.4
+     ],
+     "w": 1.42,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 58,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s013_10.5",
+   "word": 63,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -3.0,
+      -1.6
+     ],
+     "expr": "nervous",
+     "L": "chin"
+    },
+    {
+     "who": "mia",
+     "at": "benDoor",
+     "expr": "angry",
+     "R": "point"
+    }
+   ]
+  },
+  {
+   "id": "s014_11",
+   "word": 68,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "truck",
+    "target": [
+     "mia",
+     "ben"
+    ],
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": "benDoor",
+     "expr": "smugsmile",
+     "L": "hip"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -3.0,
+      -1.6
+     ],
+     "expr": "bored"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -2.15,
+      -2.9
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "MIA",
+     "at": [
+      -5.2,
+      -2.0
+     ],
+     "w": 0.9,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 68,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s015_12",
+   "word": 74,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "crane",
+    "target": "mia",
+    "framing": "medium",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": "benDoor",
+     "expr": "beam",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -2.8,
+      -3.0
+     ],
+     "expr": "grin",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.45,
+      -2.5
+     ],
+     "expr": "grin",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "DAS GROSSE\nZIMMER",
+     "at": [
+      -5.4,
+      -2.0
+     ],
+     "w": 1.9,
+     "h": 0.8,
+     "y": 2.35,
+     "word": 74,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s016_13",
+   "word": 79,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "mia",
+    "framing": "close",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": "benDoor",
+     "expr": "smile",
+     "R": "wave"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "8 JAHRE",
+     "at": [
+      -5.2,
+      -2.0
+     ],
+     "w": 1.42,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 79,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s017_14",
+   "word": 82,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "truck",
+    "target": "kaiser",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserGarden",
+     "expr": "stern"
+    },
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "smile",
+     "R": "wave"
+    },
+    {
+     "who": "mia",
+     "at": [
+      2.1,
+      -3.0
+     ],
+     "expr": "bored",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s018_15",
+   "word": 86,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "kaiser",
+    "framing": "medium",
+    "az": 0,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "hedge",
+     "expr": "stern",
+     "R": "hold",
+     "propR": "zollstock"
+    },
+    {
+     "who": "mia",
+     "at": [
+      2.4,
+      -1.2
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": [
+      0.15,
+      -1.75
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "SAMSTAG",
+     "at": [
+      2.2,
+      -1.4
+     ],
+     "w": 1.42,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 86,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s019_16",
+   "word": 95,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "crane",
+    "target": "hedge",
+    "framing": "full",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "hedge",
+     "expr": "think",
+     "R": "holdUp",
+     "propR": "zollstock"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "mia",
+     "at": [
+      1.45,
+      -1.45
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "+1 CM?",
+     "at": [
+      0.0,
+      -2.0
+     ],
+     "w": 1.26,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 95,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s020_17",
+   "word": 106,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "close",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "hedge",
+     "expr": "angry",
+     "R": "holdUp",
+     "propR": "zollstock"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "2,3 CM",
+     "at": [
+      2.0,
+      -1.0
+     ],
+     "w": 1.26,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 106,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s021_18",
+   "word": 110,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "pull_back",
+    "target": "kaiser",
+    "framing": "medium",
+    "az": -25
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "hedge",
+     "expr": "smugsmile",
+     "R": "hold",
+     "propR": "book"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "bored"
+    },
+    {
+     "who": "mia",
+     "at": [
+      1.45,
+      -1.45
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s022_19",
+   "word": 114,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "keller",
+    "framing": "full",
+    "az": 12,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "keller",
+     "expr": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "s023_20",
+   "word": 120,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "pull_back",
+    "target": "keller",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "keller",
+     "expr": "bored"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "9 QM",
+     "at": [
+      -14.2,
+      -1.2
+     ],
+     "w": 0.94,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 120,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s024_21",
+   "word": 122,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": "regal",
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -12.0,
+      -1.4
+     ],
+     "expr": "think",
+     "L": "chin"
+    }
+   ]
+  },
+  {
+   "id": "s025_21.5",
+   "word": 127,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "loch",
+    "framing": "full",
+    "az": 0,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -11.4,
+      -1.4
+     ],
+     "expr": "neutral",
+     "R": "point"
+    }
+   ]
+  },
+  {
+   "id": "s026_22",
+   "word": 133,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "loch",
+    "framing": "close",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -11.4,
+      -1.6
+     ],
+     "expr": "think",
+     "R": "point"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "KLOPF KLOPF",
+     "at": [
+      -10.6,
+      -2.0
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 133,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s027_23",
+   "word": 136,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "medium",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -11.4,
+      -1.6
+     ],
+     "expr": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "type": "question",
+     "at": "ben",
+     "word": 136,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s028_24",
+   "word": 139,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "pull_back",
+    "target": "ben",
+    "framing": "close"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -11.4,
+      -1.6
+     ],
+     "expr": "sly",
+     "L": "chin"
+    }
+   ]
+  },
+  {
+   "id": "s029_25",
+   "word": 142,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "keller",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "keller",
+     "expr": "grin",
+     "R": "point"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "OBEN: VOLL\nUNTEN: FREI",
+     "at": [
+      -14.4,
+      -1.4
+     ],
+     "w": 2.06,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 142,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s030_26",
+   "word": 150,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "keller",
+     "expr": "stern",
+     "R": "point"
+    }
+   ]
+  },
+  {
+   "id": "s031_27",
+   "word": 152,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "ben",
+    "framing": "medium",
+    "az": 20,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "keller",
+     "expr": "grin",
+     "R": "holdUp"
+    }
+   ]
+  },
+  {
+   "id": "s032_28",
+   "word": 155,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "close",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "keller",
+     "expr": "beam",
+     "L": "up",
+     "R": "up"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "at": "ben",
+     "word": 155,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s033_29",
+   "word": 157,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "orbit",
+    "target": "benGarden",
+    "framing": "full",
+    "az": -24,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benGarden",
+     "expr": "grin",
+     "R": "holdUp",
+     "propR": "shovel"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "at": "ben",
+     "word": 157,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s034_30",
+   "word": 164,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": "regal",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -12.2,
+      -1.6
+     ],
+     "expr": "angry",
+     "L": "hold",
+     "R": "hold"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "at": "regal",
+     "word": 164,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s035_31",
+   "word": 170,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "loch",
+    "framing": "medium",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -11.0,
+      -1.4
+     ],
+     "expr": "angry",
+     "R": "holdUp",
+     "propR": "shovel"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "at": "loch",
+     "word": 170,
+     "dt": 0.2
+    }
+   ],
+   "kicks": [
+    {
+     "word": 170,
+     "dt": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s036_32",
+   "word": 176,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "loch",
+    "framing": "full",
+    "az": 12,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -11.0,
+      -1.2
+     ],
+     "expr": "nervous",
+     "R": "hold",
+     "propR": "shovel"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "1 STUNDE SPÄTER",
+     "at": [
+      -12.6,
+      -1.0
+     ],
+     "w": 2.4,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 176,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s037_33",
+   "word": 183,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "loch",
+    "framing": "wide",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -11.6,
+      -1.0
+     ],
+     "expr": "grin",
+     "R": "hold",
+     "propR": "shovel"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "LOCH = BADEWANNE",
+     "at": [
+      -10.8,
+      -1.6
+     ],
+     "w": 2.4,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 183,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    },
+    {
+     "type": "dust",
+     "at": "loch",
+     "word": 183,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s038_34",
+   "word": 188,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -11.6,
+      -1.0
+     ],
+     "expr": "nervous",
+     "L": "chin"
+    }
+   ]
+  },
+  {
+   "id": "s039_35",
+   "word": 197,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "pull_back",
+    "target": "keller",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "keller",
+     "expr": "shock",
+     "L": "up",
+     "R": "up"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "WOHIN MIT\nDER ERDE?",
+     "at": [
+      -14.4,
+      -1.4
+     ],
+     "w": 1.74,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 197,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    },
+    {
+     "type": "dust",
+     "at": "keller",
+     "word": 197,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s040_36",
+   "word": 202,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "tunnel",
+    "framing": "full",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "tunnel",
+     "expr": "bored",
+     "R": "hold",
+     "propR": "shovel"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "1 METER =\n1,5 TONNEN",
+     "at": [
+      -8.4,
+      -1.2
+     ],
+     "w": 1.9,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 202,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s041_37",
+   "word": 210,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "ben",
+    "framing": "medium",
+    "az": 16,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "tunnel",
+     "expr": "stern",
+     "R": "point"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "1 M",
+     "at": [
+      -8.2,
+      -1.2
+     ],
+     "w": 0.9,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 210,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s042_38",
+   "word": 215,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "tunnel",
+     "expr": "grin",
+     "R": "holdUp"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "10 M!",
+     "at": [
+      -8.2,
+      -1.2
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 215,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s043_39",
+   "word": 218,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "medium",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "sly",
+     "R": "holdUp",
+     "propR": "phone"
+    }
+   ]
+  },
+  {
+   "id": "s044_40",
+   "word": 225,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "close",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "grin",
+     "R": "holdUp",
+     "propR": "phone"
+    }
+   ]
+  },
+  {
+   "id": "s045_41",
+   "word": 230,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "push_in",
+    "target": "murat",
+    "framing": "medium",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": "right",
+     "expr": "sleepy",
+     "R": "holdUp",
+     "propR": "phone"
+    },
+    {
+     "who": "ben",
+     "at": [
+      8.0,
+      -1.5
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      5.75,
+      -2.05
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "23:00",
+     "at": [
+      7.6,
+      -0.6
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 230,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s046_42",
+   "word": 236,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "orbit",
+    "target": "murat",
+    "framing": "close",
+    "az": 0,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": "right",
+     "expr": "bored",
+     "R": "holdUp",
+     "propR": "phone"
+    }
+   ],
+   "fx": [
+    {
+     "type": "question",
+     "at": "murat",
+     "word": 236,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s047_43",
+   "word": 239,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "orbit",
+    "target": "murat",
+    "framing": "full",
+    "az": -24,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": "right",
+     "expr": "smile",
+     "R": "wave"
+    },
+    {
+     "who": "ben",
+     "at": [
+      8.0,
+      -1.5
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      5.75,
+      -2.05
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "MURAT",
+     "at": [
+      7.6,
+      -0.6
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 239,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s048_44",
+   "word": 242,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "truck",
+    "target": "wagon",
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -3.2,
+      -1.4
+     ],
+     "expr": "grin",
+     "R": "point"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.7,
+      -2.5
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.95,
+      -3.0
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "2 DINGE",
+     "at": [
+      -2.2,
+      -1.6
+     ],
+     "w": 1.42,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 242,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s049_45",
+   "word": 246,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "push_in",
+    "target": "murat",
+    "framing": "close",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -3.2,
+      -1.4
+     ],
+     "expr": "smugsmile",
+     "R": "thumb"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "BOLLERWAGEN\nKEINE FRAGEN",
+     "at": [
+      -2.0,
+      -1.6
+     ],
+     "w": 2.22,
+     "h": 0.8,
+     "y": 2.35,
+     "word": 246,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s050_46",
+   "word": 251,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": "loch",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -12.4,
+      -1.0
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -11.2,
+      -0.9
+     ],
+     "expr": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "20 MIN SPÄTER",
+     "at": [
+      -13.8,
+      -1.2
+     ],
+     "w": 2.38,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 251,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s051_46.5",
+   "word": 257,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "loch",
+    "framing": "medium",
+    "az": -8,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -11.2,
+      -0.9
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -12.4,
+      -1.0
+     ],
+     "expr": "grin",
+     "R": "point"
+    }
+   ],
+   "fx": [
+    {
+     "type": "question",
+     "at": "murat",
+     "word": 257,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s052_47",
+   "word": 264,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "murat",
+    "framing": "close",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -11.2,
+      -0.9
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -12.4,
+      -1.0
+     ],
+     "expr": "grin"
+    }
+   ]
+  },
+  {
+   "id": "s053_49",
+   "word": 270,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "murat",
+    "framing": "medium",
+    "az": 0,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -11.2,
+      -0.9
+     ],
+     "expr": "shock",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -9.7,
+      -2.0
+     ],
+     "expr": "shock",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "exclaim",
+     "at": "murat",
+     "word": 270,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s054_50",
+   "word": 274,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": -20
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -12.4,
+      -1.0
+     ],
+     "expr": "stern",
+     "R": "point"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -11.2,
+      -0.9
+     ],
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "id": "s055_51",
+   "word": 276,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": [
+     "ben",
+     "murat"
+    ],
+    "framing": "medium",
+    "az": 16,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -12.4,
+      -1.0
+     ],
+     "expr": "beam",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -11.2,
+      -0.9
+     ],
+     "expr": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "at": "ben",
+     "word": 276,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s056_52",
+   "word": 278,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "truck",
+    "target": "street",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -3.4,
+      0.4
+     ],
+     "expr": "sly"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -2.0,
+      0.5
+     ],
+     "expr": "sly",
+     "R": "hold"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -1.2,
+      -0.65
+     ],
+     "expr": "smirk",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s057_53",
+   "word": 284,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "orbit",
+    "target": "wagon",
+    "framing": "full",
+    "az": 12,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -3.4,
+      -1.2
+     ],
+     "expr": "grin",
+     "R": "holdUp"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -4.6,
+      -1.0
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -2.5,
+      -2.2
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "RUCKSÄCKE",
+     "at": [
+      -2.4,
+      -1.6
+     ],
+     "w": 1.74,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 284,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s058_53.5",
+   "word": 288,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "orbit",
+    "target": "ben",
+    "framing": "medium",
+    "az": -8,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -4.6,
+      -1.0
+     ],
+     "expr": "smugsmile",
+     "R": "holdUp",
+     "propR": "briefcase"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.4,
+      -1.2
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -2.5,
+      -2.2
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "KOFFER MIT\nURLAUBSAUFKLEBER",
+     "at": [
+      -3.0,
+      -2.2
+     ],
+     "w": 2.4,
+     "h": 0.8,
+     "y": 2.35,
+     "word": 288,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s059_54",
+   "word": 293,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "crane",
+    "target": "center",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -1.2,
+      0.4
+     ],
+     "expr": "nervous",
+     "R": "hold",
+     "propR": "briefcase"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.2,
+      0.5
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      1.0,
+      -0.65
+     ],
+     "expr": "nervous",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "3:00 UHR",
+     "at": [
+      3.0,
+      -1.6
+     ],
+     "w": 1.58,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 293,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    },
+    {
+     "type": "question",
+     "at": [
+      2.0,
+      -1.6
+     ],
+     "word": 293,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s060_55",
+   "word": 300,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "pull_back",
+    "target": [
+     "ben",
+     "murat"
+    ],
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -1.2,
+      0.4
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.2,
+      0.5
+     ],
+     "expr": "nervous",
+     "L": "chin"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      1.0,
+      -0.65
+     ],
+     "expr": "nervous",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "question",
+     "at": "ben",
+     "word": 300,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s061_56",
+   "word": 308,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "push_in",
+    "target": "murat",
+    "framing": "close",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      0.2,
+      0.5
+     ],
+     "expr": "smugsmile",
+     "R": "thumb"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.2,
+      0.4
+     ],
+     "expr": "nervous"
+    }
+   ]
+  },
+  {
+   "id": "s062_57",
+   "word": 311,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "static",
+    "target": [
+     "ben",
+     "murat"
+    ],
+    "framing": "medium",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      0.2,
+      0.5
+     ],
+     "expr": "smile",
+     "R": "wave"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.2,
+      0.4
+     ],
+     "expr": "smile"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      1.0,
+      -0.65
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s063_58",
+   "word": 313,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "truck",
+    "target": "benGarden",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benGarden",
+     "expr": "grin",
+     "R": "hold",
+     "propR": "shovel"
+    },
+    {
+     "who": "murat",
+     "at": "kaiserGarden",
+     "expr": "grin",
+     "R": "hold",
+     "propR": "shovel"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      2.1,
+      -3.0
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "at": [
+      -1.7,
+      -2.8
+     ],
+     "word": 313,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s064_59",
+   "word": 325,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "crane",
+    "target": "center",
+    "framing": "full",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "beam"
+    },
+    {
+     "who": "murat",
+     "at": [
+      1.2,
+      -0.6
+     ],
+     "expr": "beam"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      1.0,
+      -2.3
+     ],
+     "expr": "grin",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "14 TONNEN",
+     "at": [
+      0.0,
+      -2.6
+     ],
+     "w": 1.74,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 325,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s065_60",
+   "word": 327,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "medium",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -1.2,
+      -2.0
+     ],
+     "expr": "beam"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.3,
+      -3.0
+     ],
+     "expr": "grin",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      1.65,
+      -2.5
+     ],
+     "expr": "grin",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "at": [
+      -1.7,
+      -3.2
+     ],
+     "word": 327,
+     "dt": 0.2
+    },
+    {
+     "type": "sign",
+     "text": "REKORD-TULPEN",
+     "at": [
+      -1.7,
+      -2.4
+     ],
+     "w": 2.38,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 327,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s066_60.5",
+   "word": 334,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "crane",
+    "target": "benGarden",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -0.6,
+      -2.0
+     ],
+     "expr": "beam",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "murat",
+     "at": [
+      1.2,
+      -0.6
+     ],
+     "expr": "beam"
+    },
+    {
+     "who": "kaiser",
+     "at": "kaiserGarden",
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "id": "s067_61",
+   "word": 341,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "static",
+    "target": "kaiserGarden",
+    "framing": "full",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserGarden",
+     "expr": "stern"
+    },
+    {
+     "who": "ben",
+     "at": [
+      4.9,
+      -3.0
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      6.25,
+      -2.6
+     ],
+     "expr": "bored",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s068_62",
+   "word": 345,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "orbit",
+    "target": "kaiser",
+    "framing": "medium",
+    "az": -24,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserGarden",
+     "expr": "stern",
+     "R": "hold",
+     "propR": "zollstock"
+    },
+    {
+     "who": "ben",
+     "at": [
+      4.9,
+      -3.0
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      6.25,
+      -2.6
+     ],
+     "expr": "bored",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "SAMSTAG",
+     "at": [
+      4.6,
+      -2.0
+     ],
+     "w": 1.42,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 345,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s069_63",
+   "word": 353,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "close",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserGarden",
+     "expr": "think",
+     "R": "holdUp",
+     "propR": "zollstock"
+    }
+   ]
+  },
+  {
+   "id": "s070_64",
+   "word": 356,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "truck",
+    "target": "hedge",
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      1.4,
+      -1.4
+     ],
+     "expr": "think",
+     "R": "hold",
+     "propR": "zollstock"
+    },
+    {
+     "who": "ben",
+     "at": [
+      2.9,
+      -2.5
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.65,
+      -3.0
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "HECKE?",
+     "at": [
+      0.2,
+      -2.2
+     ],
+     "w": 1.26,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 356,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s071_65",
+   "word": 362,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "crane",
+    "target": "kaiser",
+    "framing": "close",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserGarden",
+     "expr": "shock",
+     "R": "point"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "RASEN!",
+     "at": [
+      4.6,
+      -2.0
+     ],
+     "w": 1.26,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 362,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s072_66",
+   "word": 366,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "medium",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserGarden",
+     "expr": "angry",
+     "R": "holdUp",
+     "propR": "zollstock"
+    },
+    {
+     "who": "ben",
+     "at": [
+      4.9,
+      -3.0
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      6.25,
+      -2.6
+     ],
+     "expr": "nervous",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "+3 CM",
+     "at": [
+      4.4,
+      -1.6
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 366,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s073_67",
+   "word": 375,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "static",
+    "target": "kaiser",
+    "framing": "close",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserGarden",
+     "expr": "shock",
+     "L": "up",
+     "R": "up"
+    }
+   ],
+   "fx": [
+    {
+     "type": "exclaim",
+     "at": "kaiser",
+     "word": 375,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s074_68",
+   "word": 379,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "orbit",
+    "target": [
+     "ben",
+     "kaiser"
+    ],
+    "framing": "full",
+    "az": 0,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benGarden",
+     "expr": "beam",
+     "R": "wave"
+    },
+    {
+     "who": "kaiser",
+     "at": "kaiserGarden",
+     "expr": "stern"
+    },
+    {
+     "who": "murat",
+     "at": [
+      2.1,
+      -3.0
+     ],
+     "expr": "grin",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s075_69",
+   "word": 383,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "truck",
+    "target": "murat",
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -3.4,
+      -0.6
+     ],
+     "expr": "nervous",
+     "L": "hold",
+     "R": "hold"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.9,
+      -1.7
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -4.15,
+      -2.25
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "PSST",
+     "at": [
+      -2.2,
+      -0.8
+     ],
+     "w": 0.94,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 383,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s076_70",
+   "word": 390,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "close",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserGarden",
+     "expr": "stern",
+     "R": "hold",
+     "propR": "book"
+    }
+   ]
+  },
+  {
+   "id": "s077_70.5",
+   "word": 393,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "truck",
+    "target": [
+     "kaiser",
+     "ben"
+    ],
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserGarden",
+     "expr": "stern",
+     "R": "hold",
+     "propR": "book"
+    },
+    {
+     "who": "ben",
+     "at": "benGarden",
+     "expr": "nervous"
+    },
+    {
+     "who": "murat",
+     "at": [
+      2.1,
+      -3.0
+     ],
+     "expr": "bored",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s078_71",
+   "word": 397,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "static",
+    "target": "kaiser",
+    "framing": "close",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserGarden",
+     "expr": "angry",
+     "R": "holdUp",
+     "propR": "book"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "UNTERSTRICHEN!\nUNTERSTRICHEN!",
+     "at": [
+      4.6,
+      -1.6
+     ],
+     "w": 2.4,
+     "h": 0.8,
+     "y": 2.35,
+     "word": 397,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    },
+    {
+     "type": "exclaim",
+     "at": "kaiser",
+     "word": 397,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s079_72",
+   "word": 405,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "tunnel",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "tunnel",
+     "expr": "grin",
+     "R": "hold",
+     "propR": "shovel"
+    },
+    {
+     "who": "murat",
+     "at": "pumpe",
+     "expr": "grin"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -7.8,
+      -2.3
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "3 WOCHEN:\n12 METER",
+     "at": [
+      -8.6,
+      -1.0
+     ],
+     "w": 1.74,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 405,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s080_73",
+   "word": 414,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": [
+     -5.6,
+     -1.0
+    ],
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -5.6,
+      -1.0
+     ],
+     "expr": "angry",
+     "R": "holdUp",
+     "propR": "shovel"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -4.1,
+      -2.1
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -6.35,
+      -2.65
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "at": [
+      -5.0,
+      -1.4
+     ],
+     "word": 414,
+     "dt": 0.2
+    }
+   ],
+   "kicks": [
+    {
+     "word": 414,
+     "dt": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s081_74",
+   "word": 421,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "pull_back",
+    "target": "kino",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "kino",
+     "expr": "smile"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.5,
+      -1.3
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -1.75,
+      -1.85
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "4 x 5 METER",
+     "at": [
+      -2.4,
+      -1.4
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 421,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s082_75",
+   "word": 425,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "kino",
+    "framing": "full",
+    "az": -24,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "kino",
+     "expr": "beam",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.5,
+      -1.3
+     ],
+     "expr": "grin",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -1.75,
+      -1.85
+     ],
+     "expr": "grin",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "20 QM",
+     "at": [
+      -2.4,
+      -1.4
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 425,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s083_76",
+   "word": 427,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "medium",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "kino",
+     "expr": "grin",
+     "R": "point"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.5,
+      -1.3
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -1.75,
+      -1.85
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "> DEIN ZIMMER",
+     "at": [
+      -2.4,
+      -1.2
+     ],
+     "w": 2.38,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 427,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s084_77",
+   "word": 433,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "kino",
+     "expr": "laugh"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "> MIAS ZIMMER",
+     "at": [
+      -2.4,
+      -1.2
+     ],
+     "w": 2.38,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 433,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s085_78",
+   "word": 439,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "tunnel",
+    "framing": "medium",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -6.8,
+      -1.4
+     ],
+     "expr": "stern",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -5.3,
+      -2.5
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -7.55,
+      -3.0
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "SPERRMÜLL-BALKEN",
+     "at": [
+      -8.4,
+      -1.6
+     ],
+     "w": 2.4,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 439,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s086_79",
+   "word": 448,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "dynamo",
+    "framing": "full",
+    "az": -8,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": "dynamo",
+     "expr": "grin",
+     "R": "hold",
+     "propR": "wrench"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -6.3,
+      -1.3
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -8.55,
+      -1.85
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "at": "murat",
+     "word": 448,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s087_80",
+   "word": 454,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "dynamo",
+    "framing": "medium",
+    "az": 20,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": "dynamo",
+     "expr": "laugh",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -6.4,
+      -0.4
+     ],
+     "expr": "laugh"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -8.6,
+      -1.4
+     ],
+     "expr": "laugh",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "STRAMPELN\n= LICHT",
+     "at": [
+      -9.0,
+      -0.8
+     ],
+     "w": 1.74,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 454,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s088_81",
+   "word": 459,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "kino",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -1.8,
+      0.2
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -0.2,
+      0.2
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "mia",
+     "at": [
+      0.5,
+      -0.9
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s089_82",
+   "word": 465,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "leinwand",
+    "framing": "full",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "kino",
+     "expr": "beam",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.5,
+      -1.3
+     ],
+     "expr": "grin",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -1.75,
+      -1.85
+     ],
+     "expr": "grin",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "confetti",
+     "at": "kino",
+     "word": 465,
+     "dt": 0.2
+    },
+    {
+     "type": "sign",
+     "text": "KINO!",
+     "at": [
+      0.6,
+      -1.6
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 465,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s090_83",
+   "word": 467,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": "kino",
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      0.4,
+      -0.4
+     ],
+     "expr": "grin",
+     "R": "hold"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.8,
+      0.2
+     ],
+     "expr": "smile"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -2.2,
+      -1.2
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "POPCORN",
+     "at": [
+      1.2,
+      -1.2
+     ],
+     "w": 1.42,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 467,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s091_83.5",
+   "word": 470,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "kino",
+    "framing": "full",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      0.4,
+      -0.4
+     ],
+     "expr": "grin",
+     "R": "holdUp"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.8,
+      0.2
+     ],
+     "expr": "laugh"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -2.2,
+      -1.2
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "3 SITZSÄCKE",
+     "at": [
+      -2.0,
+      -1.6
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 470,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s092_84",
+   "word": 474,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "kino",
+    "framing": "wide",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -1.8,
+      0.2
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.2,
+      0.2
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "mia",
+     "at": [
+      0.7,
+      -0.9
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "FREITAG\n20 UHR",
+     "at": [
+      1.4,
+      -1.6
+     ],
+     "w": 1.42,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 474,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s093_85",
+   "word": 480,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "kino",
+    "framing": "medium",
+    "az": -8,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -1.8,
+      0.2
+     ],
+     "expr": "laugh"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.2,
+      0.2
+     ],
+     "expr": "laugh",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "mia",
+     "at": [
+      0.7,
+      -0.9
+     ],
+     "expr": "laugh",
+     "face": "left"
+    }
+   ],
+   "kicks": [
+    {
+     "word": 480,
+     "dt": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s094_85.5",
+   "word": 487,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "regal",
+    "framing": "close",
+    "az": 20
+   },
+   "actors": [],
+   "fx": [
+    {
+     "type": "dust",
+     "at": "regal",
+     "word": 487,
+     "dt": 0.2
+    },
+    {
+     "type": "sign",
+     "text": "ZITTER ZITTER",
+     "at": [
+      -12.6,
+      -1.6
+     ],
+     "w": 2.38,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 487,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ],
+   "kicks": [
+    {
+     "word": 487,
+     "dt": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s095_86",
+   "word": 494,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "kino",
+    "framing": "full",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "kino",
+     "expr": "grin"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -2.4,
+      0.6
+     ],
+     "expr": "sly"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.2,
+      -0.9
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s096_87",
+   "word": 502,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "mia",
+    "framing": "close",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -2.4,
+      0.6
+     ],
+     "expr": "smirk",
+     "R": "holdUp",
+     "propR": "magnifier"
+    },
+    {
+     "who": "ben",
+     "at": "kino",
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "id": "s097_88",
+   "word": 504,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "mia",
+    "framing": "full",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -2.4,
+      0.6
+     ],
+     "expr": "smugsmile",
+     "L": "hip"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -0.9,
+      -0.5
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.15,
+      -1.05
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "SCHLAFANZUG",
+     "at": [
+      -3.2,
+      0.2
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 504,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s098_89",
+   "word": 506,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "mia",
+    "framing": "close",
+    "az": -18,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -2.4,
+      0.6
+     ],
+     "expr": "sly",
+     "L": "hip"
+    },
+    {
+     "who": "ben",
+     "at": "kino",
+     "expr": "nervous"
+    }
+   ]
+  },
+  {
+   "id": "s099_90",
+   "word": 510,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "mia",
+    "framing": "medium",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -2.4,
+      0.6
+     ],
+     "expr": "smugsmile",
+     "R": "holdUp",
+     "propR": "coin"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -0.9,
+      -0.5
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.15,
+      -1.05
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "10 EURO\nPRO WOCHE",
+     "at": [
+      -3.4,
+      0.2
+     ],
+     "w": 1.74,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 510,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s100_91",
+   "word": 515,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "pull_back",
+    "target": "ben",
+    "framing": "close"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "kino",
+     "expr": "nervous",
+     "L": "chin"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -2.4,
+      0.6
+     ],
+     "expr": "smugsmile"
+    }
+   ]
+  },
+  {
+   "id": "s101_92",
+   "word": 517,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": [
+     "ben",
+     "mia"
+    ],
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "kino",
+     "expr": "smile",
+     "R": "holdUp",
+     "propR": "coin"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -2.4,
+      0.6
+     ],
+     "expr": "beam"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.2,
+      -0.9
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "coins",
+     "at": "mia",
+     "word": 517,
+     "dt": 0.2
+    },
+    {
+     "type": "sign",
+     "text": "8 EURO +\nBESTER SITZSACK",
+     "at": [
+      -1.0,
+      -1.6
+     ],
+     "w": 2.4,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 517,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s102_92.5",
+   "word": 522,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "mia",
+    "framing": "close",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -2.4,
+      0.6
+     ],
+     "expr": "beam",
+     "R": "holdUp",
+     "propR": "coin"
+    },
+    {
+     "who": "ben",
+     "at": "kino",
+     "expr": "smile"
+    }
+   ],
+   "fx": [
+    {
+     "type": "coins",
+     "at": "mia",
+     "word": 522,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s103_93",
+   "word": 527,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "kino",
+    "framing": "full",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "beam",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "ben",
+     "at": [
+      0.5,
+      -1.7
+     ],
+     "expr": "grin",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -1.75,
+      -2.25
+     ],
+     "expr": "grin",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "BEWOHNERIN\nNR. 1",
+     "at": [
+      0.2,
+      -1.4
+     ],
+     "w": 1.9,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 527,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s104_94",
+   "word": 532,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "kino",
+    "framing": "wide",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "grin",
+     "R": "point"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -2.6,
+      0.4
+     ],
+     "expr": "smile"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.3,
+      -1.2
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "+2 FREUNDINNEN",
+     "at": [
+      0.4,
+      -1.6
+     ],
+     "w": 2.4,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 532,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s105_95",
+   "word": 540,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "kino",
+    "framing": "full",
+    "az": -18,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "beam",
+     "R": "wave"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -2.6,
+      0.4
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.3,
+      -1.2
+     ],
+     "expr": "grin",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "+5",
+     "at": [
+      0.4,
+      -1.6
+     ],
+     "w": 0.9,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 540,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    },
+    {
+     "type": "confetti",
+     "at": "kino",
+     "word": 540,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s106_96",
+   "word": 544,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": [
+     -5.6,
+     -1.2
+    ],
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -5.6,
+      -1.2
+     ],
+     "expr": "angry",
+     "R": "holdUp",
+     "propR": "shovel"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -4.1,
+      -2.3
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -6.35,
+      -2.85
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "at": [
+      -5.0,
+      -1.6
+     ],
+     "word": 544,
+     "dt": 0.2
+    },
+    {
+     "type": "sign",
+     "text": "4 METER TIEF",
+     "at": [
+      -7.0,
+      -1.4
+     ],
+     "w": 2.22,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 544,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s107_96.5",
+   "word": 550,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -5.6,
+      -1.2
+     ],
+     "expr": "shock",
+     "R": "hold",
+     "propR": "shovel"
+    }
+   ]
+  },
+  {
+   "id": "s108_97",
+   "word": 556,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "pull_back",
+    "target": [
+     -6.4,
+     -1.8
+    ],
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -5.4,
+      -1.0
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.9,
+      -2.1
+     ],
+     "expr": "shock",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -6.15,
+      -2.65
+     ],
+     "expr": "shock",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "WASSER",
+     "at": [
+      -6.6,
+      -1.6
+     ],
+     "w": 1.26,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 556,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s109_98",
+   "word": 557,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "close",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -5.4,
+      -1.0
+     ],
+     "expr": "nervous",
+     "L": "up",
+     "R": "up"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "GRUNDWASSER!",
+     "at": [
+      -6.8,
+      -1.6
+     ],
+     "w": 2.22,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 557,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s110_99",
+   "word": 558,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "tunnel",
+    "framing": "wide",
+    "az": -24,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -5.4,
+      -1.0
+     ],
+     "expr": "shock",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.9,
+      -2.1
+     ],
+     "expr": "shock",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -6.15,
+      -2.65
+     ],
+     "expr": "shock",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "at": [
+      -6.4,
+      -1.7
+     ],
+     "word": 558,
+     "dt": 0.2
+    }
+   ],
+   "kicks": [
+    {
+     "word": 558,
+     "dt": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s111_99.5",
+   "word": 563,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -5.4,
+      -1.0
+     ],
+     "expr": "nervous",
+     "L": "up",
+     "R": "up"
+    }
+   ],
+   "fx": [
+    {
+     "type": "exclaim",
+     "at": "ben",
+     "word": 563,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s112_100",
+   "word": 568,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "ben",
+    "framing": "medium",
+    "az": -18,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -5.4,
+      -1.0
+     ],
+     "expr": "shock",
+     "R": "point"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.9,
+      -2.1
+     ],
+     "expr": "shock",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -6.15,
+      -2.65
+     ],
+     "expr": "shock",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s113_101",
+   "word": 569,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "murat",
+    "framing": "close",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": "pumpe",
+     "expr": "shock",
+     "L": "up",
+     "R": "up"
+    }
+   ],
+   "fx": [
+    {
+     "type": "exclaim",
+     "at": "murat",
+     "word": 569,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s114_102",
+   "word": 570,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "medium",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -5.4,
+      -1.0
+     ],
+     "expr": "angry",
+     "R": "point"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.9,
+      -2.1
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -6.15,
+      -2.65
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s115_103",
+   "word": 571,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "pumpe",
+    "framing": "full",
+    "az": 20,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": "pumpe",
+     "expr": "angry",
+     "L": "hold",
+     "R": "hold"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -6.8,
+      -0.6
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -7.7,
+      -2.2
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s116_104",
+   "word": 576,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "pull_back",
+    "target": "gully",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -4.4,
+      0.4
+     ],
+     "expr": "nervous"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "at": "gully",
+     "word": 576,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s117_105",
+   "word": 585,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "push_in",
+    "target": "gully",
+    "framing": "medium",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -3.4,
+      0.6
+     ],
+     "expr": "shock",
+     "L": "up"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "BLUBB!",
+     "at": [
+      -2.4,
+      1.0
+     ],
+     "w": 1.26,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 585,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    },
+    {
+     "type": "dust",
+     "at": "gully",
+     "word": 585,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s118_106",
+   "word": 586,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "orbit",
+    "target": "gully",
+    "framing": "close",
+    "az": 16,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -4.4,
+      0.4
+     ],
+     "expr": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "SEHR LAUT!",
+     "at": [
+      -2.0,
+      1.0
+     ],
+     "w": 1.9,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 586,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ],
+   "kicks": [
+    {
+     "word": 586,
+     "dt": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s119_107",
+   "word": 588,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "crane",
+    "target": "kaiserDoor",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserDoor",
+     "expr": "sleepy"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "2:00 UHR",
+     "at": [
+      3.0,
+      -2.0
+     ],
+     "w": 1.58,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 588,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    },
+    {
+     "type": "exclaim",
+     "at": "kaiser",
+     "word": 588,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s120_107.5",
+   "word": 593,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiserDoor",
+    "framing": "medium",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserDoor",
+     "expr": "shock",
+     "L": "up"
+    }
+   ]
+  },
+  {
+   "id": "s121_108",
+   "word": 599,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "close",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserDoor",
+     "expr": "sleepy"
+    }
+   ]
+  },
+  {
+   "id": "s122_109",
+   "word": 604,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "orbit",
+    "target": "kaiser",
+    "framing": "medium",
+    "az": 20,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserDoor",
+     "expr": "nervous",
+     "L": "chin"
+    }
+   ]
+  },
+  {
+   "id": "s123_110",
+   "word": 609,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "static",
+    "target": "kaiser",
+    "framing": "close",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserDoor",
+     "expr": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "KRATZ",
+     "at": [
+      2.8,
+      -2.0
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 609,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s124_111",
+   "word": 611,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "pull_back",
+    "target": "kaiser",
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserDoor",
+     "expr": "nervous"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "SCHAB",
+     "at": [
+      0.2,
+      -2.0
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 611,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s125_112",
+   "word": 613,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "close",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserDoor",
+     "expr": "shock",
+     "L": "up"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "PUMP",
+     "at": [
+      2.8,
+      -2.0
+     ],
+     "w": 0.94,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 613,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s126_113",
+   "word": 615,
+   "set": "street",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "shop",
+    "framing": "full",
+    "az": -18,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -6.0,
+      -3.6
+     ],
+     "expr": "stern",
+     "R": "hold",
+     "propR": "magnifier"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "STETHOSKOP",
+     "at": [
+      -4.6,
+      -3.6
+     ],
+     "w": 1.9,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 615,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s127_114",
+   "word": 619,
+   "set": "street",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "close",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -6.0,
+      -3.6
+     ],
+     "expr": "smugsmile",
+     "R": "holdUp",
+     "propR": "coin"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "19,90 EURO",
+     "at": [
+      -4.8,
+      -3.8
+     ],
+     "w": 1.9,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 619,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s128_115",
+   "word": 623,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "truck",
+    "target": "kaiserDoor",
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      1.0,
+      -2.8
+     ],
+     "expr": "think",
+     "L": "mouth",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s129_116",
+   "word": 629,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "tunnel",
+    "framing": "medium",
+    "az": 20,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": "tunnel",
+     "expr": "laugh",
+     "L": "up",
+     "R": "wave"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "LA LA LAAA",
+     "at": [
+      -8.2,
+      -1.4
+     ],
+     "w": 1.9,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 629,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s130_117",
+   "word": 634,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "murat",
+    "framing": "close",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": "tunnel",
+     "expr": "laugh",
+     "L": "up",
+     "R": "up"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "FALSCH",
+     "at": [
+      -8.2,
+      -1.4
+     ],
+     "w": 1.26,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 634,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s131_118",
+   "word": 635,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "murat",
+    "framing": "full",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": "tunnel",
+     "expr": "beam",
+     "L": "up",
+     "R": "up"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "LAUT!",
+     "at": [
+      -8.2,
+      -1.4
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 635,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ],
+   "kicks": [
+    {
+     "word": 635,
+     "dt": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s132_119",
+   "word": 637,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "close",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserDoor",
+     "expr": "angry",
+     "R": "point"
+    }
+   ],
+   "fx": [
+    {
+     "type": "exclaim",
+     "at": "kaiser",
+     "word": 637,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s133_120",
+   "word": 640,
+   "set": "reihenhaus",
+   "light": "night",
+   "cam": {
+    "type": "crane",
+    "target": "kaiser",
+    "framing": "medium",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserDoor",
+     "expr": "shock",
+     "L": "up",
+     "R": "up"
+    }
+   ]
+  },
+  {
+   "id": "s134_121",
+   "word": 643,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "kaiserDoor",
+    "framing": "full",
+    "az": 12,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserDoor",
+     "expr": "stern"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "RISS",
+     "at": [
+      2.4,
+      -2.4
+     ],
+     "w": 0.94,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 643,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s135_122",
+   "word": 650,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "kaiser",
+    "framing": "close",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserDoor",
+     "expr": "think"
+    }
+   ]
+  },
+  {
+   "id": "s136_123",
+   "word": 653,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "kaiser",
+    "framing": "medium",
+    "az": 20,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserDoor",
+     "expr": "stern",
+     "R": "holdUp",
+     "propR": "zollstock"
+    }
+   ]
+  },
+  {
+   "id": "s137_124",
+   "word": 658,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "close",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "kaiserDoor",
+     "expr": "angry",
+     "R": "holdUp",
+     "propR": "zollstock"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "4 MM",
+     "at": [
+      2.4,
+      -2.2
+     ],
+     "w": 0.94,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 658,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s138_125",
+   "word": 660,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "truck",
+    "target": "benDoor",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "R": "point",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.7,
+      -2.1
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.95,
+      -2.65
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s139_126",
+   "word": 664,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": [
+     "ben",
+     "kaiser"
+    ],
+    "framing": "full",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "shock"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -2.25,
+      -2.6
+     ],
+     "expr": "shock",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s140_127",
+   "word": 668,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "at": "ben",
+     "word": 668,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s141_128",
+   "word": 670,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "ben",
+    "framing": "medium",
+    "az": 12,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "smile"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -2.25,
+      -2.6
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "STIRNLAMPE",
+     "at": [
+      -5.4,
+      -2.0
+     ],
+     "w": 1.9,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 670,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s142_129",
+   "word": 676,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "close",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "smile",
+     "R": "wave"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s143_130",
+   "word": 680,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "medium",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous",
+     "R": "hold",
+     "propR": "shovel"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -2.25,
+      -2.6
+     ],
+     "expr": "nervous",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s144_131",
+   "word": 683,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "benDoor",
+    "framing": "wide",
+    "az": 0,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -5.2,
+      -2.4
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s145_132",
+   "word": 690,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "truck",
+    "target": "murat",
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -5.2,
+      -2.4
+     ],
+     "expr": "smile"
+    },
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.25,
+      -3.0
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "at": "murat",
+     "word": 690,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s146_133",
+   "word": 693,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "murat",
+    "framing": "full",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -5.2,
+      -2.4
+     ],
+     "expr": "grin",
+     "R": "holdUp",
+     "propR": "shovel"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -3.7,
+      -3.0
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -2.35,
+      -2.7
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s147_134",
+   "word": 699,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "murat",
+    "framing": "close",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -5.2,
+      -2.4
+     ],
+     "expr": "beam",
+     "R": "wave"
+    },
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    }
+   ]
+  },
+  {
+   "id": "s148_135",
+   "word": 702,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": [
+     "murat",
+     "ben"
+    ],
+    "framing": "medium",
+    "az": 12,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -5.2,
+      -2.4
+     ],
+     "expr": "smugsmile",
+     "R": "hold",
+     "propR": "shovel"
+    },
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous",
+     "L": "chin"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.25,
+      -3.0
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s149_136",
+   "word": 705,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "kaiser",
+    "framing": "close",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s150_137",
+   "word": 709,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "medium",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "think",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -2.25,
+      -2.6
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s151_138",
+   "word": 714,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "crane",
+    "target": "ben",
+    "framing": "close",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous",
+     "R": "holdUp",
+     "propR": "shovel"
+    }
+   ]
+  },
+  {
+   "id": "s152_139",
+   "word": 718,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "kaiser",
+    "framing": "medium",
+    "az": -24,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "sly",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.7,
+      -2.1
+     ],
+     "expr": "smirk",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.95,
+      -2.65
+     ],
+     "expr": "smirk",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s153_140",
+   "word": 723,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "truck",
+    "target": "kaiser",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "beats": [
+      {
+       "word": 723,
+       "dt": 0.3,
+       "walkTo": "kaiserDoor",
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -2.25,
+      -2.6
+     ],
+     "expr": "bored",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s154_141",
+   "word": 729,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "medium",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -5.2,
+      -2.4
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.25,
+      -3.0
+     ],
+     "expr": "nervous",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s155_142",
+   "word": 732,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "smile"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "PUH",
+     "at": [
+      -5.4,
+      -2.0
+     ],
+     "w": 0.9,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 732,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s156_143",
+   "word": 733,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": [
+     "ben",
+     "murat"
+    ],
+    "framing": "medium",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "laugh"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -5.2,
+      -2.4
+     ],
+     "expr": "laugh",
+     "R": "wave"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.25,
+      -3.0
+     ],
+     "expr": "laugh",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s157_144",
+   "word": 736,
+   "set": "street",
+   "light": "day",
+   "cam": {
+    "type": "truck",
+    "target": "left",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "left",
+     "expr": "stern",
+     "beats": [
+      {
+       "word": 736,
+       "dt": 0.3,
+       "walkTo": [
+        -4.4,
+        -3.0
+       ],
+       "dur": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s158_145",
+   "word": 743,
+   "set": "street",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "shop",
+    "framing": "full",
+    "az": 0,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -5.0,
+      -3.4
+     ],
+     "expr": "stern"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "POST",
+     "at": [
+      -6.0,
+      -3.4
+     ],
+     "w": 0.94,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 743,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s159_146",
+   "word": 747,
+   "set": "street",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "medium",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -5.0,
+      -3.4
+     ],
+     "expr": "smugsmile",
+     "R": "holdUp",
+     "propR": "envelope"
+    }
+   ]
+  },
+  {
+   "id": "s160_147",
+   "word": 752,
+   "set": "office",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "behindDesk",
+    "framing": "wide",
+    "az": 16,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": "behindDesk",
+     "expr": "bored"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "BAUAMT",
+     "at": [
+      -1.4,
+      -3.4
+     ],
+     "w": 1.26,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 752,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s161_148",
+   "word": 754,
+   "set": "office",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "desk",
+    "framing": "close",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      0.4,
+      -2.6
+     ],
+     "expr": "stern",
+     "R": "holdUp",
+     "propR": "envelope"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "FOTOS",
+     "at": [
+      -0.8,
+      -2.0
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 754,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s162_149",
+   "word": 756,
+   "set": "office",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "wendt",
+    "framing": "medium",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      0.4,
+      -2.6
+     ],
+     "expr": "think",
+     "R": "hold",
+     "propR": "envelope"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "SKIZZE",
+     "at": [
+      -0.8,
+      -2.0
+     ],
+     "w": 1.26,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 756,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s163_150",
+   "word": 759,
+   "set": "office",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "wendt",
+    "framing": "close",
+    "az": -8,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      0.4,
+      -2.6
+     ],
+     "expr": "shock",
+     "R": "holdUp",
+     "propR": "scroll"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "12 SEITEN\nMESSPROTOKOLL",
+     "at": [
+      -0.8,
+      -2.0
+     ],
+     "w": 2.38,
+     "h": 0.8,
+     "y": 2.35,
+     "word": 759,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s164_151",
+   "word": 764,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "pull_back",
+    "target": "benDoor",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -2.8,
+      -3.0
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -1.45,
+      -2.5
+     ],
+     "expr": "nervous",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "3 TAGE SPÄTER",
+     "at": [
+      -2.4,
+      -2.0
+     ],
+     "w": 2.38,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 764,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s165_152",
+   "word": 770,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "type": "question",
+     "at": "ben",
+     "word": 770,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s166_153",
+   "word": 776,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "truck",
+    "target": "benDoor",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "R": "hold",
+     "propR": "clipboard",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -2.25,
+      -2.6
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -1.15,
+      -1.87
+     ],
+     "expr": "bored",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s167_154",
+   "word": 782,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "wendt",
+    "framing": "full",
+    "az": 16,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "R": "hold",
+     "propR": "clipboard",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.7,
+      -2.1
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.95,
+      -2.65
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "GRAUER ANZUG\nKLEMMBRETT\nBRILLE",
+     "at": [
+      -1.8,
+      -1.4
+     ],
+     "w": 2.22,
+     "h": 1.04,
+     "y": 2.35,
+     "word": 782,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s168_155",
+   "word": 786,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "close",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s169_156",
+   "word": 789,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "wendt",
+    "framing": "medium",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.7,
+      -2.1
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.95,
+      -2.65
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "NICHT GELÄCHELT\nSEIT 1998",
+     "at": [
+      -1.6,
+      -1.4
+     ],
+     "w": 2.4,
+     "h": 0.8,
+     "y": 2.35,
+     "word": 789,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s170_156.5",
+   "word": 792,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "wendt",
+    "framing": "close",
+    "az": -8,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    }
+   ]
+  },
+  {
+   "id": "s171_157",
+   "word": 795,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "medium",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "R": "holdUp",
+     "propR": "clipboard",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -2.25,
+      -2.6
+     ],
+     "expr": "bored",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s172_159",
+   "word": 801,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "wendt",
+    "framing": "close",
+    "az": 0,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "angry",
+     "R": "point",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "UNERLAUBTE\nERDARBEITEN",
+     "at": [
+      -1.8,
+      -1.4
+     ],
+     "w": 2.06,
+     "h": 0.8,
+     "y": 2.35,
+     "word": 801,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s173_160",
+   "word": 803,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": [
+     "wendt",
+     "ben"
+    ],
+    "framing": "medium",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "R": "point",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "shock"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -2.25,
+      -2.6
+     ],
+     "expr": "bored",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s174_161",
+   "word": 808,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "keller",
+    "framing": "wide",
+    "az": 16,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -12.2,
+      -1.6
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -13.6,
+      -0.6
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      -14.4,
+      -2.2
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "11 SEKUNDEN",
+     "at": [
+      -14.6,
+      -1.2
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 808,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s175_162",
+   "word": 813,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": "regal",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -11.4,
+      -1.8
+     ],
+     "expr": "angry",
+     "L": "hold",
+     "R": "hold"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -9.9,
+      -2.9
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      -12.15,
+      -3.0
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "at": "regal",
+     "word": 813,
+     "dt": 0.2
+    }
+   ],
+   "kicks": [
+    {
+     "word": 813,
+     "dt": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s176_163",
+   "word": 820,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "mia",
+    "framing": "medium",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -11.6,
+      -1.0
+     ],
+     "expr": "smile"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -12.6,
+      -1.2
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      -10.6,
+      -2.2
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s177_164",
+   "word": 827,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "mia",
+    "framing": "close",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -11.6,
+      -1.0
+     ],
+     "expr": "smile",
+     "L": "chin"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "1, 2, 3 ...",
+     "at": [
+      -10.8,
+      -1.4
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 827,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s178_165",
+   "word": 832,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "wendt",
+    "framing": "full",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -13.8,
+      0.0
+     ],
+     "expr": "stern",
+     "R": "hold",
+     "propR": "clipboard"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -12.3,
+      -1.1
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -14.55,
+      -1.65
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s179_166",
+   "word": 838,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "wendt",
+    "framing": "medium",
+    "az": 0,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -14.2,
+      -1.2
+     ],
+     "expr": "think",
+     "R": "point"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -12.7,
+      -2.3
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -14.95,
+      -2.85
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s180_167",
+   "word": 843,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": "keller",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -14.2,
+      -1.2
+     ],
+     "expr": "think",
+     "R": "holdUp",
+     "propR": "magnifier"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -11.6,
+      -1.0
+     ],
+     "expr": "smile"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -12.6,
+      -0.4
+     ],
+     "expr": "nervous"
+    }
+   ]
+  },
+  {
+   "id": "s181_168",
+   "word": 848,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "pull_back",
+    "target": "keller",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -13.6,
+      -1.0
+     ],
+     "expr": "bored"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -11.6,
+      -1.0
+     ],
+     "expr": "smile"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -12.6,
+      -0.4
+     ],
+     "expr": "nervous"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "9 QM",
+     "at": [
+      -14.6,
+      -1.6
+     ],
+     "w": 0.94,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 848,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s182_169",
+   "word": 850,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "close",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -13.6,
+      -1.0
+     ],
+     "expr": "bored"
+    }
+   ]
+  },
+  {
+   "id": "s183_170",
+   "word": 852,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "wendt",
+    "framing": "full",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -12.4,
+      -1.2
+     ],
+     "expr": "think"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -11.6,
+      -0.8
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -10.5,
+      -2.1
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s184_171",
+   "word": 856,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "regal",
+    "framing": "close",
+    "az": -8,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -12.4,
+      -1.4
+     ],
+     "expr": "think",
+     "R": "point"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -11.6,
+      -0.8
+     ],
+     "expr": "nervous"
+    }
+   ]
+  },
+  {
+   "id": "s185_172",
+   "word": 862,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "medium",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -12.4,
+      -1.4
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -10.9,
+      -2.5
+     ],
+     "expr": "shock",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -13.15,
+      -3.0
+     ],
+     "expr": "shock",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "at": "regal",
+     "word": 862,
+     "dt": 0.2
+    },
+    {
+     "type": "sign",
+     "text": "LUFTZUG",
+     "at": [
+      -13.2,
+      -1.6
+     ],
+     "w": 1.42,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 862,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s186_173",
+   "word": 867,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "wendt",
+    "framing": "close",
+    "az": -20
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -12.4,
+      -1.4
+     ],
+     "expr": "stern",
+     "R": "point"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -11.6,
+      -0.8
+     ],
+     "expr": "nervous"
+    }
+   ],
+   "fx": [
+    {
+     "type": "question",
+     "at": "wendt",
+     "word": 867,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s187_174",
+   "word": 873,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "mia",
+    "framing": "medium",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -11.6,
+      -0.8
+     ],
+     "expr": "smile"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      -12.4,
+      -1.4
+     ],
+     "expr": "stern"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -10.5,
+      -2.2
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s188_175",
+   "word": 878,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "mia",
+    "framing": "close",
+    "az": 16,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -11.6,
+      -0.8
+     ],
+     "expr": "beam",
+     "L": "hip"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      -12.4,
+      -1.4
+     ],
+     "expr": "stern"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "at": "regal",
+     "word": 878,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s189_176",
+   "word": 880,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "wendt",
+    "framing": "medium",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -12.4,
+      -1.4
+     ],
+     "expr": "stern"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -11.6,
+      -0.8
+     ],
+     "expr": "smile"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -10.5,
+      -2.2
+     ],
+     "expr": "bored",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s190_177",
+   "word": 886,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "mia",
+    "framing": "close",
+    "az": 15
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -11.6,
+      -0.8
+     ],
+     "expr": "stern"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      -12.4,
+      -1.4
+     ],
+     "expr": "stern"
+    }
+   ]
+  },
+  {
+   "id": "s191_178",
+   "word": 895,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": "wendt",
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -12.4,
+      -1.4
+     ],
+     "expr": "stern",
+     "R": "hold",
+     "propR": "clipboard"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -11.6,
+      -0.8
+     ],
+     "expr": "stern"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -13.4,
+      -0.4
+     ],
+     "expr": "nervous"
+    }
+   ]
+  },
+  {
+   "id": "s192_179",
+   "word": 902,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "full",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -13.6,
+      0.2
+     ],
+     "expr": "neutral",
+     "beats": [
+      {
+       "word": 902,
+       "dt": 0.3,
+       "walkTo": [
+        -14.4,
+        -0.6
+       ],
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "who": "murat",
+     "at": [
+      -12.1,
+      -0.9
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -14.35,
+      -1.45
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s193_180",
+   "word": 909,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "close",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "R": "point",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    }
+   ]
+  },
+  {
+   "id": "s194_181",
+   "word": 915,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "wendt",
+    "framing": "medium",
+    "az": -24,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "R": "holdUp",
+     "propR": "clipboard",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.7,
+      -2.1
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.95,
+      -2.65
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "BODENRADAR",
+     "at": [
+      -1.6,
+      -1.4
+     ],
+     "w": 1.9,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 915,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s195_182",
+   "word": 918,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "wendt",
+    "framing": "close",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "sly",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s196_183",
+   "word": 921,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "medium",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "shock"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -2.8,
+      -3.0
+     ],
+     "expr": "shock",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "7 TAGE",
+     "at": [
+      -5.4,
+      -2.0
+     ],
+     "w": 1.26,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 921,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s197_184",
+   "word": 923,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "ben",
+    "framing": "close",
+    "az": 12,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous",
+     "L": "chin"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "RADAR",
+     "at": [
+      -5.4,
+      -2.0
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 923,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s198_185",
+   "word": 925,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "kino",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "beam"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.4,
+      0.2
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -2.6,
+      0.4
+     ],
+     "expr": "nervous"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "KINO FÜR\n8 KINDER",
+     "at": [
+      0.4,
+      -1.6
+     ],
+     "w": 1.58,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 925,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s199_186",
+   "word": 935,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -2.6,
+      0.4
+     ],
+     "expr": "think",
+     "L": "chin"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "2 MÖGLICHKEITEN",
+     "at": [
+      -3.6,
+      -0.4
+     ],
+     "w": 2.4,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 935,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s200_187",
+   "word": 939,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "medium",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -2.6,
+      0.4
+     ],
+     "expr": "nervous",
+     "R": "hold",
+     "propR": "shovel"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -1.1,
+      -0.7
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -3.35,
+      -1.25
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "1. ZUSCHÜTTEN?",
+     "at": [
+      -3.6,
+      -0.4
+     ],
+     "w": 2.4,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 939,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s201_188",
+   "word": 941,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "ben",
+    "framing": "close",
+    "az": -24,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -2.6,
+      0.4
+     ],
+     "expr": "sly"
+    }
+   ]
+  },
+  {
+   "id": "s202_188.5",
+   "word": 946,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "pull_back",
+    "target": "kino",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -2.6,
+      0.4
+     ],
+     "expr": "grin",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "beam"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.4,
+      0.2
+     ],
+     "expr": "beam"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "at": "ben",
+     "word": 946,
+     "dt": 0.2
+    },
+    {
+     "type": "sign",
+     "text": "2. GRÖSSER!",
+     "at": [
+      -1.0,
+      -1.6
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 946,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s203_189",
+   "word": 952,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "tunnel",
+    "framing": "full",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -6.4,
+      -0.6
+     ],
+     "expr": "grin",
+     "R": "holdUp",
+     "propR": "shovel"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -4.9,
+      -1.7
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -7.15,
+      -2.25
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "MÖGLICHKEIT 2",
+     "at": [
+      -8.0,
+      -1.2
+     ],
+     "w": 2.38,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 952,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s204_190",
+   "word": 958,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -6.4,
+      -0.6
+     ],
+     "expr": "wink"
+    }
+   ]
+  },
+  {
+   "id": "s205_191",
+   "word": 959,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": [
+     "ben",
+     "murat"
+    ],
+    "framing": "medium",
+    "az": -8,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -6.4,
+      -0.6
+     ],
+     "expr": "sly"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -5.2,
+      -0.8
+     ],
+     "expr": "bored"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -7.3,
+      -1.8
+     ],
+     "expr": "smirk",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s206_193",
+   "word": 965,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "murat",
+    "framing": "close",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -5.2,
+      -0.8
+     ],
+     "expr": "smugsmile",
+     "R": "thumb"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -6.4,
+      -0.6
+     ],
+     "expr": "grin"
+    }
+   ]
+  },
+  {
+   "id": "s207_195",
+   "word": 973,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "murat",
+    "framing": "medium",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -5.2,
+      -0.8
+     ],
+     "expr": "grin",
+     "R": "holdUp",
+     "propR": "phone"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -3.7,
+      -1.9
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -5.95,
+      -2.45
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s208_196",
+   "word": 978,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": "murat",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -5.2,
+      -0.8
+     ],
+     "expr": "beam",
+     "R": "holdUp",
+     "propR": "phone"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -3.7,
+      -1.9
+     ],
+     "expr": "grin",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -5.95,
+      -2.45
+     ],
+     "expr": "grin",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "7 COUSINS",
+     "at": [
+      -6.8,
+      -1.2
+     ],
+     "w": 1.74,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 978,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s209_197",
+   "word": 980,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "tunnel",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -8.2,
+      -0.6
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -5.2,
+      -0.8
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -8.2,
+      -1.8
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "MINIBAGGER\n(VOM ONKEL)",
+     "at": [
+      -7.0,
+      -1.4
+     ],
+     "w": 2.06,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 980,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    },
+    {
+     "type": "dust",
+     "at": [
+      -6.8,
+      -1.4
+     ],
+     "word": 980,
+     "dt": 0.2
+    }
+   ],
+   "kicks": [
+    {
+     "word": 980,
+     "dt": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s210_198",
+   "word": 990,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "pull_back",
+    "target": "tunnel",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -8.2,
+      -0.6
+     ],
+     "expr": "angry",
+     "R": "holdUp",
+     "propR": "shovel"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -5.6,
+      -0.8
+     ],
+     "expr": "angry",
+     "R": "hold",
+     "propR": "wrench"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -8.4,
+      -1.8
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "3 SCHICHTEN",
+     "at": [
+      -7.0,
+      -1.6
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 990,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s211_199",
+   "word": 995,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "imbiss",
+    "framing": "wide",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      4.0,
+      -0.8
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "ben",
+     "at": [
+      5.5,
+      -1.9
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      3.25,
+      -2.45
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "TAG 1",
+     "at": [
+      6.4,
+      -1.0
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 995,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s212_200",
+   "word": 997,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "theke",
+    "framing": "full",
+    "az": -8,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      4.0,
+      -0.8
+     ],
+     "expr": "beam",
+     "R": "hold",
+     "propR": "wrench"
+    },
+    {
+     "who": "ben",
+     "at": [
+      5.5,
+      -1.9
+     ],
+     "expr": "grin",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      3.25,
+      -2.45
+     ],
+     "expr": "grin",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "DÖNERSPIESS",
+     "at": [
+      6.6,
+      -1.0
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 997,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s213_201",
+   "word": 1003,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "bowling",
+    "framing": "wide",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "bowling",
+     "expr": "grin"
+    },
+    {
+     "who": "murat",
+     "at": [
+      10.5,
+      -1.1
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      8.25,
+      -1.65
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "TAG 2",
+     "at": [
+      11.4,
+      -0.6
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1003,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s214_202",
+   "word": 1005,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": "bowling",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "bowling",
+     "expr": "beam",
+     "R": "holdUp"
+    },
+    {
+     "who": "murat",
+     "at": [
+      10.5,
+      -1.1
+     ],
+     "expr": "grin",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      8.25,
+      -1.65
+     ],
+     "expr": "grin",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "REGENRINNEN",
+     "at": [
+      11.4,
+      -0.6
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1005,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s215_203",
+   "word": 1009,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "lore",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -6.4,
+      -1.4
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -4.9,
+      -2.5
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -7.15,
+      -3.0
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "TAG 3",
+     "at": [
+      -4.8,
+      -1.0
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1009,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s216_204",
+   "word": 1011,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "murat",
+    "framing": "close",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -6.4,
+      -1.4
+     ],
+     "expr": "grin",
+     "R": "hold",
+     "propR": "wrench"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "SCHIENEN",
+     "at": [
+      -7.4,
+      -1.6
+     ],
+     "w": 1.58,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1011,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s217_205",
+   "word": 1012,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": "lore",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -6.0,
+      -1.6
+     ],
+     "expr": "beam",
+     "R": "wave"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -4.5,
+      -2.7
+     ],
+     "expr": "grin",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -6.75,
+      -3.0
+     ],
+     "expr": "grin",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s218_205.5",
+   "word": 1019,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "tunnel",
+    "framing": "wide",
+    "az": 12,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -6.0,
+      -1.6
+     ],
+     "expr": "beam"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -8.2,
+      -0.4
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -8.6,
+      -2.1
+     ],
+     "expr": "grin",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "BIS NR. 25",
+     "at": [
+      -4.8,
+      -1.2
+     ],
+     "w": 1.9,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1019,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s219_206",
+   "word": 1027,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "murat",
+    "framing": "medium",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "murat",
+     "at": [
+      -6.0,
+      -1.6
+     ],
+     "expr": "laugh",
+     "R": "up"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -4.5,
+      -2.7
+     ],
+     "expr": "laugh",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -6.75,
+      -3.0
+     ],
+     "expr": "laugh",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "KLING KLING!",
+     "at": [
+      -4.8,
+      -1.4
+     ],
+     "w": 2.22,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1027,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s220_207",
+   "word": 1029,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "pull_back",
+    "target": [
+     12.0,
+     -0.4
+    ],
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      11.8,
+      -0.4
+     ],
+     "expr": "angry",
+     "R": "holdUp",
+     "propR": "shovel"
+    },
+    {
+     "who": "murat",
+     "at": [
+      13.3,
+      -1.5
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      11.05,
+      -2.05
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "TAG 4",
+     "at": [
+      10.6,
+      -0.8
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1029,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s221_208",
+   "word": 1036,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "medium",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      11.8,
+      -0.4
+     ],
+     "expr": "angry",
+     "R": "holdUp",
+     "propR": "shovel"
+    },
+    {
+     "who": "murat",
+     "at": [
+      13.3,
+      -1.5
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      11.05,
+      -2.05
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "UNTER HAUS\nKAISER",
+     "at": [
+      10.6,
+      -0.8
+     ],
+     "w": 1.9,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 1036,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s222_209",
+   "word": 1042,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "close",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      11.8,
+      -0.4
+     ],
+     "expr": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "at": [
+      12.6,
+      -1.0
+     ],
+     "word": 1042,
+     "dt": 0.2
+    }
+   ],
+   "kicks": [
+    {
+     "word": 1042,
+     "dt": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s223_210",
+   "word": 1049,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "bunker",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      13.2,
+      -0.2
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "murat",
+     "at": [
+      14.7,
+      -1.3
+     ],
+     "expr": "shock",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      12.45,
+      -1.85
+     ],
+     "expr": "shock",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s224_211",
+   "word": 1053,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "bunker",
+    "framing": "full",
+    "az": -18,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      13.2,
+      -0.2
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "murat",
+     "at": [
+      14.7,
+      -1.3
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      12.45,
+      -1.85
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "EIN ALTER RAUM",
+     "at": [
+      15.0,
+      -1.2
+     ],
+     "w": 2.4,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1053,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s225_212",
+   "word": 1056,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": "werkbank",
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      13.2,
+      -0.2
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "murat",
+     "at": [
+      14.7,
+      -1.3
+     ],
+     "expr": "shock",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      12.45,
+      -1.85
+     ],
+     "expr": "shock",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "at": "werkbank",
+     "word": 1056,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s226_212.5",
+   "word": 1060,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      13.6,
+      -0.8
+     ],
+     "expr": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "MODELLBAHN",
+     "at": [
+      14.6,
+      -0.8
+     ],
+     "w": 1.9,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1060,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s227_213",
+   "word": 1065,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "bahn",
+    "framing": "medium",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      13.2,
+      0.2
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "murat",
+     "at": [
+      14.7,
+      -0.9
+     ],
+     "expr": "shock",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      12.45,
+      -1.45
+     ],
+     "expr": "shock",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s228_214",
+   "word": 1070,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "bunker",
+    "framing": "full",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "bunker",
+     "expr": "stern"
+    },
+    {
+     "who": "ben",
+     "at": [
+      13.6,
+      0.2
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "murat",
+     "at": [
+      13.4,
+      -1.2
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s229_215",
+   "word": 1077,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "close",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "bunker",
+     "expr": "stern"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "MIT HELM",
+     "at": [
+      17.2,
+      -0.8
+     ],
+     "w": 1.58,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1077,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s230_216",
+   "word": 1079,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "kaiser",
+    "framing": "medium",
+    "az": 16,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "bunker",
+     "expr": "smugsmile"
+    },
+    {
+     "who": "ben",
+     "at": [
+      13.6,
+      0.2
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "murat",
+     "at": [
+      13.4,
+      -1.2
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "SEIT 1984",
+     "at": [
+      17.4,
+      -0.8
+     ],
+     "w": 1.74,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1079,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s231_218",
+   "word": 1085,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "close",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      13.6,
+      0.2
+     ],
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "id": "s232_219",
+   "word": 1089,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "medium",
+    "az": -20
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "bunker",
+     "expr": "stern"
+    },
+    {
+     "who": "ben",
+     "at": [
+      17.7,
+      -1.5
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      15.45,
+      -2.05
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s233_220",
+   "word": 1092,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": "kaiser",
+    "framing": "close"
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "bunker",
+     "expr": "stern",
+     "R": "point"
+    },
+    {
+     "who": "ben",
+     "at": [
+      13.6,
+      0.2
+     ],
+     "expr": "nervous"
+    }
+   ]
+  },
+  {
+   "id": "s234_221",
+   "word": 1098,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "kaiser",
+    "framing": "medium",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "bunker",
+     "expr": "angry",
+     "R": "point"
+    },
+    {
+     "who": "ben",
+     "at": [
+      17.7,
+      -1.5
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "murat",
+     "at": [
+      15.45,
+      -2.05
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s235_222",
+   "word": 1102,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "close",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "bunker",
+     "expr": "stern",
+     "R": "hold"
+    },
+    {
+     "who": "ben",
+     "at": [
+      13.6,
+      0.2
+     ],
+     "expr": "nervous"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "2,3 MM",
+     "at": [
+      17.4,
+      -0.8
+     ],
+     "w": 1.26,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1102,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s236_223",
+   "word": 1106,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": [
+     "kaiser",
+     "ben"
+    ],
+    "framing": "medium",
+    "az": -24,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": "bunker",
+     "expr": "stern",
+     "R": "hold"
+    },
+    {
+     "who": "ben",
+     "at": [
+      14.6,
+      0.0
+     ],
+     "expr": "smile",
+     "R": "holdUp",
+     "propR": "zollstock"
+    },
+    {
+     "who": "murat",
+     "at": [
+      13.9,
+      -1.3
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s237_224",
+   "word": 1110,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "lore",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -6.4,
+      -1.2
+     ],
+     "expr": "grin",
+     "R": "hold",
+     "propR": "zollstock"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -8.2,
+      -0.4
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -4.8,
+      -0.4
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -4.97,
+      -1.77
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "CHEFINGENIEUR",
+     "at": [
+      -6.4,
+      -2.0
+     ],
+     "w": 2.38,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1110,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s238_225",
+   "word": 1118,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "close",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -6.4,
+      -1.2
+     ],
+     "expr": "think",
+     "R": "holdUp",
+     "propR": "zollstock"
+    }
+   ]
+  },
+  {
+   "id": "s239_226",
+   "word": 1121,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": [
+     "kaiser",
+     "ben"
+    ],
+    "framing": "medium",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -6.4,
+      -1.2
+     ],
+     "expr": "beam",
+     "R": "hold",
+     "propR": "zollstock"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -8.2,
+      -0.4
+     ],
+     "expr": "laugh"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -8.8,
+      -1.9
+     ],
+     "expr": "grin",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "at": "kaiser",
+     "word": 1121,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s240_227",
+   "word": 1129,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "benDoor",
+    "framing": "wide",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "neutral"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -2.8,
+      -3.0
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -1.45,
+      -2.5
+     ],
+     "expr": "smile",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "TAG 7",
+     "at": [
+      -2.4,
+      -2.0
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1129,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s241_228",
+   "word": 1131,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "type": "exclaim",
+     "at": "ben",
+     "word": 1131,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s242_229",
+   "word": 1133,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "wendt",
+    "framing": "full",
+    "az": 0,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "stern",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": "benDoor",
+     "expr": "nervous"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -2.25,
+      -2.6
+     ],
+     "expr": "bored",
+     "face": "left"
+    }
+   ]
+  },
+  {
+   "id": "s243_230",
+   "word": 1139,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "wendt",
+    "framing": "medium",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -1.0
+     ],
+     "expr": "smugsmile",
+     "R": "hold",
+     "propR": "clipboard",
+     "face": "left"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -1.7,
+      -2.1
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.95,
+      -2.65
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "RADAR",
+     "at": [
+      -2.0,
+      -1.4
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1139,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s244_231",
+   "word": 1142,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "truck",
+    "target": "benGarden",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.4,
+      -1.4
+     ],
+     "expr": "stern",
+     "L": "hold",
+     "R": "hold",
+     "beats": [
+      {
+       "word": 1142,
+       "dt": 0.3,
+       "walkTo": [
+        -0.2,
+        -1.4
+       ],
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "who": "ben",
+     "at": [
+      0.1,
+      -2.5
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -2.15,
+      -3.0
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s245_232",
+   "word": 1150,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "close",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "think",
+     "L": "hold",
+     "R": "hold"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "PIEP",
+     "at": [
+      0.8,
+      -1.8
+     ],
+     "w": 0.94,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1150,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s246_233",
+   "word": 1152,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "wendt",
+    "framing": "medium",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "nervous",
+     "L": "hold",
+     "R": "hold"
+    },
+    {
+     "who": "ben",
+     "at": [
+      0.5,
+      -1.7
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -1.75,
+      -2.25
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "PIEP! PIEP!",
+     "at": [
+      0.8,
+      -1.8
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1152,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s247_234",
+   "word": 1155,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "wendt",
+    "framing": "close",
+    "az": -8,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "think"
+    }
+   ]
+  },
+  {
+   "id": "s248_235",
+   "word": 1160,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "medium",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "shock",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "ben",
+     "at": [
+      0.5,
+      -1.7
+     ],
+     "expr": "shock",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -1.75,
+      -2.25
+     ],
+     "expr": "shock",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "PFIIIIIEP!",
+     "at": [
+      0.8,
+      -1.8
+     ],
+     "w": 1.9,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1160,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ],
+   "kicks": [
+    {
+     "word": 1160,
+     "dt": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s249_236",
+   "word": 1162,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "wendt",
+    "framing": "close",
+    "az": 0
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "think",
+     "R": "holdUp",
+     "propR": "phone"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "KEIN KELLER",
+     "at": [
+      1.0,
+      -1.8
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1162,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s250_237",
+   "word": 1168,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "medium",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "shock",
+     "R": "holdUp",
+     "propR": "phone"
+    },
+    {
+     "who": "ben",
+     "at": [
+      0.5,
+      -1.7
+     ],
+     "expr": "shock",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -1.75,
+      -2.25
+     ],
+     "expr": "shock",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "HOHLRAUM!",
+     "at": [
+      1.0,
+      -1.8
+     ],
+     "w": 1.74,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1168,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s251_238",
+   "word": 1174,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "crane",
+    "target": "center",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -2.4,
+      -0.6
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      2.2,
+      -0.6
+     ],
+     "expr": "smugsmile"
+    },
+    {
+     "who": "mia",
+     "at": [
+      1.1,
+      -1.7
+     ],
+     "expr": "shock",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "UNTER DER GANZEN\nLINDENSTRASSE",
+     "at": [
+      0.0,
+      -2.6
+     ],
+     "w": 2.4,
+     "h": 0.8,
+     "y": 2.35,
+     "word": 1174,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s252_239",
+   "word": 1178,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "pull_back",
+    "target": "center",
+    "framing": "establish"
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -2.4,
+      -0.6
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      2.2,
+      -0.6
+     ],
+     "expr": "smugsmile"
+    },
+    {
+     "who": "mia",
+     "at": [
+      1.1,
+      -1.7
+     ],
+     "expr": "shock",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "400 METER",
+     "at": [
+      0.0,
+      -2.6
+     ],
+     "w": 1.74,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1178,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s253_240",
+   "word": 1181,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "close",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "id": "s254_241",
+   "word": 1185,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "ben",
+    "framing": "medium",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -2.4,
+      -0.6
+     ],
+     "expr": "smile",
+     "R": "wave"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -0.9,
+      -1.7
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -3.15,
+      -2.25
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s255_242",
+   "word": 1189,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "kaiser",
+    "framing": "close",
+    "az": 20,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      2.2,
+      -0.6
+     ],
+     "expr": "smugsmile",
+     "R": "hold",
+     "propR": "zollstock"
+    }
+   ]
+  },
+  {
+   "id": "s256_243",
+   "word": 1193,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "truck",
+    "target": "mia",
+    "framing": "medium"
+   },
+   "actors": [
+    {
+     "who": "mia",
+     "at": [
+      -4.6,
+      -1.2
+     ],
+     "expr": "beam",
+     "R": "holdUp",
+     "propR": "bill"
+    },
+    {
+     "who": "murat",
+     "at": [
+      -5.4,
+      -2.2
+     ],
+     "expr": "grin"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -3.5,
+      -2.8
+     ],
+     "expr": "grin",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "TICKETS\n1 EURO",
+     "at": [
+      -3.6,
+      -1.8
+     ],
+     "w": 1.42,
+     "h": 0.8,
+     "y": 2.35,
+     "word": 1193,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s257_244",
+   "word": 1200,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "close",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "angry",
+     "R": "point"
+    }
+   ]
+  },
+  {
+   "id": "s258_245",
+   "word": 1203,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "wendt",
+    "framing": "medium",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "angry",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "ben",
+     "at": [
+      0.5,
+      -1.7
+     ],
+     "expr": "nervous",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -1.75,
+      -2.25
+     ],
+     "expr": "nervous",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s259_246",
+   "word": 1206,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "wendt",
+    "framing": "close",
+    "az": -18,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "shock",
+     "L": "up",
+     "R": "up"
+    }
+   ]
+  },
+  {
+   "id": "s260_246.5",
+   "word": 1212,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "pull_back",
+    "target": "center",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -2.4,
+      -0.6
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      2.2,
+      -0.6
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -4.0,
+      -1.0
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "angry",
+     "R": "point"
+    }
+   ]
+  },
+  {
+   "id": "s261_247",
+   "word": 1218,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "medium",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "stern",
+     "R": "hold",
+     "propR": "clipboard"
+    },
+    {
+     "who": "ben",
+     "at": [
+      0.5,
+      -1.7
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -1.75,
+      -2.25
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s262_248",
+   "word": 1223,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "wendt",
+    "framing": "close",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "sleepy"
+    }
+   ]
+  },
+  {
+   "id": "s263_249",
+   "word": 1227,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "medium",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "stern",
+     "R": "point"
+    },
+    {
+     "who": "ben",
+     "at": [
+      0.5,
+      -1.7
+     ],
+     "expr": "bored",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -1.75,
+      -2.25
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s264_250",
+   "word": 1233,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": [
+     "wendt",
+     "ben"
+    ],
+    "framing": "close",
+    "az": -24,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "sly"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -2.0,
+      -0.8
+     ],
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "id": "s265_251",
+   "word": 1234,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "medium",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -2.0,
+      -0.8
+     ],
+     "expr": "grin",
+     "R": "holdUp"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -0.5,
+      -1.9
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -2.75,
+      -2.45
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ]
+  },
+  {
+   "id": "s266_252",
+   "word": 1237,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": [
+     "ben",
+     "wendt"
+    ],
+    "framing": "close",
+    "az": -18,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -2.0,
+      -0.8
+     ],
+     "expr": "wink",
+     "R": "point"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "stern"
+    }
+   ]
+  },
+  {
+   "id": "s267_253",
+   "word": 1242,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "static",
+    "target": "treppe",
+    "framing": "wide",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -14.0,
+      -0.6
+     ],
+     "expr": "grin",
+     "R": "point"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      -14.4,
+      0.6
+     ],
+     "expr": "stern"
+    }
+   ]
+  },
+  {
+   "id": "s268_254",
+   "word": 1246,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "truck",
+    "target": "kino",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -2.0,
+      0.2
+     ],
+     "expr": "grin",
+     "R": "point"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      -0.6,
+      0.4
+     ],
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "id": "s269_255",
+   "word": 1249,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "bowling",
+    "framing": "medium",
+    "az": 20,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      8.6,
+      0.4
+     ],
+     "expr": "grin",
+     "R": "point"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      9.8,
+      0.6
+     ],
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "id": "s270_256",
+   "word": 1253,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "lore",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -7.0,
+      -1.2
+     ],
+     "expr": "grin",
+     "R": "wave"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      -5.8,
+      -1.4
+     ],
+     "expr": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "NÄCHSTER HALT:\nIMBISS",
+     "at": [
+      -6.4,
+      -2.2
+     ],
+     "w": 2.4,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 1253,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s271_257",
+   "word": 1263,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "benDoor",
+    "framing": "full",
+    "az": -24
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.6,
+      -1.4
+     ],
+     "expr": "neutral"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -2.1,
+      -2.5
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -4.35,
+      -3.0
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "2 STUNDEN SPÄTER",
+     "at": [
+      -2.0,
+      -1.6
+     ],
+     "w": 2.4,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1263,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s272_258",
+   "word": 1271,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "medium",
+    "az": 16
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.6,
+      -1.4
+     ],
+     "expr": "smile",
+     "R": "holdUp"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -2.1,
+      -2.5
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -4.35,
+      -3.0
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "DÖNER",
+     "at": [
+      -2.4,
+      -1.6
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1271,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s273_259",
+   "word": 1277,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "wendt",
+    "framing": "close",
+    "az": -18
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.6,
+      -1.4
+     ],
+     "expr": "smile"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkle",
+     "at": "wendt",
+     "word": 1277,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s274_260",
+   "word": 1280,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "wendt",
+    "framing": "medium",
+    "az": 12,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.6,
+      -1.4
+     ],
+     "expr": "beam"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -2.0,
+      -0.8
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -1.3,
+      -2.2
+     ],
+     "expr": "grin",
+     "face": "left"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "ZUM ERSTEN MAL\nSEIT 1998",
+     "at": [
+      -2.0,
+      -1.8
+     ],
+     "w": 2.4,
+     "h": 0.8,
+     "y": 2.35,
+     "word": 1280,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s275_261",
+   "word": 1285,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "push_in",
+    "target": "wendt",
+    "framing": "close",
+    "az": -8
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.6,
+      -1.4
+     ],
+     "expr": "grin",
+     "R": "point"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "STAHLBALKEN",
+     "at": [
+      -2.2,
+      -1.8
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1285,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s276_262",
+   "word": 1290,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "static",
+    "target": "wendt",
+    "framing": "medium",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.6,
+      -1.4
+     ],
+     "expr": "grin",
+     "R": "holdUp",
+     "propR": "clipboard"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -2.1,
+      -2.5
+     ],
+     "expr": "smile",
+     "face": "left"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -4.35,
+      -3.0
+     ],
+     "expr": "smile",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "NOTAUSGÄNGE",
+     "at": [
+      -2.2,
+      -1.8
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1290,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s277_263",
+   "word": 1291,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "orbit",
+    "target": "wendt",
+    "framing": "close",
+    "az": 0,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.6,
+      -1.4
+     ],
+     "expr": "think",
+     "L": "chin"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "VEREINSNAME?",
+     "at": [
+      -2.2,
+      -1.8
+     ],
+     "w": 2.22,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1291,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s278_264",
+   "word": 1294,
+   "set": "reihenhaus",
+   "light": "day",
+   "cam": {
+    "type": "truck",
+    "target": "center",
+    "framing": "wide"
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      -3.6,
+      -1.4
+     ],
+     "expr": "beam",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -2.0,
+      -0.8
+     ],
+     "expr": "laugh"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      0.6,
+      -0.6
+     ],
+     "expr": "smile"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -4.8,
+      -0.8
+     ],
+     "expr": "beam"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "FREITAGS\nBOWLING",
+     "at": [
+      -1.2,
+      -2.2
+     ],
+     "w": 1.58,
+     "h": 0.8,
+     "y": 2.35,
+     "word": 1294,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s279_265",
+   "word": 1301,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "kino",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -2.4,
+      0.4
+     ],
+     "expr": "beam",
+     "R": "wave"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "beam",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.4,
+      0.2
+     ],
+     "expr": "laugh"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      -3.2,
+      -0.4
+     ],
+     "expr": "smile"
+    }
+   ],
+   "fx": [
+    {
+     "type": "confetti",
+     "at": "kino",
+     "word": 1301,
+     "dt": 0.2
+    },
+    {
+     "type": "sign",
+     "text": "KULTURVEREIN\nUNTER NULL",
+     "at": [
+      -1.0,
+      -1.6
+     ],
+     "w": 2.22,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 1301,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s280_265.5",
+   "word": 1307,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "orbit",
+    "target": "imbiss",
+    "framing": "full",
+    "az": -18,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "wendt",
+     "at": [
+      4.0,
+      -0.6
+     ],
+     "expr": "beam"
+    },
+    {
+     "who": "murat",
+     "at": [
+      5.6,
+      -0.6
+     ],
+     "expr": "grin",
+     "R": "wave"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      3.0,
+      0.2
+     ],
+     "expr": "smile"
+    },
+    {
+     "who": "mia",
+     "at": [
+      6.6,
+      -0.4
+     ],
+     "expr": "beam"
+    }
+   ],
+   "fx": [
+    {
+     "type": "confetti",
+     "at": "imbiss",
+     "word": 1307,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s281_266",
+   "word": 1313,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "push_in",
+    "target": "ben",
+    "framing": "close",
+    "az": 12
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": "ben",
+     "expr": "think",
+     "L": "chin"
+    }
+   ]
+  },
+  {
+   "id": "s282_267",
+   "word": 1319,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "truck",
+    "target": "ben",
+    "framing": "full"
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -1.6,
+      -1.4
+     ],
+     "expr": "stern",
+     "R": "hold",
+     "propR": "zollstock"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -3.0,
+      -0.8
+     ],
+     "expr": "nervous"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -3.8,
+      -2.2
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "JEDEN SAMSTAG",
+     "at": [
+      -0.4,
+      -1.8
+     ],
+     "w": 2.38,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1319,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s283_268",
+   "word": 1327,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "push_in",
+    "target": "kaiser",
+    "framing": "close",
+    "az": 20
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -1.6,
+      -1.4
+     ],
+     "expr": "think",
+     "R": "holdUp",
+     "propR": "zollstock"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "-1 MM",
+     "at": [
+      -0.4,
+      -1.8
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 1327,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s284_268.5",
+   "word": 1331,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "orbit",
+    "target": [
+     "kaiser",
+     "ben"
+    ],
+    "framing": "full",
+    "az": 0,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -1.6,
+      -1.4
+     ],
+     "expr": "grin",
+     "R": "holdUp",
+     "propR": "zollstock"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -3.0,
+      -0.8
+     ],
+     "expr": "laugh"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -4.2,
+      -1.2
+     ],
+     "expr": "laugh"
+    }
+   ]
+  },
+  {
+   "id": "s285_270",
+   "word": 1336,
+   "set": "reihenhaus",
+   "light": "golden",
+   "cam": {
+    "type": "orbit",
+    "target": [
+     "kaiser",
+     "ben"
+    ],
+    "framing": "medium",
+    "az": -24,
+    "sweep": 22
+   },
+   "actors": [
+    {
+     "who": "kaiser",
+     "at": [
+      -1.6,
+      -1.4
+     ],
+     "expr": "stern",
+     "R": "point"
+    },
+    {
+     "who": "ben",
+     "at": [
+      -3.0,
+      -0.8
+     ],
+     "expr": "shock"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -3.8,
+      -2.2
+     ],
+     "expr": "bored",
+     "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "exclaim",
+     "at": "ben",
+     "word": 1336,
+     "dt": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s286_271",
+   "word": 1339,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "crane",
+    "target": "kino",
+    "framing": "wide",
+    "hFrom": 3.2,
+    "hTo": 1.6
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -2.4,
+      0.4
+     ],
+     "expr": "beam",
+     "R": "wave"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "beam",
+     "R": "wave"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.4,
+      0.2
+     ],
+     "expr": "grin",
+     "R": "wave"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.6,
+      0.2
+     ],
+     "expr": "smile"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      1.4,
+      0.2
+     ],
+     "expr": "smile"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "WAS WÜRDEST DU\nBAUEN?",
+     "at": [
+      -1.0,
+      -1.6
+     ],
+     "w": 2.4,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 1339,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ]
+  },
+  {
+   "id": "s287_272",
+   "word": 1347,
+   "set": "untergrund",
+   "light": "interior",
+   "cam": {
+    "type": "pull_back",
+    "target": "kino",
+    "framing": "establish"
+   },
+   "actors": [
+    {
+     "who": "ben",
+     "at": [
+      -2.4,
+      0.4
+     ],
+     "expr": "beam",
+     "R": "wave"
+    },
+    {
+     "who": "mia",
+     "at": [
+      -1.0,
+      -0.6
+     ],
+     "expr": "beam",
+     "R": "wave"
+    },
+    {
+     "who": "murat",
+     "at": [
+      0.4,
+      0.2
+     ],
+     "expr": "grin",
+     "R": "wave"
+    },
+    {
+     "who": "kaiser",
+     "at": [
+      -3.6,
+      0.2
+     ],
+     "expr": "smile",
+     "R": "wave"
+    },
+    {
+     "who": "wendt",
+     "at": [
+      1.4,
+      0.2
+     ],
+     "expr": "smile",
+     "R": "wave"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "KOMMENTARE!",
+     "at": [
+      -1.0,
+      -1.6
+     ],
+     "w": 2.06,
+     "h": 0.56,
+     "y": 1.95,
+     "word": 1347,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    },
+    {
+     "type": "confetti",
+     "at": "kino",
+     "word": 1347,
+     "dt": 0.2
+    }
+   ]
+  }
+ ],
  "narrator": {
   "id": "5KvpaGteYkNayiswuX2h",
   "name": "Helmut - Distinctive and Authentic",

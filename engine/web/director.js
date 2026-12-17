@@ -143,17 +143,21 @@ const subject = (S, target, f, SETS) => {
   const list = Array.isArray(target) && typeof target[0] === 'string' ? target : [target];
   const pts = list.map((t) => (typeof t === 'string' && (S.actors || []).some((a) => a.who === t)) ? actorPos(S, t, f, SETS) : place(S, t, SETS));
   if (!pts.length) return { c: place(S, 'center', SETS), spread: 0 };
+  // Kinder/kleine Figuren: Blickhöhe und Abstand mit der Figurgröße skalieren
+  const sizes = list.filter((t) => typeof t === 'string' && (S.actors || []).some((x) => x.who === t)).map((t) => (CAST[t] || {}).size || 1);
+  const sz = sizes.length ? Math.max(...sizes) : 1;
   const c = [0, 1, 2].map((k) => pts.reduce((s, p) => s + p[k], 0) / pts.length);
   const spread = Math.max(0, ...pts.map((p) => Math.hypot(p[0] - c[0], p[2] - c[2]) * 2));
-  return { c: [c[0], 0, c[2]], spread };
+  return { c: [c[0], 0, c[2]], spread, sz };
 };
 const comp = (S, C, u, f, SETS) => {
-  const { c, spread } = subject(S, C.target, f, SETS);
+  const { c, spread, sz = 1 } = subject(S, C.target, f, SETS);
   const fa = FRAMING[C.from || C.framing || 'medium'], fb = FRAMING[C.to || C.framing || C.from || 'medium'];
   const type = C.type || 'push_in';
   let t = u;
   if (type === 'pull_back') t = u; // from/to already describe the direction
   let d = lerp(fa.d, fb.d, t), y = lerp(fa.y, fb.y, t), h = lerp(fa.h, fb.h, t);
+  y *= sz * sz; h *= sz; d *= 0.5 + 0.5 * sz;
   d = Math.max(d, spread * 1.35 / (2 * TAN_H) + 1.0);
   const az0 = C.az ?? 0;
   let az = az0, lateral = 0;
