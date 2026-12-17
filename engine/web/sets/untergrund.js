@@ -20,12 +20,18 @@ export default function untergrund(c) {
   const WALLS = [-10, -4, 2.2, 7.8, 12.6];
   for (const wx of WALLS) add(tbox(0.5, H, 1.4, 1), earth, wx, H / 2, ZB + 0.7, root);
   for (const wx of [X0, X1]) add(tbox(0.4, H + 0.4, 18, 1.5), earth, wx, (H + 0.4) / 2, 0, root);
-  // Schienen + Lore entlang der Rückwand
-  const RX0 = -9.3, RX1 = -4.75;   // Schienen nur im Tunnel, mit Prellböcken an beiden Enden
-  for (const rz of [ZB + 0.6, ZB + 1.1]) add(box(RX1 - RX0, 0.05, 0.05), M.iron, (RX0 + RX1) / 2, 0.08, rz, root);
-  for (let x = RX0 + 0.2; x < RX1; x += 0.6) add(box(0.12, 0.05, 0.9), M.woodDark, x, 0.03, ZB + 0.85, root);
-  for (const [bx, sgn] of [[RX0, 1], [RX1, -1]]) { add(tbox(0.25, 0.45, 0.9, 1), M.woodDark, bx - sgn * 0.05, 0.22, ZB + 0.85, root); add(box(0.08, 0.12, 0.7), M.red, bx + sgn * 0.1, 0.35, ZB + 0.85, root); }
-  const lore = new THREE.Group(); lore.position.set(-6.35, 0, ZB + 0.85); root.add(lore);
+  // Schienen im Tunnel: rechts Prellbock, links biegen sie in einen Stollen in der Rückwand ab
+  const RZ = ZB + 1.1, RXC = -8.0, RX1 = -4.75, RR = RZ - ZB;   // Gleismitte, Kurvenbeginn, Ende rechts, Kurvenradius
+  for (const off of [-0.25, 0.25]) add(box(RX1 - RXC, 0.05, 0.05), M.iron, (RXC + RX1) / 2, 0.08, RZ + off, root);
+  for (let x = RXC + 0.2; x < RX1; x += 0.6) add(box(0.12, 0.05, 0.9), M.woodDark, x, 0.03, RZ, root);
+  for (const off of [-0.25, 0.25]) { const arc = add(new THREE.TorusGeometry(RR + off, 0.03, 5, 20, Math.PI / 2), M.iron, RXC, 0.08, ZB, root); arc.rotation.set(-Math.PI / 2, 0, Math.PI); }
+  for (let a = 0.2; a < Math.PI / 2; a += 0.32) { const sl = add(box(0.12, 0.05, 0.9), M.woodDark, RXC - RR * Math.sin(a), 0.03, ZB + RR * Math.cos(a), root); sl.rotation.y = -a; }
+  add(tbox(0.25, 0.45, 0.9, 1), M.woodDark, RX1 + 0.05, 0.22, RZ, root); add(box(0.08, 0.12, 0.7), M.red, RX1 - 0.1, 0.35, RZ, root);   // Prellbock
+  { const PX = RXC - RR, PW = 1.4, PH = 1.9;   // Stollen-Eingang mit Holzrahmen
+    add(box(PW, PH, 0.06), colorMat('#140f0c'), PX, PH / 2, ZB + 0.03, root, { cast: false });
+    for (const sx of [-1, 1]) add(tbox(0.2, PH + 0.1, 0.22, 1), beamM, PX + sx * (PW / 2 + 0.08), (PH + 0.1) / 2, ZB + 0.1, root);
+    add(tbox(PW + 0.6, 0.24, 0.26, 1), beamM, PX, PH + 0.2, ZB + 0.1, root); }
+  const lore = new THREE.Group(); lore.position.set(-6.35, 0, RZ); root.add(lore);
   add(tbox(1.2, 0.6, 0.8, 1), colorMat('#7a8a94'), 0, 0.55, 0, lore); add(box(1.25, 0.08, 0.85), M.iron, 0, 0.88, 0, lore);
   for (const wx of [-0.4, 0.4]) for (const wz of [-0.25, 0.25]) add(new THREE.CylinderGeometry(0.13, 0.13, 0.06, 12), M.black, wx, 0.15, wz, lore).rotation.x = Math.PI / 2;
   add(new THREE.SphereGeometry(0.07, 8, 6), M.gold, 0.55, 0.95, 0.3, lore);
@@ -58,13 +64,13 @@ export default function untergrund(c) {
 
   // ---- tunnel ----
   const pumpParts = [];
-  { const tx = -7; for (let x = tx - 2.6; x <= tx + 2.6; x += 1.3) add(tbox(0.18, H, 0.18, 1), beamM, x, H / 2, ZB + 0.27, root);
-    add(tbox(5.6, 0.22, 0.24, 1), beamM, tx, 2.5, ZB + 0.27, root);   // Kappbalken auf den Pfosten
-    for (let x = tx - 1.95; x <= tx + 2; x += 1.3) { const br = add(box(0.1, 0.7, 0.1), beamM, x, 2.2, ZB + 0.3, root); br.rotation.z = 0.9; }
+  { const tx = -7; for (let x = tx; x <= tx + 2.6; x += 1.3) add(tbox(0.18, H, 0.18, 1), beamM, x, H / 2, ZB + 0.27, root);
+    add(tbox(2.9, 0.22, 0.24, 1), beamM, tx + 1.35, 2.5, ZB + 0.27, root);   // Kappbalken auf den Pfosten
+    for (let x = tx + 0.65; x <= tx + 2; x += 1.3) { const br = add(box(0.1, 0.7, 0.1), beamM, x, 2.2, ZB + 0.3, root); br.rotation.z = 0.9; }
     for (const [px, pz, pr] of [[0.9, -1.9, 0.55], [1.4, -1.6, 0.45], [0.6, -1.5, 0.35]]) { const pd = add(new THREE.CylinderGeometry(pr, pr, 0.01, 20), colorMat('#4a6a80'), tx + px, 0.012, pz, root, { cast: false }); pd.scale.z = 0.55; }
     const pump = new THREE.Group(); pump.position.set(tx + 2.3, 0, -2.2); root.add(pump);
     add(tbox(0.5, 0.6, 0.5, 1), M.red, 0, 0.3, 0, pump); const hose = add(new THREE.TorusGeometry(0.4, 0.05, 6, 16, Math.PI), M.black, -0.5, 0.4, 0, pump); pumpParts.push(pump);
-    const bike = new THREE.Group(); bike.position.set(tx - 1.5, 0, -2.4); root.add(bike);     // Fahrrad-Dynamo
+    const bike = new THREE.Group(); bike.position.set(tx - 1.9, 0, -0.7); bike.rotation.y = 0.45; root.add(bike);     // Fahrrad-Dynamo
     const tube = (a, b, mat, rad = 0.025) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
       const t = add(new THREE.CylinderGeometry(rad, rad, L, 8), mat, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0, bike); t.rotation.z = Math.atan2(dx, dy) * -1; return t; };
     const RH = [-0.52, 0.36], FH = [0.52, 0.36], BB = [-0.05, 0.36], SEAT = [-0.2, 0.86], HEAD = [0.38, 0.84];
@@ -76,7 +82,7 @@ export default function untergrund(c) {
     add(box(0.05, 0.22, 0.05), M.iron, BB[0], BB[1], 0.06, bike).rotation.z = 0.5; add(box(0.12, 0.03, 0.08), M.black, BB[0] + 0.05, BB[1] - 0.1, 0.1, bike);
     for (const sz of [-0.15, 0.15]) tube([-0.52, 0.36], [-0.62, 0.0], M.iron).position.z = sz;   // Ständer am Hinterrad
     add(new THREE.CylinderGeometry(0.04, 0.04, 0.12, 8), M.gold, -0.6, 0.66, 0.05, bike);   // Dynamo am Hinterrad
-    const cab = add(box(0.02, 0.02, 1.5), M.black, -0.6, 0.7, -0.75, bike); cab.rotation.x = -0.35; }
+  }
 
   // ---- kino ----
   let screenMesh;
@@ -137,7 +143,7 @@ export default function untergrund(c) {
 
   return {
     anchors: { center: [-1, 0.6], keller: [-13, -0.6], regal: [-12.6, -2.6], loch: [-10.8, -2.4], treppe: [-15.4, 0.2],
-      tunnel: [-7, -0.8], pumpe: [-5.6, -1.6], dynamo: [-8.5, -1.6], kino: [-1, -0.2], leinwand: [-1, -2.8],
+      tunnel: [-7, -0.8], pumpe: [-5.6, -1.6], dynamo: [-7.8, -0.2], kino: [-1, -0.2], leinwand: [-1, -2.8],
       imbiss: [5, -1.2], theke: [5, -1.5], bowling: [9.0, 0.0], lore: [-6.35, -2.2], bunker: [16.2, -0.4], werkbank: [16.8, -2.4], bahn: [14.6, -0.2],
       left: [-4, 0.6], right: [4, 0.6], front: [0, 2.6] },
     bounds: { x: [-15.8, 17.8], y: [0.45, 2.55], z: [-3.0, 9] },
