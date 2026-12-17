@@ -1,0 +1,108 @@
+{
+  "title": "Was wäre, wenn du heimlich eine Stadt unter deinem Reihenhaus baust?",
+  "fps": 30,
+  "style": "shadow",
+  "cast": {
+    "ben": {
+      "name": "Ben",
+      "gender": "m",
+      "age": "jung",
+      "outfit": "overalls",
+      "top": "#e3a32b",
+      "pants": "#3e5f8f",
+      "hat": "beanie",
+      "hatCol": "#c8382e",
+      "voice": {
+        "id": "UgBBYS2sOqTuMpoF3BR0",
+        "name": "Mark - Natural Conversations",
+        "owner": "024c9393c6380665357f60b1062c863cd635d79791f13d6f0a834a319d5ff56c",
+        "lang": "en",
+        "accent": "american",
+        "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/f94e260200764678babc807b935bfb0b/voices/UgBBYS2sOqTuMpoF3BR0/0Oc7jiXwWN9kRTXfQsmw.mp3"
+      }
+    },
+    "kaiser": {
+      "name": "Herr Kaiser",
+      "gender": "m",
+      "age": "alt",
+      "outfit": "suit",
+      "top": "#7d6a52",
+      "shirt": "#efe6d2",
+      "hat": "flatcap",
+      "hatCol": "#5b5348",
+      "moustache": "#e9e4da",
+      "glasses": "round",
+      "voice": {
+        "id": "NOpBlnGInO9m6vDvFkFC",
+        "name": "Spuds Oxley - Grandpa ",
+        "owner": "ae23ca715ed6b339e4ad22f2d45dd40b36a6449e031b4f8970bfe29524bd1bbc",
+        "lang": "en",
+        "accent": "american",
+        "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/64971298bfc24086b69026970a21f1f9/voices/NOpBlnGInO9m6vDvFkFC/M4xySW4rr1SbAKKwMAtI.mp3"
+      }
+    },
+    "wendt": {
+      "name": "Frau Wendt",
+      "gender": "w",
+      "age": "mittel",
+      "outfit": "suit",
+      "top": "#56607a",
+      "shirt": "#f4f1ea",
+      "tie": "#b23a48",
+      "hairStyle": "bun",
+      "glasses": "round",
+      "voice": {
+        "id": "1qEiC6qsybMkmnNdVMbK",
+        "name": "Monika Sogam - Calm and Natural",
+        "owner": "f87f057c2250691953ac2e6227859706764bd08c88a055a18c74261957885a51",
+        "lang": "hi",
+        "accent": "standard",
+        "preview": "https://api.us.elevenlabs.io/v1/voices/1qEiC6qsybMkmnNdVMbK/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI1MTRkOTRlOTI0MWM0OGU4Yjc5MDUzNzU3MjljNDM2ZiIsImZpbGVuYW1lIjoiSG9UNEE0OHJwMVp4RlYyYUFRdlQubXAzIiwidGltZXN0YW1wIjoxNzk3NDk0NDAwMDAwMDAwfQ%3D%3D"
+      }
+    },
+    "mia": {
+      "name": "Mia",
+      "gender": "w",
+      "age": "kind",
+      "outfit": "school",
+      "top": "#f4f1ea",
+      "pants": "#7a3f8f",
+      "hairStyle": "pigtails",
+      "backpack": "#e2453c",
+      "kid": true,
+      "size": 0.75,
+      "voice": {
+        "id": "nDJIICjR9zfJExIFeSCN",
+        "name": "Emmaline - young British girl",
+        "owner": "2d45e341c1672ec1b7a9c952a12dc504a49a8b21a672441a7a5f4e9fa1ee4029",
+        "lang": "en",
+        "accent": "british",
+        "preview": "https://storage.googleapis.com/eleven-public-prod/custom/voices/nDJIICjR9zfJExIFeSCN/QCyFH02mR1zeVFE0bC4x.mp3"
+      }
+    },
+    "murat": {
+      "name": "Murat",
+      "gender": "m",
+      "age": "jung",
+      "outfit": "tee",
+      "top": "#3f9a5a",
+      "pants": "#2d2f3a",
+      "hat": "cap",
+      "hatCol": "#2d2f3a",
+      "voice": {
+        "id": "FZkK3TvQ0pjyDmT8fzIW",
+        "name": "Bunty - Punchy, Crisp and Reel King",
+        "owner": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
+        "lang": "hi",
+        "accent": "standard",
+        "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/FZkK3TvQ0pjyDmT8fzIW/k39glMGS9gSdJLHIaJ4K.mp3"
+      }
+    }
+  },
+  "shots": [],
+  "narrator": {
+    "id": "5KvpaGteYkNayiswuX2h",
+    "name": "Helmut - Distinctive and Authentic",
+    "owner": "2cf3785cce84abdefb1ef5e0d850a14e8566318dcfc9240163df12ad681955ae"
+  }
+}

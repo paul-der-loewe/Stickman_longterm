@@ -25,7 +25,7 @@ Lies vor der Arbeit: `docs/SCENE_FORMAT.md` (Szenenformat), `docs/kit/RULEBOOK.m
 4. **Timing**: `python3 tools/timing.py projects/<slug>/work/voice.mp3 projects/<slug>/script.txt` → `work/words.json` (jedes Wort mit Sprecher `sp`), `work/phrases.json`, `work/mouth.json` (Mundöffnung pro Frame). Nutzt die Zeitstempel aus `segments.json`; ohne sie Whisper.
    - Mund: Die Figur, deren Zeile gerade läuft, bewegt den Mund automatisch im Takt der Lautstärke (4 Stufen). Dafür muss sie im Shot als Darsteller stehen (`who` = cast-ID) und ihr Gesicht sichtbar sein. Während der Erzähler spricht, bleiben die Münder zu (außer bei `talk`-Beats).
    - Figuren-Sätze im Szenenplan immer mit Close/Medium auf die sprechende Figur zeigen, die anderen reagieren.
-5. **Aussehen**: Figuren in `cast` gestalten (Outfit, Haare …), passend zu Geschlecht und Alter (`kind: true`, `size` ~0.75 für Kinder). Design-Sheet zeigen.
+5. **Aussehen**: Figuren in `cast` gestalten (Outfit, Haare …), passend zu Geschlecht und Alter (`kind: true`, `size` ~0.75 für Kinder). Look fürs ganze Video mit `"style"` oben in `scene.json`: ohne Angabe weiße Köpfe, `"shadow"` = Schatten-Figuren (schwarzer Kopf, weiße Augen, Lider statt Brauen). Design-Blatt: `node tools/castsheet.mjs projects/<slug>` → `castsheet.jpg` (5 Ausdrücke je Figur + Stimme) und dem Nutzer zeigen. Keine dunklen Brillen im Schatten-Look (verdecken die Augen).
 6. **Szenenplan** `projects/<slug>/scene.json` (Format: `docs/SCENE_FORMAT.md`), Zeiten über `"word": i`:
    - Neue Einstellung spätestens alle 2–3 s (Langform darf etwas ruhiger sein als Shorts, nie über 4 s).
    - Jeder Satzteil bekommt eine Handlung der Figur UND eine Kamerabewegung. Gesichter wechseln alle 0,5–1 s.
@@ -39,7 +39,8 @@ Lies vor der Arbeit: `docs/SCENE_FORMAT.md` (Szenenformat), `docs/kit/RULEBOOK.m
 ## Regeln
 - Stil übernehmen, nicht kopieren: eigene Figuren, Geschichten und Sets. Keine Figuren, Namen oder Logos fremder Kanäle.
 - Figuren sind die einzigen 2D-Elemente. Alles andere (Münzen, Schilder, Rauch, Effekte) ist echtes 3D mit Umriss.
-- Figuren bleiben unbeleuchtet (Gesichter immer weiß), egal welches Licht im Set ist.
+- Figuren bleiben unbeleuchtet (Gesichter behalten ihre Farbe: weiß oder im Schatten-Look schwarz), egal welches Licht im Set ist.
+- Schatten-Look: eigene Hauptfiguren gestalten, nicht die Markenfigur eines anderen Kanals nachbauen (z. B. keinen türkisen Kapuzenpulli mit Strubbelhaaren).
 - ElevenLabs/Vidrush: erst Kosten nennen, dann auf OK warten, ein Take. Keine API-Keys ins Repo und nie im Chat; in der Cloud kommt der Schlüssel über das Netzwerk-Geheimnis (api.elevenlabs.io, Header `xi-api-key`), auf dem PC über `ELEVENLABS_API_KEY`.
 - Nie ein altes Render überschreiben (RENDER.bat nummeriert selbst hoch).
 

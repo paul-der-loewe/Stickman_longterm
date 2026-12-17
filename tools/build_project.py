@@ -65,6 +65,8 @@ for w in words:
 mpath = os.path.join(proj, "work", "mouth.json")
 mouth = json.load(open(mpath))["levels"] if os.path.exists(mpath) else ""
 cast = {k: {kk: vv for kk, vv in v.items() if kk not in ("voice",)} for k, v in S.get("cast", {}).items()}
+if S.get("style"):   # z. B. "shadow": gilt für alle Figuren ohne eigenes "skin"
+    for v in cast.values(): v.setdefault("skin", S["style"])
 scene = {"fps": fps, "width": S.get("width", 1920), "height": S.get("height", 1080), "frames": total, "cast": cast, "shots": shots,
          "speech": speech, "mouth": mouth}
 

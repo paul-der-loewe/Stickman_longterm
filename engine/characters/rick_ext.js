@@ -28,3 +28,11 @@ PROPS.envelope = (g, x, y) => { P(g, [[x - 34, y - 22], [x + 34, y - 22], [x + 3
 PROPS.bill = (g, x, y) => { P(g, [[x - 26, y - 30], [x + 26, y - 30], [x + 30, y + 190], [x - 22, y + 196]]); fillLine(g, "#fbf6e8", 4, FC); for (let i = 0; i < 12; i++) line(g, [[x - 16, y - 14 + i * 16], [x + 16 + (i % 3) * 3, y - 14 + i * 16]], 3, "#8a8a9a"); g.fillStyle = "#c0392b"; g.font = "bold 30px sans-serif"; g.fillText("$$$", x - 22, y + 184); ell(g, x, y - 32, 30, 8, "#e8dfc8", 3.5); };
 PROPS.cash = (g, x, y) => { for (let i = 0; i < 3; i++) { P(g, [[x - 34, y - 14 + i * 7], [x + 34, y - 18 + i * 7], [x + 36, y + 10 + i * 7], [x - 32, y + 14 + i * 7]]); fillLine(g, "#8fbf6a", 3.5, FC); } ell(g, x, y + 4, 9, 9, "#5f8a3c", 2.5); };
 PROPS.cigar = (g, x, y) => { line(g, [[x, y], [x + 34, y + 6]], 11, FC); line(g, [[x, y], [x + 34, y + 6]], 6.5, "#7a4a2a"); ell(g, x + 36, y + 6, 5, 5, "#ff8a3d", 0); };
+// Zollstock (gelber Klappmeterstab, halb aufgeklappt)
+PROPS.zollstock = (g, x, y) => { const seg = [[x, y], [x + 8, y - 46], [x + 40, y - 70], [x + 82, y - 66]];
+  for (let i = 0; i < seg.length - 1; i++) { line(g, [seg[i], seg[i + 1]], 15, FC); line(g, [seg[i], seg[i + 1]], 10, "#f2c230");
+    for (let k = 1; k < 4; k++) { const t = k / 4, px = seg[i][0] + (seg[i + 1][0] - seg[i][0]) * t, py = seg[i][1] + (seg[i + 1][1] - seg[i][1]) * t; ell(g, px, py, 1.8, 1.8, FC, 0); } }
+  for (const p of seg.slice(1, -1)) ell(g, p[0], p[1], 5, 5, "#b6bec7", 2); };
+// Schaufel
+PROPS.shovel = (g, x, y) => { line(g, [[x, y + 120], [x, y - 110]], 11, FC); line(g, [[x, y + 120], [x, y - 110]], 6, "#a8743f"); line(g, [[x - 14, y - 110], [x + 14, y - 110]], 8, FC);
+  P(g, [[x - 22, y + 118], [x + 22, y + 118], [x + 20, y + 170], [x, y + 186], [x - 20, y + 170]]); fillLine(g, "#9aa3ad", 4, FC); };

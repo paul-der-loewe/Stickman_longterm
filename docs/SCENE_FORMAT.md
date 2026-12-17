@@ -11,6 +11,7 @@ Claude schreibt pro Video eine `projects/<slug>/scene.json`. `tools/build_projec
 ## Oberste Ebene
 ```json
 { "title": "...", "fps": 30, "duration": 20,          // duration nur ohne Tonspur
+  "style": "shadow",                                     // optional: Schatten-Look für alle Figuren
   "narrator": { "id": "5KvpaGteYkNayiswuX2h", "name": "Helmut - Distinctive and Authentic" },  // von voices.py
   "cast": { "<id>": { Figur } },
   "shots": [ { Shot }, ... ] }
@@ -22,6 +23,7 @@ Gezeichnet mit `engine/characters/rick.js`. Felder:
 - `outfit`: `tee`, `suit`, `trench`, `lab`, `toga`, `hoodie`, `vest`, `pilot`, `school`, `overalls`, `dress`, `uniform`, `apron`
 - Farben: `top`, `pants`, `shirt`, `tie`, `trim`, `sash`
 - Kopf: `hat` (`cap`, `fedora`, `hardhat`, `straw`, `pilot`, `beanie`, `tophat`, `flatcap`, `bowler`, `gendarme`) mit `hatCol`; oder `hairStyle` (`hair`, `bun`, `long`, `pigtails`, `curly`, `spiky`, `bald`) mit `hair`
+- Look: `skin` (`shadow` = schwarzer Kopf mit weißen Augen; Standard weiß). Oben gesetztes `style` gilt für alle Figuren ohne eigenes `skin`.
 - Extras: `glasses` (`round`, `aviator`, `goggles`), `beard` (Farbe), `moustache` (true), `goatee` (Farbe), `backpack` (Farbe), `kid` (true), `size` (Skalierung)
 
 ## Shot
@@ -53,7 +55,7 @@ Gezeichnet mit `engine/characters/rick.js`. Felder:
 - `at`: Ankername des Sets oder `[x, z]`. Fehlt `at`, bleibt die Figur, wo sie im vorigen Shot (gleiches Set) stand.
 - `expr`: `neutral`, `grin`, `beam`, `smile`, `smugsmile`, `smirk`, `sly`, `bored`, `sleepy`, `stern`, `angry`, `shock`, `nervous`, `think`, `laugh`, `wink`
 - Arme `L`/`R`: `hang`, `hip`, `wave`, `up`, `point`, `hold`, `holdUp`, `staff`, `chin`, `mouth`, `cross`, `thumb`
-- Requisiten `propL`/`propR`: `pipe`, `clipboard`, `flask`, `pitchfork`, `wrench`, `briefcase`, `scroll`, `phone`, `book`, `magnifier`, `coffee`, `coin`, `envelope`, `bill`, `cash`, `cigar`
+- Requisiten `propL`/`propR`: `pipe`, `clipboard`, `flask`, `pitchfork`, `wrench`, `briefcase`, `scroll`, `phone`, `book`, `magnifier`, `coffee`, `coin`, `envelope`, `bill`, `cash`, `cigar`, `zollstock`, `shovel`
 - `face`: `left`/`right` spiegelt die Figur. Beim Gehen automatisch in Laufrichtung.
 - Beats wechseln Ausdruck, Arme (weich überblendet), Requisiten, Blick; `talk` bewegt den Mund von Hand (für eigene Skript-Zeilen nicht nötig: die bewegen den Mund automatisch nach `work/words.json` + `work/mouth.json`); `walkTo` lässt laufen; `hop` springt; `squash` staucht.
 - Automatisch: Blinzeln, Atmen, Kopfneigung, Augenbewegungen.

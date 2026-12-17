@@ -82,9 +82,51 @@ const RMOUTH = {
   open: (g, x, y) => { const top = qc([x - 42, y - 6], [x, y + 2], [x + 42, y - 6], 18), bot = qc([x + 42, y - 6], [x, y + 80], [x - 42, y - 6], 18);
     P(g, [...top, ...bot]); fillLine(g, FC, 0); g.save(); P(g, [...top, ...bot]); g.clip(); g.fillStyle = "#fff"; for (let i = -2; i <= 2; i++) g.fillRect(x + i * 12 - 5, y - 10, 10, 13); ell(g, x + 4, y + 34, 18, 10, "#d8566a", 0); g.restore(); P(g, [...top, ...bot]); fillLine(g, null, 6, FC); },
 };
+// ---------- Schatten-Look (skin: "shadow"): schwarzer Kopf, weiße Augen ohne Pupille, Lider statt Brauen ----------
+const SHD_SKIN = "#1b181f", SHD_DARK = "#0b0a0e", SW = "#ffffff", SPINK = "#ee7391", SDARK = "#5a1424";
+const EYES_SH = {
+  dot: (g, x, y) => ell(g, x, y, 14, 19, SW, 0),
+  dash: (g, x, y) => line(g, [[x - 18, y + 2], [x + 18, y + 2]], 9, SW),
+  ring: (g, x, y) => { ell(g, x, y, 21, 22, SW, 0); ell(g, x, y + 2, 6, 7, SHD_SKIN, 0); },
+  half: (g, x, y) => { g.save(); g.beginPath(); g.rect(x - 24, y - 3, 48, 34); g.clip(); ell(g, x, y, 15, 18, SW, 0); g.restore(); },
+  smug: (g, x, y) => { g.save(); g.beginPath(); g.rect(x - 24, y + 1, 48, 34); g.clip(); ell(g, x + 2, y, 16, 17, SW, 0); g.restore(); },
+  happy: (g, x, y) => line(g, qc([x - 17, y + 6], [x, y - 14], [x + 17, y + 6]), 9, SW),
+  wink: (g, x, y) => line(g, qc([x - 16, y - 2], [x, y + 9], [x + 16, y - 2]), 9, SW),
+  chev: (g, x, y, s) => line(g, [[x + 15 * s, y - 12], [x - 13 * s, y], [x + 15 * s, y + 12]], 9, SW),
+};
+const fillOnly = (g, fill) => { g.fillStyle = fill; g.fill(); };
+const SMOUTH = {
+  small: (g, x, y) => line(g, [[x - 10, y + 2], [x + 10, y + 2]], 7, SW),
+  tiny: (g, x, y) => line(g, [[x - 6, y + 4], [x + 7, y + 2]], 6.5, SW),
+  flat: (g, x, y) => line(g, [[x - 15, y + 4], [x + 15, y + 3]], 7, SW),
+  smile: (g, x, y) => line(g, qc([x - 30, y - 6], [x, y + 18], [x + 30, y - 6]), 8, SW),
+  smirk: (g, x, y) => line(g, qc([x - 22, y + 6], [x + 4, y + 12], [x + 26, y - 6]), 8, SW),
+  frown: (g, x, y) => line(g, qc([x - 30, y + 18], [x, y - 12], [x + 30, y + 18]), 8, SW),
+  squiggle: (g, x, y) => { const p = []; for (let i = 0; i <= 10; i++) p.push([x - 10 + i * 2, y + 6 + 2.6 * Math.sin(i * 1.6)]); line(g, p, 5, SW); },
+  tinyfrown: (g, x, y) => { P(g, [...qc([x - 12, y + 8], [x, y - 2], [x + 12, y + 8]), ...qc([x + 12, y + 8], [x, y + 4], [x - 12, y + 8])]); fillOnly(g, SW); },
+  o: (g, x, y) => { g.beginPath(); g.ellipse(x, y + 8, 12, 14, 0, 0, 7); fillOnly(g, SDARK); g.beginPath(); g.ellipse(x, y + 15, 7, 5, 0, 0, 7); fillOnly(g, SPINK); },
+  wide: (g, x, y) => { g.beginPath(); g.ellipse(x, y + 10, 18, 22, 0, 0, 7); fillOnly(g, SDARK); g.beginPath(); g.ellipse(x, y + 21, 10, 7, 0, 0, 7); fillOnly(g, SPINK); },
+  grin: (g, x, y) => { const pts = [...qc([x - 50, y - 8], [x, y + 4], [x + 50, y - 8], 18), ...qc([x + 50, y - 8], [x, y + 60], [x - 50, y - 8], 18)];
+    P(g, pts); fillOnly(g, SW); line(g, qc([x - 40, y + 8], [x, y + 18], [x + 40, y + 8]), 3, "#9a96a3"); },
+  open: (g, x, y) => { const pts = [...qc([x - 42, y - 6], [x, y + 2], [x + 42, y - 6], 18), ...qc([x + 42, y - 6], [x, y + 80], [x - 42, y - 6], 18)];
+    P(g, pts); fillOnly(g, SDARK); g.save(); P(g, pts); g.clip(); g.fillStyle = SW; g.fillRect(x - 50, y - 12, 100, 14); ell(g, x + 4, y + 34, 18, 10, SPINK, 0); g.restore(); },
+};
+const shadowEyes = (g, cx, cy, F, look, o) => {
+  const ey = cy - 10, ex = 29, lx = look * 8;
+  [-1, 1].forEach((s, i) => {
+    const ek = o.blink && !['dash', 'happy', 'chev', 'wink'].includes(F.eyes[i]) ? 'dash' : F.eyes[i];
+    const x = cx + s * ex + lx; EYES_SH[ek](g, x, ey, s);
+    if (ek === 'dash' || ek === 'happy' || ek === 'wink' || ek === 'chev') return;
+    // Lid: die Brauen-Linie, tiefer gesetzt, schneidet das Auge von oben an (böse, skeptisch, müde)
+    const [di, dout, arch] = F.brows[i], a = [cx + s * 8 + lx, ey - 23 + di * 1.15], b = [cx + s * 52 + lx, ey - 23 + dout * 1.15];
+    P(g, [...qc(a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - arch * 0.7], b), [b[0], ey - 70], [a[0], ey - 70]]); fillOnly(g, SHD_SKIN);
+  });
+};
+let SHADOW = false;
 const face = (g, cx, cy, expr, look = 0, o = {}) => {
   const F = FACES[expr] ?? FACES.neutral, ey = cy - 10, ex = 27, lx = look * 8;
-  [-1, 1].forEach((s, i) => {
+  if (SHADOW) shadowEyes(g, cx, cy, F, look, o);
+  else [-1, 1].forEach((s, i) => {
     const ek = o.blink && !['dash', 'happy', 'chev', 'wink'].includes(F.eyes[i]) ? 'dash' : F.eyes[i];
     EYES[ek](g, cx + s * ex + lx, ey, s);
     if (!o.noBrows) { const [di, dout, arch] = F.brows[i], by = ey - 38, a = [cx + s * 12 + lx, by + di], b = [cx + s * 46 + lx, by + dout];
@@ -94,7 +136,8 @@ const face = (g, cx, cy, expr, look = 0, o = {}) => {
   const mx = cx + lx * 0.6, my = cy + 28;
   if (o.moustache) { for (const s of [-1, 1]) { P(g, [...qc([mx + s * 2, my - 12], [mx + s * 22, my - 18], [mx + s * 34, my - 2]), ...qc([mx + s * 34, my - 2], [mx + s * 38, my - 14], [mx + s * 30, my - 16]), [mx + s * 36, my - 12], ...qc([mx + s * 30, my - 6], [mx + s * 16, my - 4], [mx + s * 2, my - 4])]); fillLine(g, o.moustache, 3, FC); } }
   // Sprech-Mund in 4 Stufen: zu (tiny), klein (small), mittel (o), weit (wide)
-  RMOUTH[o.talk ? (o.talk > 0.8 ? 'wide' : o.talk > 0.5 ? 'o' : o.talk > 0.1 ? 'small' : 'tiny') : F.mouth](g, mx, my + (o.moustache ? 4 : 0));
+  const mk = o.talk ? (o.talk > 0.8 ? 'wide' : o.talk > 0.5 ? 'o' : o.talk > 0.1 ? 'small' : 'tiny') : F.mouth;
+  ((SHADOW && SMOUTH[mk]) || RMOUTH[mk])(g, mx, my + (o.moustache ? 4 : 0));
   if (o.goatee) { P(g, [[mx - 9, my + 18], [mx + 9, my + 18], [mx + 5, my + 38], [mx, my + 44], [mx - 5, my + 38]]); fillLine(g, o.goatee, 3, FC); }
 };
 
@@ -166,6 +209,8 @@ const PROPS = {
 // o: { kid, top, pants, shoes, outfit, tie, shirt, trim, hat, hatCol, band, hair, hairStyle, glasses, beard, moustache, goatee, backpack, sash, print, patch, laurel }
 // opts: { pose: "stand"|"sit", expr, look, L, R, propL, propR, lean, headTilt, flip }
 const rickBody = (g, o, opts = {}) => {
+  SHADOW = o.skin === 'shadow';
+  if (SHADOW && !o.hair) o = { ...o, hair: SHD_SKIN };
   const { pose = "stand", expr = "neutral", look = 0, L = "hang", R = "hang", propL = null, propR = null, headTilt = 0, weight = 1 } = opts;
   const kid = !!o.kid, BW = kid ? 62 : 66, BH = kid ? 170 : 225, LL = kid ? 175 : 255;
   const bodyBot = pose === "sit" ? 0 : -LL, bodyTop = bodyBot - BH;
@@ -220,7 +265,7 @@ const rickBody = (g, o, opts = {}) => {
   g.save(); if (headTilt) { g.translate(hcx, hcy + 90); g.rotate(headTilt * D2R); g.translate(-hcx, -(hcy + 90)); }
   if (HAIR_BEHIND[o.hairStyle] && !["hardhat", "pilot"].includes(o.hat)) HAIR_BEHIND[o.hairStyle](g, hcx, hcy, o);
   const hp = sup(hcx, hcy, 102, 95, 2.05, 2.25, 80);
-  softShade(g, hp, hcx, hcy, 100, HEAD, HEAD_SH); inkRing(g, hp, 12 * weight, 0.35, Math.PI * 0.5, FC);
+  softShade(g, hp, hcx, hcy, 100, SHADOW ? SHD_SKIN : HEAD, SHADOW ? SHD_DARK : HEAD_SH); inkRing(g, hp, 12 * weight, 0.35, Math.PI * 0.5, FC);
   if (o.beard) { const bc = o.beard, top = hcy + 62;
     const bp = [[hcx - 72, top - 18], ...qc([hcx - 72, top - 18], [hcx - 92, top + 70], [hcx - 40, top + 104]), ...qc([hcx - 40, top + 104], [hcx - 20, top + 92], [hcx, top + 118]), ...qc([hcx, top + 118], [hcx + 20, top + 92], [hcx + 40, top + 104]), ...qc([hcx + 40, top + 104], [hcx + 92, top + 70], [hcx + 72, top - 18]), ...qc([hcx + 72, top - 18], [hcx, top + 20], [hcx - 72, top - 18])];
     softShade(g, bp, hcx, top + 40, 90, bc, mulc(bc, 0.82)); inkRing(g, bp, 9 * weight, 0.3, Math.PI * 0.5, FC);
