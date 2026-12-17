@@ -124,7 +124,7 @@ export default function untergrund(c) {
     const bench = new THREE.Group(); bench.position.set(kx + 1.0, 0, -3.3); root.add(bench);
     add(tbox(2.2, 0.08, 0.7, 1), M.wood, 0, 0.9, 0, bench); for (const sx of [-1, 1]) add(box(0.08, 0.9, 0.6), M.woodDark, sx, 0.45, 0, bench);
     for (let i = 0; i < 4; i++) add(box(0.05, 0.25 + r() * 0.1, 0.05), M.iron, -0.8 + i * 0.25, 1.1, -0.2, bench);
-    for (const [x, z, y] of [[kx + 0.15, -3.3, 0.94], [kx + 1.9, -3.4, 0.94], [kx - 1.7, -1.1, 0.82]]) { add(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 8), M.white, x, y + 0.15, z, root);
+    for (const [x, z, y] of [[kx + 0.15, -3.3, 0.94], [kx + 1.9, -3.4, 0.94], [kx - 1.75, -2.2, 0.82]]) { add(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 8), M.white, x, y + 0.15, z, root);
       const fl = add(new THREE.SphereGeometry(0.05, 6, 5), M.lampOn, x, y + 0.36, z, root, { cast: false }); fl.scale.y = 1.8; flames.push(fl); }
     // Tisch mit Modelleisenbahn (Kreis)
     add(tbox(2.4, 0.08, 1.6, 1), M.wood, kx - 0.8, 0.78, -1.6, root); for (const sx of [-1.1, 1.1]) for (const sz of [-0.7, 0.7]) add(box(0.07, 0.76, 0.07), M.woodDark, kx - 0.8 + sx, 0.38, -1.6 + sz, root);
