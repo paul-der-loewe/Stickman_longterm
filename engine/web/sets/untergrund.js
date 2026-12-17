@@ -7,11 +7,11 @@
 //   bunker (x 15)   Kaisers Raum: Werkbank, Kerzen, Modelleisenbahn (fährt), Helm
 // Schienen mit Lore nur im Tunnel; Decke mit Balken über dem ganzen Gang.
 export default function untergrund(c) {
-  const { THREE, root, add, box, tbox, ground, M, colorMat, sign, rng } = c;
+  const { THREE, root, add, box, tbox, ground, M, colorMat, glowMat, sign, rng } = c;
   const r = rng(c.seed);
   const X0 = -16.5, X1 = 18.5, ZB = -4.2, H = 3.1;
-  const earth = M.dirt, lehm = colorMat('#8a6a4a'), beamM = M.beam;
-  ground(X1 - X0, 12, M.dirt, 1.5, root, (X0 + X1) / 2, 0, 1.6);
+  const earth = c.toon({ map: c.P.tex(c.P.dirt(7), 1, 1), color: '#eadccb', emissive: '#30261c' }, 0.1, 0.2), lehm = colorMat('#8a6a4a'), beamM = M.beam;
+  ground(X1 - X0, 12, earth, 1.5, root, (X0 + X1) / 2, 0, 1.6);
   // Rückwand und Decke (Decke nur über dem hinteren Teil)
   add(tbox(X1 - X0, H + 0.4, 0.4, 1.5), earth, (X0 + X1) / 2, (H + 0.4) / 2, ZB - 0.2, root);
   add(tbox(X1 - X0, 0.35, 14, 1.5), earth, (X0 + X1) / 2, H + 0.18, ZB + 6.8, root);   // Decke bis über die Kamera
@@ -38,7 +38,7 @@ export default function untergrund(c) {
   // Glühbirnen-Kette (schwingt)
   const bulbs = [];
   for (let x = X0 + 1.5; x < X1 - 1; x += 1.8) { if (WALLS.some((w) => Math.abs(w - x) < 0.6)) continue; const g = new THREE.Group(); g.position.set(x, H - 0.2, ZB + 2.0); root.add(g);
-    add(box(0.015, 0.4, 0.015), M.black, 0, -0.2, 0, g); add(new THREE.SphereGeometry(0.09, 10, 8), M.lampOn, 0, -0.45, 0, g, { cast: false }); bulbs.push(g); }
+    add(box(0.015, 0.22, 0.015), M.black, 0, -0.11, 0, g); add(new THREE.SphereGeometry(0.09, 10, 8), M.lampOn, 0, -0.27, 0, g, { cast: false }); bulbs.push(g); }
 
   // ---- keller ----
   { const kx = -13; ground(6.5, 10, colorMat('#a59d8f'), 1, root, kx, 0.02, 0.8);
@@ -141,6 +141,45 @@ export default function untergrund(c) {
     const helm = add(new THREE.SphereGeometry(0.2, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.yellow, kx + 1.6, 0.95, -3.2, root);
     const s = sign('SEIT 1984', 1.2, 0.35, { bg: '#e7d7b0' }, root); s.position.set(kx, 2.35, ZB + 0.2); }
 
+  // ---- Farbe + Details: Wandfarben je Raum, Lichterketten, Neon, Poster, Kisten ----
+  const FAIRY = ['#ff4d5e', '#ffd23a', '#4dff88', '#4dc3ff', '#ff6ad5', '#ff9a3a'];
+  const fairy = (x0, x1, y, z, sag, n) => { let prev = null;
+    for (let i = 0; i <= n; i++) { const t = i / n, x = x0 + (x1 - x0) * t, yy = y - sag * 4 * t * (1 - t);
+      if (prev) { const dx = x - prev[0], dy = yy - prev[1]; const w = add(box(Math.hypot(dx, dy), 0.015, 0.015), M.black, (x + prev[0]) / 2, (yy + prev[1]) / 2, z, root, { cast: false }); w.rotation.z = Math.atan2(dy, dx); }
+      if (i > 0 && i < n) add(new THREE.SphereGeometry(0.055, 8, 6), glowMat(FAIRY[i % FAIRY.length], 2.4), x, yy - 0.06, z, root, { cast: false });
+      prev = [x, yy]; } };
+  const neon = (w, h, x, y, z, col) => { const m = glowMat(col, 3.2), t = 0.045;
+    for (const [bw, bh, bx, by] of [[w, t, 0, h / 2], [w, t, 0, -h / 2], [t, h, -w / 2, 0], [t, h, w / 2, 0]]) add(box(bw, bh, t), m, x + bx, y + by, z, root, { cast: false }); };
+  const panel = (x0, x1, col) => add(tbox(x1 - x0 - 0.5, H - 0.12, 0.06, 1), colorMat(col, 0.25), (x0 + x1) / 2, (H - 0.12) / 2, ZB + 0.03, root);
+  const poster = (txt, w, h, x, y, opts) => { const p = sign(txt, w, h, opts, root); p.position.set(x, y, ZB + 0.08); return p; };
+  const crate = (x, z, sc = 1, col = '#c8873e') => { const g = new THREE.Group(); g.position.set(x, 0, z); root.add(g); add(tbox(0.6 * sc, 0.5 * sc, 0.5 * sc, 1), colorMat(col, 0.3), 0, 0.25 * sc, 0, g);
+    for (const yy of [0.12, 0.38]) add(box(0.62 * sc, 0.05 * sc, 0.52 * sc), M.woodDark, 0, yy * sc, 0, g); return g; };
+  // Kino: weinrote Samtwand mit goldenen Sternen, Neon um das Schild, Poster
+  panel(-4, 2.2, '#8e1f4a');
+  for (let i = 0; i < 14; i++) add(new THREE.SphereGeometry(0.04, 6, 5), glowMat('#ffd86a', 2.0), -3.6 + r() * 5.4, 0.4 + r() * 2.4, ZB + 0.08, root, { cast: false });
+  neon(1.15, 0.5, -1, 2.65, ZB + 0.24, '#ff4d8a');
+  poster('DER\nMAULWURF', 0.7, 1.0, -3.15, 1.55, { bg: '#2a2a6a', fg: '#ffd23a', border: '#ffd23a' }); poster('HEUTE\n20 UHR', 0.6, 0.6, 1.25, 1.75, { bg: '#ffd23a', fg: '#8e1f4a' });
+  // Imbiss: türkise Kachelwand, Neon, Grünpflanze
+  panel(2.2, 7.8, '#2fb7b0');
+  for (let x = 2.8; x < 7.4; x += 0.35) add(box(0.015, H - 0.2, 0.01), M.white, x, (H - 0.1) / 2, ZB + 0.07, root, { cast: false });
+  for (let y = 0.35; y < H - 0.2; y += 0.35) add(box(5.0, 0.015, 0.01), M.white, 5, y, ZB + 0.07, root, { cast: false });
+  neon(2.75, 0.62, 5, 2.45, ZB + 0.24, '#ffe14d');
+  { const pl = new THREE.Group(); pl.position.set(7.2, 0, -3.3); root.add(pl); add(new THREE.CylinderGeometry(0.22, 0.17, 0.4, 12), M.orange, 0, 0.2, 0, pl);
+    for (let i = 0; i < 6; i++) { const lf = add(new THREE.SphereGeometry(0.2, 8, 6), i % 2 ? M.leaf : M.leaf2, Math.cos(i) * 0.16, 0.55 + (i % 3) * 0.15, Math.sin(i) * 0.16, pl); lf.scale.set(0.7, 1.3, 0.7); } }
+  // Bowling: lila Wand mit Neon-Streifen
+  panel(7.8, 12.6, '#3b2380');
+  for (const [yy, col] of [[0.55, '#ff4dd2'], [0.75, '#4dc3ff']]) add(box(4.2, 0.05, 0.04), glowMat(col, 3.0), 10.2, yy, ZB + 0.08, root, { cast: false });
+  neon(1.45, 0.5, 10.2, 2.4, ZB + 0.24, '#4dc3ff');
+  poster('STRIKE!', 0.9, 0.45, 8.7, 1.7, { bg: '#ff4dd2', fg: '#ffffff', border: '#ffffff' });
+  // Bunker: Landkarte und Plakate, Kisten
+  poster('LINDENSTR.\nUNTERGRUND', 1.3, 0.8, 13.9, 1.75, { bg: '#f6f1e2', fg: '#2a6a3a' }); poster('MODELL-\nBAHN', 0.6, 0.6, 17.6, 1.9, { bg: '#c7352f', fg: '#ffffff' });
+  crate(17.9, -1.0, 0.9, '#6a8a3a'); crate(17.9, -1.0, 0.6, '#6a8a3a').position.y = 0.45;
+  // Tunnel + Keller: Kisten, Eimer, Lichterketten
+  add(new THREE.CylinderGeometry(0.18, 0.14, 0.35, 12), M.blue, -9.3, 0.18, -0.4, root);
+  crate(-11.2, -1.2, 0.9, '#d39a4a');
+  for (const [x0, x1] of [[-16.2, -10.3], [-9.7, -4.3], [-3.7, 1.9], [2.5, 7.5], [8.1, 12.3], [12.9, 18.2]]) fairy(x0, x1, H - 0.08, ZB + 1.3, 0.14, 16);
+  const twinkle = FAIRY.map((col) => glowMat(col, 2.4));
+
   return {
     anchors: { center: [-1, 0.6], keller: [-13, -0.6], regal: [-12.6, -2.6], loch: [-10.8, -2.4], treppe: [-15.4, 0.2],
       tunnel: [-7, -0.8], pumpe: [-5.6, -1.6], dynamo: [-7.8, -0.2], kino: [-1, -0.2], leinwand: [-1, -2.8],
@@ -148,6 +187,7 @@ export default function untergrund(c) {
       left: [-4, 0.6], right: [4, 0.6], front: [0, 2.6] },
     bounds: { x: [-15.8, 17.8], y: [0.45, 2.55], z: [-3.0, 9] },
     update(f) {
+      twinkle.forEach((m, i) => { m.emissiveIntensity = 2.0 + 0.8 * Math.sin(f * 0.15 + i * 1.7); });
       bulbs.forEach((b, i) => { b.rotation.z = 0.06 * Math.sin(f * 0.04 + i * 0.9); });
       spit.rotation.y = f * 0.04;
       screenMesh.material.color.setHSL(0.58 + 0.04 * Math.sin(f * 0.05), 0.55, 0.72 + 0.06 * Math.sin(f * 0.37));

@@ -115,7 +115,9 @@ const shadowEyes = (g, cx, cy, F, look, o) => {
   const ey = cy - 10, ex = 29, lx = look * 8;
   [-1, 1].forEach((s, i) => {
     const ek = o.blink && !['dash', 'happy', 'chev', 'wink'].includes(F.eyes[i]) ? 'dash' : F.eyes[i];
-    const x = cx + s * ex + lx; EYES_SH[ek](g, x, ey, s);
+    const x = cx + s * ex + lx;
+    if (o.glow) { g.save(); g.shadowColor = o.glow; g.shadowBlur = 34; EYES_SH[ek](g, x, ey, s); g.shadowBlur = 16; EYES_SH[ek](g, x, ey, s); g.restore(); }
+    EYES_SH[ek](g, x, ey, s);
     if (ek === 'dash' || ek === 'happy' || ek === 'wink' || ek === 'chev') return;
     // Lid: die Brauen-Linie, tiefer gesetzt, schneidet das Auge von oben an (böse, skeptisch, müde)
     const [di, dout, arch] = F.brows[i], a = [cx + s * 8 + lx, ey - 23 + di * 1.15], b = [cx + s * 52 + lx, ey - 23 + dout * 1.15];
@@ -265,13 +267,20 @@ const rickBody = (g, o, opts = {}) => {
   g.save(); if (headTilt) { g.translate(hcx, hcy + 90); g.rotate(headTilt * D2R); g.translate(-hcx, -(hcy + 90)); }
   if (HAIR_BEHIND[o.hairStyle] && !["hardhat", "pilot"].includes(o.hat)) HAIR_BEHIND[o.hairStyle](g, hcx, hcy, o);
   const hp = sup(hcx, hcy, 102, 95, 2.05, 2.25, 80);
-  softShade(g, hp, hcx, hcy, 100, SHADOW ? SHD_SKIN : HEAD, SHADOW ? SHD_DARK : HEAD_SH); inkRing(g, hp, 12 * weight, 0.35, Math.PI * 0.5, FC);
+  softShade(g, hp, hcx, hcy, 100, SHADOW ? SHD_SKIN : HEAD, SHADOW ? SHD_DARK : HEAD_SH);
+  if (SHADOW) { // Markenzeichen: Vinyl-Glanz + farbiger Leuchtrand in der Figurenfarbe
+    g.save(); P(g, hp); g.clip();
+    if (o.glow) { g.strokeStyle = o.glow; g.globalAlpha = 0.85; g.lineWidth = 16; g.beginPath(); g.arc(hcx - 18, hcy - 6, 108, -0.55, 0.95); g.stroke(); g.globalAlpha = 1; }
+    g.strokeStyle = "rgba(255,255,255,0.30)"; g.lineWidth = 13; g.lineCap = "round"; g.beginPath(); g.arc(hcx + 6, hcy + 8, 80, Math.PI * 1.1, Math.PI * 1.38); g.stroke();
+    g.fillStyle = "rgba(255,255,255,0.75)"; g.beginPath(); g.ellipse(hcx - 34, hcy - 70, 9, 6, -0.5, 0, 7); g.fill();
+    g.restore(); }
+  inkRing(g, hp, 12 * weight, 0.35, Math.PI * 0.5, FC);
   if (o.beard) { const bc = o.beard, top = hcy + 62;
     const bp = [[hcx - 72, top - 18], ...qc([hcx - 72, top - 18], [hcx - 92, top + 70], [hcx - 40, top + 104]), ...qc([hcx - 40, top + 104], [hcx - 20, top + 92], [hcx, top + 118]), ...qc([hcx, top + 118], [hcx + 20, top + 92], [hcx + 40, top + 104]), ...qc([hcx + 40, top + 104], [hcx + 92, top + 70], [hcx + 72, top - 18]), ...qc([hcx + 72, top - 18], [hcx, top + 20], [hcx - 72, top - 18])];
     softShade(g, bp, hcx, top + 40, 90, bc, mulc(bc, 0.82)); inkRing(g, bp, 9 * weight, 0.3, Math.PI * 0.5, FC);
     for (const dx of [-36, -12, 12, 36]) line(g, qc([hcx + dx, top + 34], [hcx + dx * 1.15, top + 62], [hcx + dx * 0.9, top + 88]), 3, mulc(bc, 0.78)); }
   g.save(); g.translate(hcx, hcy - 8); g.scale(1.2, 1.2); g.translate(-hcx, -(hcy - 8));
-  face(g, hcx, hcy, expr, look, { blink: opts.blink, talk: opts.talk, moustache: o.moustache, goatee: o.goatee, browCol: o.beard && o.hairStyle === "bald" ? "#9a958c" : LINE });
+  face(g, hcx, hcy, expr, look, { glow: o.glow, blink: opts.blink, talk: opts.talk, moustache: o.moustache, goatee: o.goatee, browCol: o.beard && o.hairStyle === "bald" ? "#9a958c" : LINE });
   g.restore();
   
   if (o.glasses === "goggles") { line(g, [[hcx - 100, hcy + 6], [hcx + 100, hcy + 6]], 9, "#3b3f52"); for (const s of [-1, 1]) ell(g, hcx + s * 30, hcy + 10, 22, 20, "rgba(190,232,255,0.55)", 5); }

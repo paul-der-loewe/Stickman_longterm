@@ -24,6 +24,8 @@ Gezeichnet mit `engine/characters/rick.js`. Felder:
 - Farben: `top`, `pants`, `shirt`, `tie`, `trim`, `sash`
 - Kopf: `hat` (`cap`, `fedora`, `hardhat`, `straw`, `pilot`, `beanie`, `tophat`, `flatcap`, `bowler`, `gendarme`) mit `hatCol`; oder `hairStyle` (`hair`, `bun`, `long`, `pigtails`, `curly`, `spiky`, `bald`) mit `hair`
 - Look: `skin` (`shadow` = schwarzer Kopf mit weißen Augen; Standard weiß). Oben gesetztes `style` gilt für alle Figuren ohne eigenes `skin`.
+- Markenzeichen (Schatten-Look): `glow` = Leuchtfarbe der Figur (z. B. `"#ff9a1f"`). Die Augen leuchten in dieser Farbe, am Kopf sitzt ein farbiger Leuchtrand, dazu ein Vinyl-Glanz. Jede Figur bekommt eine eigene, klar unterscheidbare Farbe.
+- Look der Welt: Oberflächen glänzen (Comic-Glanzpunkt), Leuchtendes (Lampen, Neon, Lichterketten) strahlt über den Glow-Pass. Pro Licht-Preset: `bloom` (Stärke des Leuchtens), `gloss` (Stärke des Glanzes). In Sets: `glowMat(farbe, stärke)` für leuchtende Teile.
 - Extras: `glasses` (`round`, `aviator`, `goggles`), `beard` (Farbe), `moustache` (true), `goatee` (Farbe), `backpack` (Farbe), `kid` (true), `size` (Skalierung)
 
 ## Shot

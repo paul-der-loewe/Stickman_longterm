@@ -20,22 +20,39 @@ const camera = new THREE.PerspectiveCamera(32, W / H, 0.08, 1500);
 const rx = (a) => a * Math.PI / 180;
 
 // ---------- materials ----------
-const grad = (() => { const d = new Uint8Array([90, 90, 90, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 2, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
-const toon = (opts) => new THREE.MeshToonMaterial({ gradientMap: grad, ...opts });
-const texM = (c, rx_ = 1, ry_ = 1, color = '#ffffff') => toon({ map: P.tex(c, rx_, ry_), color });
+const grad = (() => { const d = new Uint8Array([150, 150, 150, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 2, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+// Glanz-Look: harter Comic-Glanzpunkt (Sonne) + heller Rand. uSunV/uSunC werden pro Frame gesetzt.
+const GLOSS = { uSunV: { value: new THREE.Vector3(0, 1, 0) }, uSunC: { value: new THREE.Color('#ffffff') } };
+const toon = (opts = {}, gloss = 0.55, rim = 0.22) => {
+  const { emissiveIntensity, ...rest } = opts;
+  const m = new THREE.MeshToonMaterial({ gradientMap: grad, ...rest });
+  if (emissiveIntensity !== undefined) m.emissiveIntensity = emissiveIntensity;
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, GLOSS, { uGloss: { value: gloss }, uRim: { value: rim } });
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uSunV; uniform vec3 uSunC; uniform float uGloss; uniform float uRim;')
+      .replace('#include <opaque_fragment>', `{ vec3 Vd = normalize(vViewPosition); vec3 Hh = normalize(uSunV + Vd);
+        float nh = dot(normal, Hh); outgoingLight += uSunC * uGloss * (smoothstep(0.958, 0.968, nh) * 0.9 + smoothstep(0.86, 0.96, nh) * 0.12);
+        float rimF = smoothstep(0.55, 0.75, 1.0 - max(dot(normal, Vd), 0.0)); outgoingLight += outgoingLight * uRim * rimF; }
+      #include <opaque_fragment>`);
+  };
+  return m;
+};
+const texM = (c, rx_ = 1, ry_ = 1, color = '#ffffff') => toon({ map: P.tex(c, rx_, ry_), color }, 0.12, 0.15);
+// leuchtendes Material (für Neon, Lichterketten): wird durch den Glow-Pass zum Strahlen gebracht
+const glowMat = (() => { const cache = {}; return (c, k = 2.6) => cache[c + k] || (cache[c + k] = toon({ color: c, emissive: c, emissiveIntensity: k }, 0, 0)); })();
 const M = {
   plank: texM(P.planks(1), 1, 1), beam: texM(P.beam(2), 1, 1), stone: texM(P.stone(4), 1, 1), cobble: texM(P.stone(14, 30, 10, 58, 64, 48), 1, 1),
   brick: texM(P.stone(24, 12, 48, 52, 96, 40), 1, 1), grass: texM(P.grass(6), 1, 1), dirt: texM(P.dirt(7), 1, 1),
   plaster: texM(P.plaster(8), 1, 1), plaster2: texM(P.plaster(18, 28), 1, 1), plaster3: texM(P.plaster(28, 200), 1, 1), roof: texM(P.roof(9), 1, 1), marble: texM(P.marble(10), 1, 1),
-  wood: toon({ color: '#8a5d38' }), woodDark: toon({ color: '#5a3a24' }), door: toon({ color: '#5a3a24' }), iron: toon({ color: '#4c4a4f' }),
-  glass: toon({ color: '#9fd0ee' }), glassNight: toon({ color: '#ffd77a', emissive: '#a06a10' }), lampOn: toon({ color: '#fff2b8', emissive: '#ffcf60' }),
-  leaf: toon({ color: '#5f9a3c' }), leaf2: toon({ color: '#7bb04a' }), trunk: toon({ color: '#6a4a32' }), white: toon({ color: '#f4f2ee' }),
-  red: toon({ color: '#c7352f' }), blue: toon({ color: '#3d6fb8' }), yellow: toon({ color: '#f0bf3a' }), green: toon({ color: '#3f9a5a' }),
-  purple: toon({ color: '#7a4fa0' }), orange: toon({ color: '#e8822e' }), teal: toon({ color: '#2f9a96' }), pink: toon({ color: '#e07a9a' }),
-  gold: toon({ color: '#f2c14e', emissive: '#4a3000' }), paper: toon({ color: '#f6f1e2' }), black: toon({ color: '#26222a' }), grey: toon({ color: '#9a9aa2' }),
-  screen: toon({ color: '#7cc4ff', emissive: '#1d4f7a' }), skin: toon({ color: '#f5c9a0' }),
+  wood: toon({ color: '#9a6638' }, 0.35), woodDark: toon({ color: '#6a4228' }, 0.35), door: toon({ color: '#6a4228' }), iron: toon({ color: '#5a5862' }, 1.0, 0.3),
+  glass: toon({ color: '#a8dcff' }, 1.2, 0.35), glassNight: toon({ color: '#ffd77a', emissive: '#ffb030', emissiveIntensity: 1.6 }), lampOn: toon({ color: '#fff2b8', emissive: '#ffcf60', emissiveIntensity: 3.0 }, 0, 0),
+  leaf: toon({ color: '#58b03a' }, 0.04), leaf2: toon({ color: '#86c842' }, 0.04), trunk: toon({ color: '#7a5032' }, 0.2), white: toon({ color: '#f8f6f2' }),
+  red: toon({ color: '#e23a32' }, 0.8), blue: toon({ color: '#3a7ae0' }, 0.8), yellow: toon({ color: '#ffc72e' }, 0.8), green: toon({ color: '#36b25e' }, 0.8),
+  purple: toon({ color: '#8a52c8' }, 0.8), orange: toon({ color: '#ff8a26' }, 0.8), teal: toon({ color: '#22b2aa' }, 0.8), pink: toon({ color: '#f27aa8' }, 0.8),
+  gold: toon({ color: '#ffcc4a', emissive: '#6a4400' }, 1.2), paper: toon({ color: '#fbf6e8' }, 0.2), black: toon({ color: '#2a2630' }, 0.9), grey: toon({ color: '#a4a4ae' }, 0.7),
+  screen: toon({ color: '#7cc4ff', emissive: '#3a8ad0', emissiveIntensity: 1.4 }), skin: toon({ color: '#f5c9a0' }),
 };
-const colorMat = (() => { const cache = {}; return (c) => cache[c] || (cache[c] = toon({ color: c })); })();
+const colorMat = (() => { const cache = {}; return (c, gl = 0.6) => cache[c + gl] || (cache[c + gl] = toon({ color: c }, gl)); })();
 
 // ---------- ink / normal-depth contract (unchanged from the kit) ----------
 const ndMat = new THREE.ShaderMaterial({
@@ -77,7 +94,7 @@ const signCanvas = (text, { bg = '#f6f1e2', fg = '#2e211d', w = 512, h = 256, fo
   lines.forEach((l, i) => g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.1));
   return c;
 };
-const signMat = (text, opts) => { const t = P.tex(signCanvas(text, opts)); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return toon({ map: t }); };
+const signMat = (text, opts) => { const t = P.tex(signCanvas(text, opts)); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return toon({ map: t }, 0.08, 0.1); };
 /** a 3D sign board (inked box with a painted front) */
 const sign = (text, w = 1.6, h = 0.7, opts = {}, parent = scene) => {
   const g = new THREE.Group(); parent.add(g);
@@ -86,7 +103,7 @@ const sign = (text, w = 1.6, h = 0.7, opts = {}, parent = scene) => {
   add(box(w, h, 0.08), [side, side, side, side, face, side], 0, 0, 0, g);
   return g;
 };
-const ctx = { THREE, scene, add, box, tbox, ground, toon, texM, colorMat, M, P, T, rng: P.rng, sign, signMat, signCanvas, rx };
+const ctx = { THREE, scene, add, box, tbox, ground, toon, texM, colorMat, glowMat, M, P, T, rng: P.rng, sign, signMat, signCanvas, rx };
 
 // ---------- sky ----------
 const skyU = { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sunDir: { value: new THREE.Vector3() }, sunCol: { value: new THREE.Color() }, sunSize: { value: 0 } };
@@ -189,6 +206,8 @@ const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
 const rtColor = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
 const rtNd = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
 const rtInk = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
+const BW4 = W / 4, BH4 = H / 4;
+const rtBA = new THREE.WebGLRenderTarget(BW4, BH4, { type: THREE.HalfFloatType }), rtBB = new THREE.WebGLRenderTarget(BW4, BH4, { type: THREE.HalfFloatType });
 const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsGeo = new THREE.PlaneGeometry(2, 2);
 const fs = (mat) => { const s = new THREE.Scene(); s.add(new THREE.Mesh(fsGeo, mat)); return s; };
 const inkU = { col: { value: rtColor.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, px: { value: 1.6 }, fogCol: { value: new THREE.Color() },
@@ -218,19 +237,34 @@ const inkScene = fs(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader: `va
     vec2 q = vUv-.5; c *= 1. - vig*dot(q*vec2(1.,.75), q*vec2(1.,.75))*2.2;
     c = mix(c, vec3(1.), flash);
     gl_FragColor = vec4(c,1.); }` }));
-const dofU = { src: { value: rtInk.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, focus: { value: 5 }, cinf: { value: 0 }, near: { value: 1 } };
+// Glow: helle Stellen (über der Schwelle) herausziehen, weich zeichnen, wieder dazugeben
+const VS = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
+const brightU = { src: { value: null }, res: { value: new THREE.Vector2(W, H) }, thr: { value: 1.35 } };
+const brightScene = fs(new THREE.ShaderMaterial({ uniforms: brightU, vertexShader: VS, fragmentShader: `uniform sampler2D src; uniform vec2 res; uniform float thr; varying vec2 vUv;
+  void main(){ vec3 a = vec3(0.); for (int x=-1;x<=2;x++) for (int y=-1;y<=2;y++) a += texture2D(src, vUv + vec2(float(x)-.5, float(y)-.5)/res).rgb; a /= 16.;
+    float l = max(a.r, max(a.g, a.b)); gl_FragColor = vec4(a * smoothstep(thr, thr + .6, l), 1.); }` }));
+const blurU = { src: { value: null }, dir: { value: new THREE.Vector2() } };
+const blurScene = fs(new THREE.ShaderMaterial({ uniforms: blurU, vertexShader: VS, fragmentShader: `uniform sampler2D src; uniform vec2 dir; varying vec2 vUv;
+  void main(){ vec3 a = texture2D(src, vUv).rgb * .227; a += (texture2D(src, vUv + dir*1.38).rgb + texture2D(src, vUv - dir*1.38).rgb) * .316; a += (texture2D(src, vUv + dir*3.23).rgb + texture2D(src, vUv - dir*3.23).rgb) * .07; gl_FragColor = vec4(a, 1.); }` }));
+const doBloom = () => {
+  brightU.src.value = rtInk.texture; renderer.setRenderTarget(rtBA); renderer.render(brightScene, fsCam);
+  for (const r of [1, 2.5, 5]) { blurU.src.value = rtBA.texture; blurU.dir.value.set(r / BW4, 0); renderer.setRenderTarget(rtBB); renderer.render(blurScene, fsCam);
+    blurU.src.value = rtBB.texture; blurU.dir.value.set(0, r / BH4); renderer.setRenderTarget(rtBA); renderer.render(blurScene, fsCam); }
+};
+const dofU = { bloom: { value: rtBA.texture }, bStr: { value: 1.1 }, src: { value: rtInk.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, focus: { value: 5 }, cinf: { value: 0 }, near: { value: 1 } };
 const dofScene = fs(new THREE.ShaderMaterial({ uniforms: dofU, vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`,
-  fragmentShader: `uniform sampler2D src, nd; uniform vec2 res; uniform float focus, cinf, near; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D src, nd, bloom; uniform vec2 res; uniform float focus, cinf, near, bStr; varying vec2 vUv;
   float coc(vec2 uv){ float d = texture2D(nd, uv).a; if (d <= 0.) d = 2000.; float k = 1. - focus/d; return k > 0. ? cinf*k : min(-k*cinf*near, cinf*1.4); }
   void main(){
     float c0 = coc(vUv);
-    if (cinf < .5 || c0 < .6) { gl_FragColor = linearToOutputTexel(vec4(texture2D(src, vUv).rgb, 1.)); return; }
+    vec3 gb = texture2D(bloom, vUv).rgb * bStr;
+    if (cinf < .5 || c0 < .6) { gl_FragColor = linearToOutputTexel(vec4(texture2D(src, vUv).rgb + gb, 1.)); return; }
     vec3 acc = vec3(0.); float wsum = 0.;
     for (int i=0;i<48;i++){ float fi = float(i); float r = sqrt((fi+.5)/48.); float a = fi*2.39996;
       vec2 o = vec2(cos(a), sin(a))*r*c0/res; float cs = coc(vUv+o);
       float w = smoothstep(r*c0-1.5, r*c0+.5, cs + .5);
       acc += texture2D(src, vUv+o).rgb*w; wsum += w; }
-    gl_FragColor = linearToOutputTexel(vec4(acc/max(wsum,1e-3), 1.)); }` }));
+    gl_FragColor = linearToOutputTexel(vec4(acc/max(wsum,1e-3) + gb, 1.)); }` }));
 dofScene.children[0].material.toneMapped = false;
 
 // ---------- per-frame state ----------
@@ -285,6 +319,7 @@ window.renderFrame = (f) => {
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   if (SET.update) SET.update(f, { light: S.light, shot: S });
   placeSun(L, new THREE.Vector3(...C.look));
+  GLOSS.uSunV.value.copy(skyU.sunDir.value).transformDirection(camera.matrixWorldInverse); GLOSS.uSunC.value.set(L.sun).multiplyScalar(L.gloss ?? 1);
   drawActors(D.actorsAt(f, SETS), camera);
   applyFx(D.fxAt(f, SETS));
   sky.position.copy(camera.position);
@@ -299,6 +334,7 @@ window.renderFrame = (f) => {
   const Dd = D.dofAt(f, C);
   inkU.px.value = 2.2; inkU.flash.value = C.flash || 0; inkU.vig.value = L.vig ?? 0.22;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
+  doBloom(); dofU.bStr.value = L.bloom ?? 1.1;
   dofU.focus.value = Dd.focus; dofU.cinf.value = Dd.cinf; dofU.near.value = Dd.near ?? 1;
   renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
   return true;

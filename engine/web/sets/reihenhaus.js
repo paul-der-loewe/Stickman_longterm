@@ -2,7 +2,7 @@
 // Bollerwagen, Tulpenbeete, Briefkästen, Straße mit Gehweg, Laterne, Straßenschild "LINDENSTRASSE".
 // Koordinaten: Häuser stehen hinten (z ≈ -7), Vorgärten z -4..-1, Gehweg z ~0, Straße z 1..6. Kamera von +z.
 export default function reihenhaus(c) {
-  const { THREE, root, add, box, tbox, ground, M, colorMat, sign, rng } = c;
+  const { THREE, root, add, box, tbox, ground, M, colorMat, glowMat, sign, rng } = c;
   const r = rng(c.seed);
   // Straße, Gehweg, Bordstein, Wiese hinter den Häusern
   ground(70, 6, colorMat('#5b5a60'), 2, root, 0, 0, 3.6);
@@ -11,8 +11,9 @@ export default function reihenhaus(c) {
   add(tbox(70, 0.14, 0.2, 1), M.grey, 0, 0.07, 0.8, root);
   ground(200, 200, M.grass, 3, root, 0, -0.02, -60);
 
-  const HOUSES = [{ n: '15', x: -9, wall: M.plaster2, door: '#3d6fb8' }, { n: '17', x: -3, wall: M.plaster, door: '#c7352f' },
-                  { n: '19', x: 3, wall: M.plaster3, door: '#3f6a4a' }, { n: '21', x: 9, wall: M.brick, door: '#e8b23a' }];
+  const facade = (seed, col) => c.toon({ map: c.P.tex(c.P.plaster(seed, 40), 1, 1), color: col }, 0.15, 0.2);
+  const HOUSES = [{ n: '15', x: -9, wall: facade(18, '#ffd0a8'), door: '#2f7ae8' }, { n: '17', x: -3, wall: facade(8, '#ffe58a'), door: '#e23a32' },
+                  { n: '19', x: 3, wall: facade(28, '#a8eccf'), door: '#2f8a4a' }, { n: '21', x: 9, wall: facade(38, '#ffb8c8'), door: '#8a52c8' }];
   const W = 6, D = 7, H = 6.2, ZF = -7;   // Hausbreite, Tiefe, Traufhöhe, Fassade bei z = ZF + D/2
   const front = ZF + D / 2;
   const lit = [];
@@ -60,6 +61,15 @@ export default function reihenhaus(c) {
   for (let i = 0; i < 9; i++) for (const yy of [0.45, 0.85]) { const b = add(new THREE.SphereGeometry(0.42 - yy * 0.12, 10, 8), (i + (yy > 0.5)) % 2 ? M.leaf2 : M.leaf, (r() - 0.5) * 0.12, yy + r() * 0.08, -3.75 + i * 0.36, root); b.scale.set(0.9, 0.85, 1); }
   for (const fx of [-6, 6]) for (let z = -3.8; z <= -0.9; z += 0.3) add(box(0.06, 0.8, 0.06), M.white, fx, 0.4, z, root);
   for (const fx of [-6, 6]) add(box(0.05, 0.06, 3.0), M.white, fx, 0.7, -2.35, root);
+  // Wimpelkette an den Fassaden (bunt), Blumenkübel an den Türen
+  { const FL = ['#e23a32', '#ffc72e', '#2f7ae8', '#36b25e', '#f27aa8', '#ff8a26'], tri = new THREE.Shape(); tri.moveTo(-0.13, 0); tri.lineTo(0.13, 0); tri.lineTo(0, -0.32); tri.lineTo(-0.13, 0);
+    const tg = new THREE.ShapeGeometry(tri), x0 = -11.6, x1 = 11.6, n = 58, y0 = 3.15, zF = front + 0.12; let prev = null;
+    for (let i = 0; i <= n; i++) { const t = i / n, x = x0 + (x1 - x0) * t, ph = ((x - x0) % 6) / 6, y = y0 - 0.35 * 4 * ph * (1 - ph);
+      if (prev) { const dx = x - prev[0], dy = y - prev[1]; const w = add(box(Math.hypot(dx, dy), 0.015, 0.015), M.black, (x + prev[0]) / 2, (y + prev[1]) / 2, zF, root, { cast: false }); w.rotation.z = Math.atan2(dy, dx); }
+      if (ph > 0.02) add(tg, colorMat(FL[i % FL.length], 0.4), x, y, zF + 0.01, root, { cast: false }).material.side = THREE.DoubleSide;
+      prev = [x, y]; } }
+  for (const h of HOUSES) { const k = new THREE.Group(); k.position.set(h.x - 0.75, 0, front + 0.35); root.add(k);
+    add(new THREE.CylinderGeometry(0.22, 0.16, 0.45, 12), M.orange, 0, 0.22, 0, k); for (let i = 0; i < 5; i++) add(new THREE.SphereGeometry(0.1, 8, 6), colorMat(['#e23a32', '#ffc72e', '#f27aa8', '#ffffff', '#8a52c8'][i]), Math.cos(i * 1.3) * 0.12, 0.52 + (i % 2) * 0.07, Math.sin(i * 1.3) * 0.12, k); }
   // Mülltonnen, Bollerwagen, Gartenzwerg
   for (const [x, col] of [[-5.5, '#2a2a30'], [-4.85, '#3d6fb8'], [5.3, '#6b4a2a']]) { const t = new THREE.Group(); t.position.set(x, 0, -1.0); root.add(t);
     add(tbox(0.55, 1.0, 0.6, 1), colorMat(col), 0, 0.5, 0, t); add(box(0.6, 0.08, 0.66), colorMat(col), 0, 1.04, 0, t); }
@@ -91,7 +101,7 @@ export default function reihenhaus(c) {
       birds.forEach((b, i) => { const u = (f * 0.0025 + i * 0.27) % 1; b.position.set(-16 + u * 32, 8.5 + i * 0.6 + Math.sin(f * 0.05 + i) * 0.3, -9 - i * 2);
         b.children.forEach((w) => { w.rotation.z = w.userData.s * 0.5 * Math.sin(f * 0.4 + i); }); });
       smoke.forEach((s, i) => { const u = (f * 0.006 + i / 6) % 1; s.position.set(-3 + 1.5 + Math.sin(u * 5 + i) * 0.4, 9.0 + u * 3.5, -8.2); s.scale.setScalar(0.5 + u * 1.4); s.visible = u < 0.95; });
-      bulb.material.emissiveIntensity = 0.9 + 0.1 * Math.sin(f * 0.2);
+      bulb.material.emissiveIntensity = 3.0 + 0.3 * Math.sin(f * 0.2);
     },
   };
 }

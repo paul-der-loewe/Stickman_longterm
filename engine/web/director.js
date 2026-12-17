@@ -27,14 +27,14 @@ const shotIndex = (S) => SHOTS.indexOf(S);
 
 // ---------- light presets ----------
 export const LIGHTS = {
-  day: { az: 140, el: 46, sky: '#c4d6f2', ground: '#8a8262', hemi: 1.15, sun: '#fff1dc', sunI: 2.5, fog: '#cadcf0', fogNear: 60, fogFar: 700,
-    skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, vig: 0.2, shadowExt: 22 },
+  day: { az: 140, el: 46, sky: '#c4d6f2', ground: '#8a8262', hemi: 1.4, sun: '#fff1dc', sunI: 2.7, fog: '#cadcf0', fogNear: 60, fogFar: 700,
+    skyTop: '#2f7ae8', skyHor: '#bfe0ff', sat: 1.32, gain: '#fffaf2', vig: 0.16, shadowExt: 22 },
   golden: { az: 20, el: 12, sky: '#9a90c8', ground: '#6a4c40', hemi: 1.0, sun: '#ffb46c', sunI: 2.9, fog: '#f0b88c', fogNear: 50, fogFar: 600,
-    skyTop: '#6f6eb0', skyHor: '#ffc27e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, gain: '#fff2e2', vig: 0.26, shadowExt: 22 },
+    skyTop: '#6f6eb0', skyHor: '#ffc27e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.3, gain: '#fff2e2', vig: 0.26, shadowExt: 22 },
   night: { az: 220, el: 38, sky: '#6a7fc8', ground: '#3a4066', hemi: 1.5, sun: '#c8d4ff', sunI: 2.0, fog: '#3a4c8c', fogNear: 30, fogFar: 300,
-    skyTop: '#1d2c6e', skyHor: '#4b62b4', sat: 1.15, gain: '#e8eeff', lift: '#0a0c20', vig: 0.3, shadowExt: 18 },
-  interior: { az: 120, el: 55, sky: '#fff4e2', ground: '#9a8a74', hemi: 1.35, sun: '#fff0d6', sunI: 1.6, fog: '#f2e6d2', fogNear: 30, fogFar: 200,
-    skyTop: '#8fb8e8', skyHor: '#e8f0fa', sat: 1.08, vig: 0.22, shadowExt: 12 },
+    skyTop: '#1d2c6e', skyHor: '#4b62b4', sat: 1.35, bloom: 1.4, gain: '#e8eeff', lift: '#0a0c20', vig: 0.3, shadowExt: 18 },
+  interior: { az: 120, el: 55, sky: '#fff4e2', ground: '#b09a80', hemi: 1.75, sun: '#fff0d6', sunI: 2.1, fog: '#f2e6d2', fogNear: 30, fogFar: 200,
+    skyTop: '#8fb8e8', skyHor: '#e8f0fa', sat: 1.18, gain: '#fff6ea', vig: 0.18, bloom: 1.3, shadowExt: 12 },
 };
 export const lightFor = (S) => ({ ...LIGHTS[S.light || 'day'], ...(S.lightOverride || {}) });
 
