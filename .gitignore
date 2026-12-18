@@ -11,3 +11,4 @@ projects/*/out/
 !tools/fonts/*
 projects/*/package/
 projects/*/kontaktbogen/
+projects/*/*.zip
