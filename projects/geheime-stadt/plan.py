@@ -152,19 +152,19 @@ PLAN = r"""
 128  | R  | ben medium orbit                  | ben@benDoor smile ; kaiser@[-3.2/-1.0] stern f=left | sign"STIRNLAMPE"@[-5.4/-2.0]
 129  | R  | ben close static                  | ben@benDoor smile R=wave ; kaiser@[-3.2/-1.0] stern f=left
 130  | R  | ben medium push_in                | ben@benDoor nervous R=hold/shovel ; kaiser@[-3.2/-1.0] stern f=left
-131  | R  | benDoor wide                      | murat@[-5.2/-2.4] grin ; ben@benDoor nervous ; kaiser@[-3.2/-1.0] stern f=left
-132  | R  | murat medium truck                | murat@[-5.2/-2.4] smile ; ben@benDoor nervous | dust@murat
-133  | R  | murat full                        | murat@[-5.2/-2.4] grin R=holdUp/shovel
-134  | R  | murat close push_in               | murat@[-5.2/-2.4] beam R=wave ; ben@benDoor nervous
-135  | R  | murat,ben medium orbit            | murat@[-5.2/-2.4] smugsmile R=hold/shovel ; ben@benDoor nervous L=chin
+131  | R  | benDoor wide                      | murat@[-6.4/-1.8] grin ; ben@benDoor nervous ; kaiser@[-3.2/-1.0] stern f=left
+132  | R  | murat medium truck                | murat@[-6.4/-1.8] smile ; ben@benDoor nervous | dust@murat
+133  | R  | murat full                        | murat@[-6.4/-1.8] grin R=holdUp/shovel
+134  | R  | murat close push_in               | murat@[-6.4/-1.8] beam R=wave ; ben@benDoor nervous
+135  | R  | murat,ben medium orbit            | murat@[-6.4/-1.8] smugsmile R=hold/shovel ; ben@benDoor nervous L=chin
 136  | R  | kaiser close static               | kaiser@[-3.2/-1.0] stern f=left
 137  | R  | kaiser medium push_in             | kaiser@[-3.2/-1.0] think f=left ; ben@benDoor nervous
 138  | R  | ben close                         | ben@benDoor nervous R=holdUp/shovel
 139  | R  | kaiser close orbit                | kaiser@[-3.2/-1.0] sly f=left
 140  | R  | kaiser full truck                 | kaiser@[-3.2/-1.0] stern to=kaiserDoor ; ben@benDoor nervous
-141  | R  | ben medium                        | ben@benDoor nervous ; murat@[-5.2/-2.4] nervous
+141  | R  | ben medium                        | ben@benDoor nervous ; murat@[-6.4/-1.8] nervous
 142  | R  | ben close push_in                 | ben@benDoor smile | sign"PUH"@[-5.4/-2.0]
-143  | R  | ben,murat medium static           | ben@benDoor laugh ; murat@[-5.2/-2.4] laugh R=wave
+143  | R  | ben,murat medium static           | ben@benDoor laugh ; murat@[-6.4/-1.8] laugh R=wave
 144  | S  | left wide truck                   | kaiser@left stern to=[-4.4/-3.0]
 145  | S  | shop full                         | kaiser@[-5.0/-3.4] stern | sign"POST"@[-6.0/-3.4]
 146  | S  | kaiser medium push_in             | kaiser@[-5.0/-3.4] smugsmile R=holdUp/envelope
@@ -245,7 +245,7 @@ PLAN = r"""
 221  | U  | kaiser close static               | kaiser@bunker angry R=point
 222  | U  | kaiser medium push_in             | kaiser@bunker stern R=hold ; ben@[13.6/0.2] nervous | sign"2,3 MM"@[17.4/-0.8]
 223  | U  | kaiser,ben medium orbit           | kaiser@bunker stern R=hold ; ben@[14.6/0.0] smile R=holdUp/zollstock
-224  | U  | lore wide crane                   | kaiser@[-6.4/-1.2] grin R=hold/zollstock ; ben@[-8.2/-0.4] grin ; murat@[-4.8/-0.4] grin | sign"CHEFINGENIEUR"@[-6.4/-2.0]
+224  | U  | lore wide crane                   | kaiser@[-6.4/-1.2] grin R=hold/zollstock ; ben@[-8.2/-0.4] grin ; murat@[-4.3/-0.2] grin | sign"CHEFINGENIEUR"@[-6.4/-2.0]
 225  | U  | kaiser close push_in              | kaiser@[-6.4/-1.2] think R=holdUp/zollstock
 226  | U  | kaiser,ben medium static          | kaiser@[-6.4/-1.2] beam R=hold/zollstock ; ben@[-8.2/-0.4] laugh | sparkle@kaiser
 227  | R  | benDoor wide                      | ben@benDoor neutral | sign"TAG 7"@[-2.4/-2.0]
@@ -264,7 +264,7 @@ PLAN = r"""
 240  | R  | wendt close push_in               | wendt@[-1.0/-0.6] shock
 241  | R  | ben close static                  | ben@[-2.4/-0.6] smile R=wave
 242  | R  | kaiser medium orbit               | kaiser@[2.2/-0.6] smugsmile R=hold/zollstock
-243  | R  | mia medium truck                  | mia@[-4.6/-1.2] beam R=holdUp/bill ; murat@[-5.4/-2.2] grin | sign"TICKETS\n1 EURO"@[-3.6/-1.8]
+243  | R  | mia medium truck                  | mia@[-4.6/-0.2] beam R=holdUp/bill ; murat@[-5.4/-2.2] grin | sign"TICKETS\n1 EURO"@[-3.6/-1.8]
 244  | R  | wendt close push_in               | wendt@[-1.0/-0.6] angry R=point
 245  | R  | wendt medium static               | wendt@[-1.0/-0.6] angry L=up R=up
 246  | R  | wendt close orbit                 | wendt@[-1.0/-0.6] shock L=up R=up
@@ -374,9 +374,11 @@ for n, line in enumerate(l for l in PLAN.strip("\n").split("\n") if l.strip()):
             for who in extra:
                 if who in pos or len(shot["actors"]) >= (4 if framing in ("establish", "wide") else 3): continue
                 c0 = [sum(v[0] for v in pos.values()) / len(pos), sum(v[1] for v in pos.values()) / len(pos)] if pos else [0, 0]
-                for dx, dz in OFFS:
-                    xz = [round(c0[0] + dx, 2), round(max(-3.0, min(1.0, c0[1] + dz)), 2)]
-                    if all(abs(xz[0] - v[0]) > 1.0 or abs(xz[1] - v[1]) > 1.0 for v in pos.values()):
+                for dx, dz in (OFFS if who != "mia" else [(2.0, 0.3), (-2.0, 0.3), (1.4, 0.6), (-1.4, 0.6)]):
+                    xz = [round(c0[0] + dx, 2), round(max(-2.4, min(0.8, c0[1] + dz)), 2)]
+                    occ = list(pos.values()) + [bt["walkTo"] for A2 in shot["actors"] for bt in A2.get("beats", []) if isinstance(bt.get("walkTo"), list)]
+                    if setname == "reihenhaus" and (-0.7 < xz[0] < 2.5 or -6.0 < xz[0] < -4.3 and xz[1] < -0.5): continue  # Hecke, Tonnen
+                    if all(abs(xz[0] - v[0]) > 1.25 for v in occ):
                         shot["actors"].append({"who": who, "at": xz, "expr": REACT.get(lead, "smile"), "face": "left" if dx > 0 else "right"}); pos[who] = xz; break
     for e in [x for x in fxs.split(";") if x.strip()]:
         e = e.strip()

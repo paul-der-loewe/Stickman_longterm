@@ -32,6 +32,7 @@ Lies vor der Arbeit: `docs/SCENE_FORMAT.md` (Szenenformat), `docs/kit/RULEBOOK.m
    - In mindestens einem Viertel der Shots 3+ Figuren (Reaktionen). Jedes Substantiv bekommt ein Bild (Schild, Requisite, Effekt).
    - Ein Set pro Kapitel-Abschnitt, Wechsel per Reißschwenk. Kamera-Typen und Blickwinkel abwechseln, nie zweimal hintereinander dieselbe Bildgröße.
 7. **Bauen + Prüfen**: `python3 tools/build_project.py projects/<slug>`, dann ein Standbild aus der Mitte jedes Shots: `node tools/render.mjs projects/<slug> projects/<slug>/stills mid 0.5` und Kontaktbogen ansehen. Leere Bilder, abgeschnittene Gesichter, Verdeckungen korrigieren.
+   - Vorher automatisch prüfen: `node tools/check.mjs projects/<slug>` (dauert Sekunden) meldet abgeschnittene/verdeckte Köpfe, überlappende Figuren und unsichtbare Schilder. Die Kamera sucht schon selbst den besten Winkel, Schilder rücken selbst ins Bild; was übrig bleibt, im Szenenplan ändern (Figuren nicht hinter Hecke/Tonnen, Kinder nach vorn).
    - **FREIGABE 2: Kontaktbogen vom Nutzer bestätigen lassen.**
 8. **Ton**: Untertitel `python3 tools/captions.py projects/<slug>/work/words.json projects/<slug>/work/captions.ass`; Mischung (Stimme + Musik ~20 dB leiser + Effekte) nach `work/mix.wav`. Bis die Mischung automatisiert ist: `ffmpeg -i work/voice.mp3 -ar 48000 -ac 2 work/mix.wav`.
 9. **Render-Paket**: `python3 tools/package.py projects/<slug> --name <Titel>` → Ordner `package/` auf den PC kopieren, `RENDER.bat` doppelklicken. Gerendert wird nur auf dem PC des Nutzers, die Cloud macht nur Standbilder.

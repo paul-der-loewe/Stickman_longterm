@@ -339,6 +339,70 @@ window.renderFrame = (f) => {
   renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
   return true;
 };
+
+// Prüfer: findet abgeschnittene Köpfe/Schilder, überlappende Köpfe und Figuren hinter Requisiten (ohne zu rendern)
+window.checkShots = (from = 0, to = 1e9) => {
+  const ray = new THREE.Raycaster(), out = [];
+  D.SHOTS.forEach((S, i) => {
+    if (i < from || i > to) return;
+    const issues = new Set(), set = SETS[S.set];
+    for (const k in SETS) SETS[k].group.visible = k === S.set;
+    const tg = S.cam?.target, tlist = tg == null ? (S.actors || []).map((a) => a.who) : (Array.isArray(tg) ? tg : [tg]).filter((x) => typeof x === 'string');
+    const fa = Math.min(S.b, S.a + 15), fm = (S.a + S.b) >> 1;
+    for (const f of [fa, fm, Math.max(fa, S.b - 8)]) {
+      const C = D.camAt(f, SETS);
+      camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+      if (set.update) set.update(f, { light: S.light, shot: S });
+      applyFx(D.fxAt(f, SETS)); scene.updateMatrixWorld();
+      const acts = D.actorsAt(f, SETS), heads = [];
+      for (const a of acts) {
+        const h = D.headOf(a.who, [a.x, a.y, a.z]), q = D.project(C, h.c); if (!q) continue;
+        const r = h.r / (q[2] * Math.tan(C.fov * Math.PI / 360)) / 2, isT = tlist.includes(a.who);
+        const H = { who: a.who, u: q[0], v: q[1], r, d: q[2], isT }; heads.push(H);
+        const inX = q[0] > -r / 1.78 && q[0] < 1 + r / 1.78, inY = q[1] > -r && q[1] < 1 + r;
+        if (isT && !(q[0] > 0.02 && q[0] < 0.98 && q[1] > 0.0 && q[1] < 0.97)) issues.add('ZIEL-KOPF AUSSERHALB ' + a.who);
+        else if (inX && inY && (q[0] - r / 1.78 < 0 || q[0] + r / 1.78 > 1) && r < 0.4) issues.add('Kopf am Rand ' + a.who);
+        if (q[2] < 1.0 && inX && inY) issues.add('zu nah an Kamera ' + a.who);
+        if (inX && inY && q[0] > 0 && q[0] < 1 && q[1] > 0 && q[1] < 1) {
+          // Sichtlinie zum Gesicht (und Bauch) frei?
+          for (const [yy, part] of [[h.c[1], 'Gesicht'], [a.y + (h.c[1] - a.y) * 0.55, 'Körper']]) {
+            const tgt = new THREE.Vector3(a.x, yy, a.z), o = camera.position.clone(), dir = tgt.clone().sub(o), dist = dir.length(); dir.normalize();
+            ray.set(o, dir); ray.far = dist - 0.25;
+            const hits = ray.intersectObjects([set.group, fxRoot], true).filter((x) => x.object.visible && x.object.material && !(x.object.material.transparent && x.object.material.opacity < 0.5));
+            const vis = hits.filter((x) => { let o2 = x.object; while (o2) { if (!o2.visible) return false; o2 = o2.parent; } return true; });
+            if (vis.length && (isT || part === 'Gesicht')) issues.add(part + ' verdeckt ' + a.who + (vis[0].object.parent === fxRoot || vis[0].object.parent?.parent === fxRoot ? ' (Schild)' : ''));
+          }
+        }
+      }
+      for (let x = 0; x < heads.length; x++) for (let y = x + 1; y < heads.length; y++) {
+        const A = heads[x], B = heads[y]; if (A.u < 0 || A.u > 1 || B.u < 0 || B.u > 1) continue;
+        const du = (A.u - B.u) * 1.78, dv = A.v - B.v; if (Math.hypot(du, dv) < 0.75 * (A.r + B.r)) issues.add('Köpfe überlappen ' + A.who + '/' + B.who);
+      }
+      for (const e of D.fxAt(f, SETS)) if (e.type === 'sign' && e.s > 0.9) {
+        const sg = Object.values(SIGNS).find((m) => m.visible && m.position.distanceTo(new THREE.Vector3(...e.pos)) < 1e-3); if (!sg) continue;
+        const bb = new THREE.Box3().setFromObject(sg), cs = [];
+        for (const X of [bb.min.x, bb.max.x]) for (const Y of [bb.min.y, bb.max.y]) for (const Z of [bb.min.z, bb.max.z]) cs.push(new THREE.Vector3(X, Y, Z).project(camera));
+        const inside = cs.filter((p) => p.z < 1 && Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1).length;
+        if (inside < 8) issues.add((inside ? 'Schild abgeschnitten ' : 'Schild unsichtbar ') + e.text);
+      }
+    }
+    if (issues.size) out.push(S.id + ': ' + [...issues].join('; '));
+  });
+  return out;
+};
+{ // Sichtlinien-Test für die Kamera-Wahl im Director
+  const rc = new THREE.Raycaster(), va = new THREE.Vector3(), vb = new THREE.Vector3(); let upd = false;
+  D.setOccluder((setName, a, b) => {
+    if (!upd) { scene.updateMatrixWorld(true); upd = true; }
+    const G = SETS[setName]?.group; if (!G) return false;
+    va.set(...a); vb.set(...b).sub(va); const dist = vb.length(); vb.normalize(); rc.set(va, vb); rc.far = Math.max(0.01, dist - 0.3);
+    return rc.intersectObject(G, true).some((x) => { let o = x.object; if (o.userData.sky || o.userData.ndSkip) return false; const m = o.material; if (m && m.transparent && m.opacity < 0.5) return false;
+      while (o && o !== G) { if (!o.visible) return false; o = o.parent; } return true; });
+  });
+}
+window.dbg = (ids) => D.SHOTS.filter((S) => ids.includes(S.id)).map((S) => { const out = [S.id];
+  for (const f of [S.a + 15, (S.a + S.b) >> 1, S.b - 2]) { const C = D.camAt(f, SETS); out.push(f + ': ' + D.actorsAt(f, SETS).map((a) => { const h = D.headOf(a.who, [a.x, a.y, a.z]), q = D.project(C, h.c); return a.who + (q ? ' u' + q[0].toFixed(2) + ' v' + q[1].toFixed(2) + ' d' + q[2].toFixed(1) : ' hinter'); }).join(', ')); }
+  return out.join('\n'); }).join('\n');
 window.TOTAL = D.TOTAL;
 window.SHOTS = D.SHOTS.map((s) => ({ id: s.id, a: s.a, b: s.b, set: s.set }));
 window.ready = true;

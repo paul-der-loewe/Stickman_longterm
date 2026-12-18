@@ -126,7 +126,7 @@ export const actorsAt = (f, SETS) => {
   for (const A of S.actors || []) {
     if (A.from != null && f < A.from) continue; if (A.until != null && f > A.until) continue;
     const st = actorState(S, A, f, SETS);
-    out.push({ key: A.who + JSON.stringify(st.opts), draw: drawFor(A.who, st.opts), x: st.pos[0], y: st.pos[1], z: st.pos[2], flip: st.flip, ground: 0, s: A.s || 1 });
+    out.push({ who: A.who, key: A.who + JSON.stringify(st.opts), draw: drawFor(A.who, st.opts), x: st.pos[0], y: st.pos[1], z: st.pos[2], flip: st.flip, ground: 0, s: A.s || 1 });
   }
   return out;
 };
@@ -158,11 +158,11 @@ const comp = (S, C, u, f, SETS) => {
   if (type === 'pull_back') t = u; // from/to already describe the direction
   let d = lerp(fa.d, fb.d, t), y = lerp(fa.y, fb.y, t), h = lerp(fa.h, fb.h, t);
   y *= sz * sz; h *= sz; d *= 0.5 + 0.5 * sz;
-  d = Math.max(d, spread * 1.35 / (2 * TAN_H) + 1.0);
+  d = Math.max(d, spread * 1.55 / (2 * TAN_H) + 1.0);
   const az0 = C.az ?? 0;
   let az = az0, lateral = 0;
   if (type === 'orbit') az = az0 + lerp(-(C.sweep ?? 30) / 2, (C.sweep ?? 30) / 2, u);
-  if (type === 'truck') lateral = lerp(-(C.dist ?? 1.6), C.dist ?? 1.6, u);
+  if (type === 'truck') { const td = C.dist ?? Math.min(1.6, 0.16 * d); lateral = lerp(-td, td, u); }
   if (type === 'crane') h = lerp(C.hFrom ?? -0.4, C.hTo ?? 2.5, u);
   if (type === 'tilt_up') y = lerp(C.yFrom ?? 0.3, fb.y, E.smooth(u));
   if (type === 'static') d *= 1 - 0.05 * u;
@@ -190,13 +190,44 @@ const occluded = (S, c, f, SETS) => {
   return false;
 };
 const AZFIX = new Map();
+let OCC = null; // (setName, from, to) => true, wenn Set-Geometrie die Sichtlinie schneidet (kommt aus main.js)
+export const setOccluder = (fn) => { OCC = fn; };
+// Bewertet einen Kamerawinkel: Verdeckungen, abgeschnittene/überlappende Köpfe, Figuren direkt vor der Linse
+const camScore = (S, C2, SETS) => {
+  const ids = targetIds(S); let sc = 0;
+  for (const f of sampleFrames(S)) {
+    const u = clamp(0.55 * E.easeOut((f - S.a) / INTRO) + 0.45 * E.smooth((f - S.a) / Math.max(1, S.b - S.a)));
+    const c = comp(S, C2, u, f, SETS), B = camBasis(c);
+    if (occluded(S, c, f, SETS)) sc += 10;
+    const hs = [];
+    for (const A of S.actors || []) {
+      const p = actorPos(S, A.who, f, SETS), h = headOf(A.who, p), q = project(c, h.c, B), isT = ids.includes(A.who);
+      if (!q) { if (isT) sc += 10; continue; }
+      const r = h.r / (q[2] * B.tv) / 2, rx = r / ASPECT;
+      const inF = q[0] + rx > 0 && q[0] - rx < 1 && q[1] + r > 0 && q[1] - r < 1;
+      if (isT) { if (q[0] < 0.05 || q[0] > 0.95 || q[1] < 0.03 || q[1] > 0.95) sc += 8; else if (q[0] - rx < 0 || q[0] + rx > 1) sc += 3; }
+      else if (inF && r < 0.35 && (q[0] - rx < 0 || q[0] + rx > 1)) sc += 1;
+      if (inF && q[2] < 1.0) sc += 4;
+      if (inF && OCC) {
+        if (OCC(S.set, c.pos, h.c)) sc += isT ? 8 : 2;
+        if (isT && OCC(S.set, c.pos, [p[0], p[1] + (h.c[1] - p[1]) * 0.55, p[2]])) sc += 3;
+      }
+      if (inF) hs.push({ u: q[0], v: q[1], r, isT });
+    }
+    for (let i = 0; i < hs.length; i++) for (let j = i + 1; j < hs.length; j++) {
+      const A = hs[i], Bh = hs[j];
+      if (Math.hypot((A.u - Bh.u) * ASPECT, A.v - Bh.v) < 0.75 * (A.r + Bh.r)) sc += A.isT || Bh.isT ? 3 : 1.5;
+    }
+  }
+  return sc;
+};
 const azFix = (S, SETS) => {
   if (AZFIX.has(S)) return AZFIX.get(S);
-  const C = S.cam || {}; let best = 0;
-  if (!C.lockAz) for (const off of [0, 22, -22, 40, -40, 60, -60]) {
-    const C2 = { ...C, az: (C.az ?? 0) + off };
-    const bad = [S.a, (S.a + S.b) >> 1, S.b].some((f) => { const u = clamp((f - S.a) / Math.max(1, S.b - S.a)); return occluded(S, comp(S, C2, u, f, SETS), f, SETS); });
-    if (!bad) { best = off; break; }
+  const C = S.cam || {}; let best = 0, bs = Infinity;
+  if (!C.lockAz) for (const off of [0, 12, -12, 24, -24, 38, -38, 55, -55]) {
+    const sc = camScore(S, { ...C, az: (C.az ?? 0) + off }, SETS) + 0.03 * Math.abs(off);
+    if (sc < bs) { bs = sc; best = off; }
+    if (sc === 0) break;
   }
   AZFIX.set(S, best); return best;
 };
@@ -237,6 +268,59 @@ export const camAt = (f, SETS) => {
 };
 export const dofAt = (f, C) => ({ focus: C.focus || 5, cinf: C.dof ?? 6, near: 1 });
 
+
+// ---------- Bildschirm-Projektion (für Schilder und Prüfungen) ----------
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const norm3 = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const camBasis = (c) => { const fw = norm3(sub3(c.look, c.pos)), rt = norm3(cross3(fw, [0, 1, 0])), up = cross3(rt, fw); return { fw, rt, up, tv: Math.tan((c.fov || VFOV) * Math.PI / 360) }; };
+export const project = (c, p, B = camBasis(c)) => { const v = sub3(p, c.pos), z = dot3(v, B.fw); if (z < 0.05) return null;
+  return [(dot3(v, B.rt) / (z * B.tv * ASPECT) + 1) / 2, (1 - dot3(v, B.up) / (z * B.tv)) / 2, z]; };
+const unproject = (c, u, v, z, B = camBasis(c)) => { const x = (u * 2 - 1) * z * B.tv * ASPECT, y = (1 - v * 2) * z * B.tv;
+  return [c.pos[0] + B.fw[0] * z + B.rt[0] * x + B.up[0] * y, c.pos[1] + B.fw[1] * z + B.rt[1] * x + B.up[1] * y, c.pos[2] + B.fw[2] * z + B.rt[2] * x + B.up[2] * y]; };
+// Kopf einer Figur: Mitte und Radius in Metern (aus rick.js: Kopfmitte 542 bzw. Kind 407 Einheiten über den Füßen, x1.15x2.25 mm)
+export const headOf = (who, p) => { const c = CAST[who] || {}, sz = c.size || 1, k = 1.15 * sz * 0.00225;
+  return { c: [p[0], p[1] + (c.kid ? 407 : 542) * k, p[2]], r: 0.27 * sz }; };
+const rectOf = (pos, w, h, ry, s) => { const cx = Math.cos(ry) * w * s / 2, cz = -Math.sin(ry) * w * s / 2, hh = h * s / 2;
+  return [[pos[0] - cx, pos[1] - hh, pos[2] - cz], [pos[0] + cx, pos[1] - hh, pos[2] + cz], [pos[0] + cx, pos[1] + hh, pos[2] + cz], [pos[0] - cx, pos[1] + hh, pos[2] - cz]]; };
+const screenBox = (c, pts, B) => { const q = pts.map((p) => project(c, p, B)); if (q.some((x) => !x)) return null;
+  return { x0: Math.min(...q.map((x) => x[0])), x1: Math.max(...q.map((x) => x[0])), y0: Math.min(...q.map((x) => x[1])), y1: Math.max(...q.map((x) => x[1])) }; };
+const headBoxes = (S, c, f, SETS, B) => (S.actors || []).map((A) => { const h = headOf(A.who, actorPos(S, A.who, f, SETS)), q = project(c, h.c, B); if (!q) return null;
+  const r = h.r / (q[2] * B.tv) / 2; return { who: A.who, x0: q[0] - r / (ASPECT), x1: q[0] + r / ASPECT, y0: q[1] - r * 1.25, y1: q[1] + r }; }).filter(Boolean);
+const hit = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+// Schild prüfen: ganz im Bild, nicht zu groß, verdeckt keinen Kopf (zu drei Zeitpunkten des Shots)
+const signBad = (S, SETS, pos, w, h, ry, s) => { let bad = 0;
+  for (const f of sampleFrames(S)) { const c = rawCam(S, f, SETS), B = camBasis(c), r = screenBox(c, rectOf(pos, w, h, ry, s), B);
+    if (!r) { bad += 10; continue; }
+    if (r.x0 < 0.03 || r.x1 > 0.97 || r.y0 < 0.04 || r.y1 > 0.93) bad += 3;
+    if (r.x1 - r.x0 > 0.5) bad += 2;
+    for (const hb of headBoxes(S, c, f, SETS, B)) if (hb.x1 > 0 && hb.x0 < 1 && hb.y1 > 0 && hb.y0 < 1 && hit(r, hb)) bad += 2;
+    for (const who of targetIds(S)) { if (!(S.actors || []).some((x) => x.who === who)) continue; const p = actorPos(S, who, f, SETS), h = headOf(who, p);
+      const bb = screenBox(c, [[p[0] - h.r, p[1] + 0.3 * (h.c[1] - p[1]), p[2]], [p[0] + h.r, h.c[1], p[2]]], B); if (bb && hit(r, bb)) bad += 2; }
+    if (OCC && OCC(S.set, c.pos, pos)) bad += 3; }
+  return bad; };
+const sampleFrames = (S) => { const a = Math.min(S.b, S.a + INTRO + 1); return [a, (S.a + S.b) >> 1, Math.max(a, S.b - 8)]; };
+const SIGNPOS = new Map();
+const CANDS = [[0.27, 0.2], [0.73, 0.2], [0.5, 0.15], [0.2, 0.36], [0.8, 0.36], [0.27, 0.12], [0.73, 0.12], [0.5, 0.8], [0.2, 0.75], [0.8, 0.75]];
+const signPlace = (S, n, e, base, SETS) => {
+  const key = S.id + '|' + n; if (SIGNPOS.has(key)) return SIGNPOS.get(key);
+  const w = e.w || 1.6, h = e.h || 0.7, ry0 = (e.ry ?? 0) * Math.PI / 180, p0 = [base[0], e.y ?? 2.2, base[2]];
+  let best = { pos: p0, ry: ry0, s: 1, bad: e.fixed ? 0 : signBad(S, SETS, p0, w, h, ry0, 1) };
+  if (best.bad > 0) {
+    const fm = (S.a + S.b) >> 1, c = rawCam(S, fm, SETS), B = camBasis(c), Bd = SETS?.[S.set]?.bounds;
+    for (const z0 of [0.92, 0.75, 1.15]) for (const [u, v] of CANDS) {
+      const z = Math.max(1.4, (c.focus || 4) * z0), p = unproject(c, u, v, z, B);
+      if (Bd && (p[1] < 0.35 || p[1] > (Bd.y[1] + 0.35))) continue;
+      const ry = Math.atan2(c.pos[0] - p[0], c.pos[2] - p[2]);
+      const s = Math.min(1, 0.3 * 2 * z * B.tv * ASPECT / w);
+      const bad = signBad(S, SETS, p, w, h, ry, s);
+      if (bad < best.bad) best = { pos: p, ry, s, bad };
+      if (!bad) break;
+    }
+  }
+  SIGNPOS.set(key, best); return best;
+};
+
 // ---------- 3D effects ----------
 const rnd = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
 export const fxAt = (f, SETS) => {
@@ -264,8 +348,8 @@ export const fxAt = (f, SETS) => {
     } else if (e.type === 'exclaim' || e.type === 'question') {
       if (t <= dur) parts.push({ pos: [base[0] + 0.15, 1.95 + 0.04 * Math.sin(t * 0.3), base[2]], rot: [0, 0, 0.1 * Math.sin(t * 0.25)], s: E.back(clamp(t / 8)) * (t > dur - 5 ? clamp((dur - t) / 5) : 1) });
     } else if (e.type === 'sign') {
-      const k = E.back(clamp(t / 10));
-      out.push({ type: 'sign', text: e.text, w: e.w, h: e.h, bg: e.bg, fg: e.fg, pos: [base[0], e.y ?? 2.2, base[2]], ry: (e.ry ?? 0) * Math.PI / 180, s: t < 0 ? 0 : k });
+      const k = E.back(clamp(t / 10)), P = signPlace(S, n, e, base, SETS);
+      out.push({ type: 'sign', text: e.text, w: e.w, h: e.h, bg: e.bg, fg: e.fg, pos: P.pos, ry: P.ry, s: t < 0 ? 0 : k * P.s });
       continue;
     }
     out.push({ type: e.type, parts });
