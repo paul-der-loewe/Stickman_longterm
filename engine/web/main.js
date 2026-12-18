@@ -313,6 +313,7 @@ const swapForNd = (on) => {
 window.renderFrame = (f) => {
   const S = D.shotAt(f), setName = S.set, SET = SETS[setName];
   for (const k in SETS) SETS[k].group.visible = k === setName;
+  if (SET.update) SET.update(f, { light: S.light, shot: S });   // zuerst: Bauphase bestimmt, was die Kamera sieht
   const L = D.lightFor(S, f), C = D.camAt(f, SETS);
   applyLight(L);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
@@ -350,9 +351,9 @@ window.checkShots = (from = 0, to = 1e9) => {
     const tg = S.cam?.target, tlist = tg == null ? (S.actors || []).map((a) => a.who) : (Array.isArray(tg) ? tg : [tg]).filter((x) => typeof x === 'string');
     const fa = Math.min(S.b, S.a + 15), fm = (S.a + S.b) >> 1;
     for (const f of [fa, fm, Math.max(fa, S.b - 8)]) {
+      if (set.update) set.update(f, { light: S.light, shot: S });
       const C = D.camAt(f, SETS);
       camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-      if (set.update) set.update(f, { light: S.light, shot: S });
       applyFx(D.fxAt(f, SETS)); scene.updateMatrixWorld();
       const acts = D.actorsAt(f, SETS), heads = [];
       for (const a of acts) {

@@ -48,9 +48,9 @@ PLAN = r"""
 33   | U  | loch wide                         | ben@[-11.6/-1.0] grin R=hold/shovel | sign"LOCH = BADEWANNE"@[-10.8/-1.6] ; dust@loch
 34   | U  | ben close push_in                 | ben@[-11.6/-1.0] nervous L=chin
 35   | U  | keller wide pull_back             | ben@keller shock L=up R=up | sign"WOHIN MIT\nDER ERDE?"@[-14.4/-1.4] ; dust@keller
-36   | U  | tunnel wide                       | ben@tunnel bored R=hold/shovel | sign"1 METER =\n1,5 TONNEN"@[-8.4/-1.2]
-37   | U  | ben medium orbit                  | ben@tunnel stern R=point | sign"1 M"@[-8.2/-1.2]
-38   | U  | ben close push_in                 | ben@tunnel grin R=holdUp | sign"10 M!"@[-8.2/-1.2]
+36   | U  | -8.8/-1.2 wide                    | ben@[-8.8/-1.0] bored R=hold/shovel | sign"1 METER =\n1,5 TONNEN"@[-8.4/-1.2]
+37   | U  | ben medium orbit                  | ben@[-8.8/-1.0] stern R=point | sign"1 M"@[-8.2/-1.2]
+38   | U  | ben close push_in                 | ben@[-8.8/-1.0] grin R=holdUp | sign"10 M!"@[-8.2/-1.2]
 39   | RN | ben medium                        | ben@ben sly R=holdUp/phone
 40   | RN | ben close static                  | ben@ben grin R=holdUp/phone
 41   | RN | murat close push_in               | murat@right sleepy R=holdUp/phone | sign"23:00"@[7.6/-0.6]
@@ -392,6 +392,9 @@ for n, line in enumerate(l for l in PLAN.strip("\n").split("\n") if l.strip()):
             continue
         typ_, at = e.split("@"); shot["fx"].append({"type": typ_, "at": pt(at), "word": word, "dt": 0.2})
     if not shot["fx"]: del shot["fx"]
+    if setname == "untergrund":   # Bauphase passend zur Geschichte
+        shot["stage"] = 7 if i < 19 else next(st for lim, st in [(30, 0), (35, 1), (71, 2), (96, 3), (198, 3.5), (200, 4), (202, 5), (206, 6), (1e9, 7)] if i <= lim)
+        if 161 <= i <= 179: shot["hideHole"] = True   # Frau Wendt im Keller: Regal steht vor dem Loch
     shots.append(shot); last_frame, last_type, last_set = framing, typ, setname
 
 sp = os.path.join(HERE, "scene.json"); S = json.load(open(sp, encoding="utf-8"))

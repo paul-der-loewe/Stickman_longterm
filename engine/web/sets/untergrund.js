@@ -9,6 +9,8 @@
 export default function untergrund(c) {
   const { THREE, root, add, box, tbox, ground, M, colorMat, glowMat, sign, rng } = c;
   const r = rng(c.seed);
+  // Bauphasen: Objekte mit userData.from erscheinen erst ab dieser Phase (siehe update)
+  const tagFrom = (n0, st) => root.children.slice(n0).forEach((o) => { o.userData.from = st; });
   const X0 = -16.5, X1 = 18.5, ZB = -4.2, H = 3.1;
   const earth = c.toon({ map: c.P.tex(c.P.dirt(7), 1, 1), color: '#eadccb', emissive: '#30261c' }, 0.1, 0.2), lehm = colorMat('#8a6a4a'), beamM = M.beam;
   ground(X1 - X0, 12, earth, 1.5, root, (X0 + X1) / 2, 0, 1.6);
@@ -20,6 +22,7 @@ export default function untergrund(c) {
   const WALLS = [-10, -4, 2.2, 7.8, 12.6];
   for (const wx of WALLS) add(tbox(0.5, H, 1.4, 1), earth, wx, H / 2, ZB + 0.7, root);
   for (const wx of [X0, X1]) add(tbox(0.4, H + 0.4, 18, 1.5), earth, wx, (H + 0.4) / 2, 0, root);
+  const _r0 = root.children.length;
   // Schienen im Tunnel: rechts Prellbock, links biegen sie in einen Stollen in der Rückwand ab
   const RZ = ZB + 1.1, RXC = -8.0, RX1 = -4.75, RR = RZ - ZB;   // Gleismitte, Kurvenbeginn, Ende rechts, Kurvenradius
   for (const off of [-0.25, 0.25]) add(box(RX1 - RXC, 0.05, 0.05), M.iron, (RXC + RX1) / 2, 0.08, RZ + off, root);
@@ -35,18 +38,22 @@ export default function untergrund(c) {
   add(tbox(1.2, 0.6, 0.8, 1), colorMat('#7a8a94'), 0, 0.55, 0, lore); add(box(1.25, 0.08, 0.85), M.iron, 0, 0.88, 0, lore);
   for (const wx of [-0.4, 0.4]) for (const wz of [-0.25, 0.25]) add(new THREE.CylinderGeometry(0.13, 0.13, 0.06, 12), M.black, wx, 0.15, wz, lore).rotation.x = Math.PI / 2;
   add(new THREE.SphereGeometry(0.07, 8, 6), M.gold, 0.55, 0.95, 0.3, lore);
+  tagFrom(_r0, 6);   // Schienen + Lore erst ab Tag 3
   // Glühbirnen-Kette (schwingt)
   const bulbs = [];
   for (let x = X0 + 1.5; x < X1 - 1; x += 1.8) { if (WALLS.some((w) => Math.abs(w - x) < 0.6)) continue; const g = new THREE.Group(); g.position.set(x, H - 0.2, ZB + 2.0); root.add(g);
     add(box(0.015, 0.22, 0.015), M.black, 0, -0.11, 0, g); add(new THREE.SphereGeometry(0.09, 10, 8), M.lampOn, 0, -0.27, 0, g, { cast: false }); bulbs.push(g); }
 
   // ---- keller ----
+  let reg;
   { const kx = -13; ground(6.5, 10, colorMat('#a59d8f'), 1, root, kx, 0.02, 0.8);
     add(tbox(6.5, H, 0.2, 2), M.plaster3, kx, H / 2, ZB + 0.1, root);       // verputzte Kellerwand
-    add(box(1.4, 1.7, 0.25), colorMat('#2a1f18'), kx + 2.2, 0.85, ZB + 0.2, root, { cast: false });   // das Loch
-    add(tbox(1.6, 0.25, 0.3, 1), lehm, kx + 2.2, 1.75, ZB + 0.25, root);
-    for (let i = 0; i < 6; i++) add(new THREE.SphereGeometry(0.12 + r() * 0.08, 7, 5), lehm, kx + 1.6 + r() * 1.2, 0.08, ZB + 0.6 + r() * 0.6, root);
-    const reg = new THREE.Group(); reg.position.set(kx + 0.4, 0, ZB + 0.45); root.add(reg);     // Kartoffelregal
+    const _k0 = root.children.length;
+    add(box(1.4, 1.7, 0.25), colorMat('#2a1f18'), kx + 0.4, 0.85, ZB + 0.2, root, { cast: false });   // das Loch (hinter dem Regal)
+    add(tbox(1.6, 0.25, 0.3, 1), lehm, kx + 0.4, 1.75, ZB + 0.25, root);
+    for (let i = 0; i < 6; i++) add(new THREE.SphereGeometry(0.12 + r() * 0.08, 7, 5), lehm, kx + 1.2 + r() * 1.2, 0.08, ZB + 0.9 + r() * 0.6, root);
+    tagFrom(_k0, 1);
+    reg = new THREE.Group(); reg.position.set(kx + 0.4, 0, ZB + 0.45); root.add(reg); reg.userData.always = true;     // Kartoffelregal (steht vor dem Loch oder daneben)
     for (const sx of [-0.7, 0.7]) add(box(0.06, 1.8, 0.5), M.wood, sx, 0.9, 0, reg);
     for (let sh = 0; sh < 4; sh++) { add(box(1.5, 0.05, 0.5), M.wood, 0, 0.2 + sh * 0.5, 0, reg); for (let i = 0; i < 7; i++) add(new THREE.SphereGeometry(0.08, 7, 5), colorMat('#b98a4e'), -0.55 + i * 0.18, 0.3 + sh * 0.5, (r() - 0.5) * 0.25, reg); }
     const sack = sign('KARTOFFELN', 0.9, 0.25, { bg: '#e7d7b0' }, reg); sack.position.set(0, 1.95, 0.26);
@@ -67,9 +74,12 @@ export default function untergrund(c) {
   { const tx = -7; for (let x = tx; x <= tx + 2.6; x += 1.3) add(tbox(0.18, H, 0.18, 1), beamM, x, H / 2, ZB + 0.27, root);
     add(tbox(2.9, 0.22, 0.24, 1), beamM, tx + 1.35, 2.5, ZB + 0.27, root);   // Kappbalken auf den Pfosten
     for (let x = tx + 0.65; x <= tx + 2; x += 1.3) { const br = add(box(0.1, 0.7, 0.1), beamM, x, 2.2, ZB + 0.3, root); br.rotation.z = 0.9; }
+    const _w0 = root.children.length;
     for (const [px, pz, pr] of [[0.9, -1.9, 0.55], [1.4, -1.6, 0.45], [0.6, -1.5, 0.35]]) { const pd = add(new THREE.CylinderGeometry(pr, pr, 0.01, 20), colorMat('#4a6a80'), tx + px, 0.012, pz, root, { cast: false }); pd.scale.z = 0.55; }
     const pump = new THREE.Group(); pump.position.set(tx + 2.3, 0, -2.2); root.add(pump);
     add(tbox(0.5, 0.6, 0.5, 1), M.red, 0, 0.3, 0, pump); const hose = add(new THREE.TorusGeometry(0.4, 0.05, 6, 16, Math.PI), M.black, -0.5, 0.4, 0, pump); pumpParts.push(pump);
+    tagFrom(_w0, 3.5);
+    const _b0 = root.children.length;
     const bike = new THREE.Group(); bike.position.set(tx - 1.9, 0, -0.7); bike.rotation.y = 0.45; root.add(bike);     // Fahrrad-Dynamo
     const tube = (a, b, mat, rad = 0.025) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
       const t = add(new THREE.CylinderGeometry(rad, rad, L, 8), mat, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0, bike); t.rotation.z = Math.atan2(dx, dy) * -1; return t; };
@@ -82,6 +92,7 @@ export default function untergrund(c) {
     add(box(0.05, 0.22, 0.05), M.iron, BB[0], BB[1], 0.06, bike).rotation.z = 0.5; add(box(0.12, 0.03, 0.08), M.black, BB[0] + 0.05, BB[1] - 0.1, 0.1, bike);
     for (const sz of [-0.15, 0.15]) tube([-0.52, 0.36], [-0.62, 0.0], M.iron).position.z = sz;   // Ständer am Hinterrad
     add(new THREE.CylinderGeometry(0.04, 0.04, 0.12, 8), M.gold, -0.6, 0.66, 0.05, bike);   // Dynamo am Hinterrad
+    tagFrom(_b0, 3);
   }
 
   // ---- kino ----
@@ -177,16 +188,40 @@ export default function untergrund(c) {
   // Tunnel + Keller: Kisten, Eimer, Lichterketten
   add(new THREE.CylinderGeometry(0.18, 0.14, 0.35, 12), M.blue, -9.3, 0.18, -0.4, root);
   crate(-11.2, -1.2, 0.9, '#d39a4a');
+  const _f0 = root.children.length;
   for (const [x0, x1] of [[-16.2, -10.3], [-9.7, -4.3], [-3.7, 1.9], [2.5, 7.5], [8.1, 12.3], [12.9, 18.2]]) fairy(x0, x1, H - 0.08, ZB + 1.3, 0.14, 16);
+  root.children.slice(_f0).forEach((o) => { o.userData.fairy = true; });
   const twinkle = FAIRY.map((col) => glowMat(col, 2.4));
+  // ---- Bauphasen ----
+  // Phase: 0 normaler Keller, 1 Loch, 2 Tunnelanfang, 3 Tunnel+Kino (12 m), 3.5 Grundwasser+Pumpe, 4 Imbiss, 5 Bowling, 6 Schienen+Lore, 7 Bunker offen
+  const FRONT = [[0, -10], [2, -7.6], [3, 2.2], [4, 7.8], [5, 12.6], [7, 99]];
+  const faces = {};
+  for (const [, fx] of FRONT) if (fx < 50) { const g = new THREE.Group(); g.position.set(fx, 0, 0); root.add(g); g.userData.always = true; g.visible = false; faces[fx] = g;
+    add(tbox(0.6, H + 0.2, 7.0, 1.5), fx < -9 ? M.plaster3 : earth, 0, (H + 0.2) / 2, ZB + 3.5, g);   // am Keller: verputzte Wand
+    if (fx > -9) for (let i = 0; i < 7; i++) add(new THREE.SphereGeometry(0.25 + r() * 0.2, 7, 5), lehm, -0.35 - r() * 0.3, 0.12, ZB + 0.6 + r() * 4.5, g);
+    if (fx > -9) { const sp = add(box(0.05, 1.5, 0.05), M.woodDark, -0.5, 0.75, ZB + 1.8, g); sp.rotation.z = -0.3; } }   // Schaufel an der Ortsbrust
+  const info = [];
+  root.children.forEach((o) => { if (o.userData.always) return; const bb = new THREE.Box3().setFromObject(o); if (bb.isEmpty()) return;
+    const w = bb.max.x - bb.min.x; if (o.userData.fairy && bb.max.x < -10) o.userData.from = 3;   // Lichterkette im Keller erst, wenn ausgebaut wird
+    info.push({ o, x: (bb.min.x + bb.max.x) / 2, big: w > 8 }); });
+  let stage0 = null;
+  const setStage = (st, hidden) => {
+    const key = st + '|' + hidden; if (key === stage0) return; stage0 = key;
+    let front = -10; for (const [s0, fx] of FRONT) if (st >= s0) front = fx;
+    for (const k in faces) faces[k].visible = +k === front;
+    for (const it of info) it.o.visible = (it.big || it.x < front - 0.1) && st >= (it.o.userData.from ?? 0);
+    // Regal: vor dem Loch (normaler Keller, oder wenn jemand nachschaut), sonst daneben gerückt
+    reg.position.x = (st < 1 || hidden) ? -12.6 : -11.0;
+  };
 
   return {
-    anchors: { center: [-1, 0.6], keller: [-13, -0.6], regal: [-12.6, -2.6], loch: [-10.8, -2.4], treppe: [-15.4, 0.2],
+    anchors: { center: [-1, 0.6], keller: [-13, -0.6], regal: [-12.6, -2.6], loch: [-12.6, -2.4], treppe: [-15.4, 0.2],
       tunnel: [-7, -0.8], pumpe: [-5.6, -1.6], dynamo: [-7.8, -0.2], kino: [-1, -0.2], leinwand: [-1, -2.8],
       imbiss: [5, -1.2], theke: [5, -1.5], bowling: [9.0, 0.0], lore: [-6.35, -2.2], bunker: [16.2, -0.4], werkbank: [16.8, -2.4], bahn: [14.6, -0.2],
       left: [-4, 0.6], right: [4, 0.6], front: [0, 2.6] },
     bounds: { x: [-15.8, 17.8], y: [0.45, 2.55], z: [-3.0, 9] },
-    update(f) {
+    update(f, o = {}) {
+      const S = o.shot || {}; setStage(S.stage ?? 7, !!S.hideHole);
       twinkle.forEach((m, i) => { m.emissiveIntensity = 2.0 + 0.8 * Math.sin(f * 0.15 + i * 1.7); });
       bulbs.forEach((b, i) => { b.rotation.z = 0.06 * Math.sin(f * 0.04 + i * 0.9); });
       spit.rotation.y = f * 0.04;
