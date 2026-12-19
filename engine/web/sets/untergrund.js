@@ -21,17 +21,23 @@ export default function untergrund(c) {
   for (let x = X0 + 0.8; x < X1; x += 2.2) { if (x < -15) continue; add(tbox(0.22, 0.22, 6.2, 1), beamM, x, H - 0.1, ZB + 3.0, root); }
   // Seitenwände zwischen den Räumen (mit Durchgang)
   const WALLS = [-10, -4, 2.2, 7.8, 12.6];
-  for (const wx of WALLS) add(tbox(0.5, H, 1.4, 1), earth, wx, H / 2, ZB + 0.7, root);
+  for (const wx of WALLS) if (wx !== -10) add(tbox(0.5, H, 1.4, 1), earth, wx, H / 2, ZB + 0.7, root);
   for (const wx of [X0, X1]) add(tbox(0.4, H + 0.4, 18, 1.5), earth, wx, (H + 0.4) / 2, 0, root);
   // Feste Trennwand zwischen Keller (links, verputzt) und Stadt (rechts, Erde): Keller und Stadt sind nie zusammen zu sehen.
-  // Einziger Weg: der Gang hinter dem Kartoffelregal (Loch in der Kellerrückwand) -> Stollen -> kommt im Tunnel aus der Rückwand.
+  // Einziger Weg: der Gang hinter dem Kartoffelregal (Loch in der rechten Kellerwand) -> geht direkt durch diese Wand in den ersten neuen Keller.
   { const ZW1 = 6.0, d = ZW1 - ZB; add(tbox(0.2, H + 0.2, d, 1.5), lehmW, -10.2, (H + 0.2) / 2, ZB + d / 2, root).userData.always = true;
     add(tbox(0.5, H + 0.2, d, 1.5), earth, -9.85, (H + 0.2) / 2, ZB + d / 2, root).userData.always = true; }
   // Stollen-Eingang im Tunnel (hier kommt der Gang aus dem Keller an; später fahren die Schienen hinein)
-  { const PX = -9.1, PW = 1.4, PH = 1.9;
+  const HZ = -2.5;   // Loch/Gang hinter dem Kartoffelregal: in der rechten Kellerwand, mündet auf der anderen Seite im ersten neuen Keller
+  { const _p0 = root.children.length, PX = -8.8, PW = 1.4, PH = 1.9;    // Stollen für die Schienen (erst ab Phase 6)
     add(box(PW, PH, 0.06), colorMat('#140f0c'), PX, PH / 2, ZB + 0.03, root, { cast: false });
     for (const sx of [-1, 1]) add(tbox(0.2, PH + 0.1, 0.22, 1), beamM, PX + sx * (PW / 2 + 0.08), (PH + 0.1) / 2, ZB + 0.1, root);
-    add(tbox(PW + 0.6, 0.24, 0.26, 1), beamM, PX, PH + 0.2, ZB + 0.1, root); }
+    add(tbox(PW + 0.3, 0.24, 0.26, 1), beamM, PX, PH + 0.2, ZB + 0.1, root);
+    root.children.slice(_p0).forEach((o) => { o.userData.from = 6; }); }
+  // Ausgang des Gangs auf der Stadt-Seite der Trennwand
+  add(box(0.06, 1.7, 1.3), colorMat('#140f0c'), -9.57, 0.85, HZ, root, { cast: false });
+  for (const sz of [-1, 1]) add(tbox(0.22, 1.8, 0.2, 1), beamM, -9.5, 0.9, HZ + sz * 0.75, root);
+  add(tbox(0.26, 0.24, 1.8, 1), beamM, -9.5, 1.9, HZ, root);
   const _r0 = root.children.length;
   // Schienen im Tunnel: rechts Prellbock, links biegen sie in einen Stollen in der Rückwand ab
   const RZ = ZB + 1.1, RXC = -8.0, RX1 = -4.75, RR = RZ - ZB;   // Gleismitte, Kurvenbeginn, Ende rechts, Kurvenradius
@@ -56,16 +62,15 @@ export default function untergrund(c) {
   let crack;
   { const kx = -13; ground(6.5, 10, colorMat('#a59d8f'), 1, root, kx, 0.02, 0.8);
     add(tbox(6.5, H, 0.2, 2), M.plaster3, kx, H / 2, ZB + 0.1, root);       // verputzte Kellerwand
-    add(box(2.1, H - 0.1, 0.04), lehmW, HX - 0.15, H / 2, ZB + 0.21, root, { cast: false });   // Lehm auch hinten rechts (hinter dem Regal)
-    for (let i = 0; i < 9; i++) add(new THREE.SphereGeometry(0.05 + r() * 0.05, 6, 4), colorMat('#6e5236'), HX - 1.1 + r() * 2.0, 0.3 + r() * 2.4, ZB + 0.23, root, { cast: false });
+    for (let i = 0; i < 9; i++) add(new THREE.SphereGeometry(0.05 + r() * 0.05, 6, 4), colorMat('#6e5236'), -10.36, 0.3 + r() * 2.4, HZ - 1.4 + r() * 2.8, root, { cast: false });
     const _k0 = root.children.length;
-    add(box(1.3, 1.7, 0.25), colorMat('#2a1f18'), HX, 0.85, ZB + 0.25, root, { cast: false });   // das Loch = Gang (hinter dem Regal)
-    add(tbox(1.5, 0.25, 0.3, 1), beamM, HX, 1.75, ZB + 0.3, root);
-    for (let i = 0; i < 6; i++) add(new THREE.SphereGeometry(0.12 + r() * 0.08, 7, 5), lehm, HX - 0.7 + r() * 1.3, 0.08, ZB + 0.9 + r() * 0.6, root);
+    add(box(0.12, 1.7, 1.3), colorMat('#2a1f18'), -10.33, 0.85, HZ, root, { cast: false });   // das Loch = Gang (hinter dem Regal, rechte Wand)
+    add(tbox(0.2, 0.25, 1.5, 1), beamM, -10.38, 1.75, HZ, root);
+    for (let i = 0; i < 6; i++) add(new THREE.SphereGeometry(0.12 + r() * 0.08, 7, 5), lehm, -11.0 - r() * 0.5, 0.08, HZ - 0.9 + r() * 0.5, root);
     const sh = add(box(0.05, 1.6, 0.05), M.woodDark, -10.42, 0.8, ZB + 0.75, root); sh.rotation.z = 0.2;         // Schaufel (erst nachdem du sie aus dem Schuppen geholt hast)
     add(box(0.25, 0.35, 0.03), M.iron, -10.27, 0.18, ZB + 0.75, root).rotation.y = Math.PI / 2;
     tagFrom(_k0, 1); root.children.slice(_k0).forEach((o) => { o.userData.hole = true; });   // Loch, Erdhaufen, Schaufel: weg, wenn jemand nachschaut
-    reg = new THREE.Group(); reg.position.set(HX, 0, ZB + 0.45); root.add(reg); reg.userData.always = true;     // Kartoffelregal (steht vor dem Loch oder zur Seite geschoben)
+    reg = new THREE.Group(); reg.position.set(-10.58, 0, HZ); reg.rotation.y = -Math.PI / 2; root.add(reg); reg.userData.always = true;     // Kartoffelregal (steht vor dem Loch oder zur Seite geschoben)
     for (const sx of [-0.7, 0.7]) add(box(0.06, 1.8, 0.5), M.wood, sx, 0.9, 0, reg);
     for (let sh = 0; sh < 4; sh++) { add(box(1.5, 0.05, 0.5), M.wood, 0, 0.2 + sh * 0.5, 0, reg); for (let i = 0; i < 7; i++) add(new THREE.SphereGeometry(0.08, 7, 5), colorMat('#b98a4e'), -0.55 + i * 0.18, 0.3 + sh * 0.5, (r() - 0.5) * 0.25, reg); }
     const sack = sign('KARTOFFELN', 0.9, 0.25, { bg: '#e7d7b0' }, reg); sack.position.set(0, 1.95, 0.26);
@@ -94,7 +99,7 @@ export default function untergrund(c) {
     add(tbox(0.5, 0.6, 0.5, 1), M.red, 0, 0.3, 0, pump); const hose = add(new THREE.TorusGeometry(0.4, 0.05, 6, 16, Math.PI), M.black, -0.5, 0.4, 0, pump); pumpParts.push(pump);
     tagFrom(_w0, 3.5);
     const _b0 = root.children.length;
-    const bike = new THREE.Group(); bike.position.set(tx - 1.9, 0, -0.7); bike.rotation.y = 0.45; root.add(bike);     // Fahrrad-Dynamo
+    const bike = new THREE.Group(); bike.position.set(tx - 1.1, 0, -1.5); bike.rotation.y = 0.45; root.add(bike);     // Fahrrad-Dynamo
     const tube = (a, b, mat, rad = 0.025) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
       const t = add(new THREE.CylinderGeometry(rad, rad, L, 8), mat, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0, bike); t.rotation.z = Math.atan2(dx, dy) * -1; return t; };
     const RH = [-0.52, 0.36], FH = [0.52, 0.36], BB = [-0.05, 0.36], SEAT = [-0.2, 0.86], HEAD = [0.38, 0.84];
@@ -209,13 +214,24 @@ export default function untergrund(c) {
   for (const [x0, x1] of [[-16.2, -10.3], [-9.7, -4.3], [-3.7, 1.9], [2.5, 7.5], [8.1, 12.3], [12.9, 18.2]]) fairy(x0, x1, H - 0.08, ZB + 1.3, 0.14, 16);
   root.children.slice(_f0).forEach((o) => { o.userData.fairy = true; });
   const twinkle = FAIRY.map((col) => glowMat(col, 2.4));
+  // Minibagger vom Onkel (nur in Shots mit shot.bagger) + Hocker für Herrn Kaiser im Bunker
+  const bagger = new THREE.Group(); bagger.position.set(-6.2, 0, -1.6); bagger.rotation.y = -0.5; root.add(bagger); bagger.userData.always = true; bagger.visible = false;
+  { const Y = colorMat('#f2b51e');
+    for (const sz of [-0.42, 0.42]) { add(tbox(1.5, 0.32, 0.28, 1), M.black, 0, 0.17, sz, bagger); for (const sx of [-0.6, 0, 0.6]) add(new THREE.CylinderGeometry(0.12, 0.12, 0.3, 10), M.iron, sx, 0.17, sz, bagger).rotation.x = Math.PI / 2; }
+    add(tbox(1.3, 0.45, 1.0, 1), Y, 0, 0.56, 0, bagger); add(tbox(0.65, 0.75, 0.85, 1), Y, -0.3, 1.15, 0, bagger);
+    add(box(0.5, 0.5, 0.86), colorMat('#9fd4f0'), -0.3, 1.2, 0.01, bagger, { cast: false });
+    const arm1 = add(tbox(1.2, 0.16, 0.16, 1), Y, 0.75, 1.15, 0, bagger); arm1.rotation.z = 0.55;
+    const arm2 = add(tbox(0.9, 0.14, 0.14, 1), Y, 1.55, 1.05, 0, bagger); arm2.rotation.z = -0.9;
+    add(tbox(0.4, 0.3, 0.45, 1), M.iron, 1.85, 0.55, 0, bagger); }
+  const hocker = new THREE.Group(); hocker.position.set(16.2, 0, -0.75); root.add(hocker);
+  add(tbox(0.55, 0.06, 0.45, 1), M.wood, 0, 0.42, 0, hocker); for (const sx of [-0.22, 0.22]) for (const sz of [-0.17, 0.17]) add(box(0.05, 0.42, 0.05), M.woodDark, sx, 0.21, sz, hocker);
   // ---- Bauphasen ----
   // Phase: 0 normaler Keller, 1 Loch, 2 Tunnelanfang, 3 Tunnel 12 m + leerer Raum, 3.2 Dynamo + Licht, 3.3 Kino, 3.5 Grundwasser+Pumpe, 4 Imbiss, 5 Bowling, 6 Schienen+Lore, 7 Bunker offen
   const FRONT = [[0, -10], [2, -7.6], [3, 2.2], [4, 7.8], [5, 12.6], [7, 99]];
   const faces = {};
   for (const [, fx] of FRONT) if (fx > -10 && fx < 50) { const g = new THREE.Group(); g.position.set(fx, 0, 0); root.add(g); g.userData.always = true; g.visible = false; faces[fx] = g;
     add(tbox(0.6, H + 0.2, 7.0, 1.5), fx < -9 ? M.plaster3 : earth, 0, (H + 0.2) / 2, ZB + 3.5, g);   // am Keller: verputzte Wand
-    if (fx > -9) for (let i = 0; i < 7; i++) add(new THREE.SphereGeometry(0.25 + r() * 0.2, 7, 5), lehm, -0.35 - r() * 0.3, 0.12, ZB + 0.6 + r() * 4.5, g);
+    if (fx > -9) for (let i = 0; i < 7; i++) { const rad = 0.25 + r() * 0.2; add(new THREE.SphereGeometry(rad, 7, 5), lehm, -0.32 - rad - r() * 0.3, 0.12, ZB + 0.6 + r() * 4.5, g); }
     if (fx > -9) { const sp = add(box(0.05, 1.5, 0.05), M.woodDark, -0.5, 0.75, ZB + 1.8, g); sp.rotation.z = -0.3; } }   // Schaufel an der Ortsbrust
   const info = [];
   root.children.forEach((o) => { if (o.userData.always) return; const bb = new THREE.Box3().setFromObject(o); if (bb.isEmpty()) return;
@@ -228,19 +244,19 @@ export default function untergrund(c) {
     for (const k in faces) faces[k].visible = +k === front;
     for (const it of info) it.o.visible = (it.big || it.x < front - 0.1) && st >= (it.o.userData.from ?? 0) && !(hidden && it.o.userData.hole);
     // Regal: vor dem Loch (normaler Keller, oder wenn jemand nachschaut), sonst daneben gerückt
-    reg.position.x = (st < 1 || hidden) ? HX : HX - 1.85;
+    reg.position.z = (st < 1 || hidden) ? HZ : HZ + 1.75;
   };
 
   return {
-    anchors: { center: [-1, 0.6], keller: [-13, -0.6], regal: [-11.8, -2.6], loch: [-11.2, -2.4], treppe: [-15.4, 0.2],
-      tunnel: [-7, -0.8], pumpe: [-5.6, -1.6], dynamo: [-7.8, -0.2], kino: [-1, -0.2], leinwand: [-1, -2.8],
+    anchors: { center: [-1, 0.6], keller: [-13, -0.6], regal: [-11.0, -1.2], loch: [-11.2, -2.5], treppe: [-15.4, 0.2],
+      tunnel: [-7, -0.8], pumpe: [-5.6, -1.6], dynamo: [-7.4, -0.6], kino: [-1, -0.2], leinwand: [-1, -2.8],
       imbiss: [5, -1.2], theke: [5, -1.5], bowling: [9.0, 0.0], lore: [-6.35, -2.2], bunker: [16.2, -0.4], werkbank: [16.8, -2.4], bahn: [14.6, -0.2],
       left: [-4, 0.6], right: [4, 0.6], front: [0, 2.6] },
     bounds: { x: [-15.8, 17.8], y: [0.45, 2.55], z: [-3.0, 9] },
     // Kamera bleibt im Raum des Shots: Keller (links der Trennwand) oder Stadt (rechts davon)
     boundsFor: (S) => (S.room === 'keller' ? { x: [-15.8, -10.6], y: [0.45, 2.55], z: [-3.0, 9] } : { x: [-9.4, 17.8], y: [0.45, 2.55], z: [-3.0, 9] }),
     update(f, o = {}) {
-      const S = o.shot || {}; setStage(S.stage ?? 7, !!S.hideHole); crack.visible = !!S.crack; reg.visible = !S.altKeller;   // Keller von Herrn Kaiser: kein Kartoffelregal
+      const S = o.shot || {}; setStage(S.stage ?? 7, !!S.hideHole); crack.visible = !!S.crack; bagger.visible = !!S.bagger; reg.visible = !S.altKeller;   // Keller von Herrn Kaiser: kein Kartoffelregal
       twinkle.forEach((m, i) => { m.emissiveIntensity = 2.0 + 0.8 * Math.sin(f * 0.15 + i * 1.7); });
       bulbs.forEach((b, i) => { b.rotation.z = 0.06 * Math.sin(f * 0.04 + i * 0.9); });
       spit.rotation.y = f * 0.04;

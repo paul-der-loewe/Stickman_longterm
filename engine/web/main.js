@@ -152,6 +152,7 @@ const coinGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.025, 20), puffGeo = new
 const FXMAKE = {
   coins: () => pool('coins', () => add(coinGeo, M.gold, 0, 0, 0, fxRoot), 40),
   bills: () => pool('bills', () => add(box(0.32, 0.005, 0.15), colorMat('#8fbf6a'), 0, 0, 0, fxRoot), 30),
+  water: () => pool('water', () => add(new THREE.SphereGeometry(0.07, 8, 6), colorMat('#5fb8ff'), 0, 0, 0, fxRoot, { cast: false }), 40),
   dust: () => pool('dust', () => add(puffGeo, colorMat('#efe6d6'), 0, 0, 0, fxRoot, { cast: false }), 24),
   sparkle: () => pool('sparkle', () => add(starGeo, colorMat('#fff3b0'), 0, 0, 0, fxRoot, { cast: false }), 24),
   confetti: () => pool('confetti', (i) => add(box(0.07, 0.005, 0.04), [M.red, M.blue, M.yellow, M.green, M.pink][i % 5], 0, 0, 0, fxRoot, { cast: false }), 60),
@@ -311,6 +312,7 @@ const swapForNd = (on) => {
 };
 
 window.renderFrame = (f) => {
+  D.actorsAt(f, SETS);   // Positionsplan (mit Kollisions-Ausweichen) vorher fertig rechnen, er schaltet Sets kurz um
   const S = D.shotAt(f), setName = S.set, SET = SETS[setName];
   for (const k in SETS) SETS[k].group.visible = k === setName;
   if (SET.update) SET.update(f, { light: S.light, shot: S });   // zuerst: Bauphase bestimmt, was die Kamera sieht
@@ -343,6 +345,7 @@ window.renderFrame = (f) => {
 
 // Prüfer: findet abgeschnittene Köpfe/Schilder, überlappende Köpfe und Figuren hinter Requisiten (ohne zu rendern)
 window.checkShots = (from = 0, to = 1e9) => {
+  D.actorsAt(0, SETS);
   const ray = new THREE.Raycaster(), out = [];
   D.SHOTS.forEach((S, i) => {
     if (i < from || i > to) return;
@@ -387,10 +390,37 @@ window.checkShots = (from = 0, to = 1e9) => {
         if (inside < 8) issues.add((inside ? 'Schild abgeschnitten ' : 'Schild unsichtbar ') + e.text);
       }
     }
+    // Kollision: steht eine Figur in einem Gegenstand (Mülltonne, Regal, Wand, Schild)?
+    { const f = (S.a + S.b) >> 1; if (set.update) set.update(f, { light: S.light, shot: S }); applyFx(D.fxAt(f, SETS)); scene.updateMatrixWorld(true);
+      const boxes = solidBoxes(set.group).concat(solidBoxes(fxRoot, true));
+      for (const a of D.actorsAt(f, SETS)) {
+        const sc = (D.CASTS[a.who]?.size || 1), fb = new THREE.Box3(new THREE.Vector3(a.x - 0.2 * sc, a.y + 0.15, a.z - 0.12), new THREE.Vector3(a.x + 0.2 * sc, a.y + 1.35 * sc, a.z + 0.12));
+        for (const B of boxes) if (fb.intersectsBox(B.bb)) { issues.add('Figur steckt in Gegenstand ' + a.who + ' (' + B.what + ')'); break; } } }
     if (issues.size) out.push(S.id + ': ' + [...issues].join('; '));
   });
   return out;
 };
+// feste Teile eines Sets als Kästen (ohne Boden, Decke, Flaches an der Wand, Durchsichtiges)
+const solidBoxes = (G, signsOnly) => { const out = [];
+  G.traverse((o) => { if (!o.isMesh || !o.material) return; let p = o; while (p) { if (!p.visible) return; p = p.parent; }
+    if (o.userData.sky || o.userData.ndSkip) return; const m = o.material; if (m.transparent && m.opacity < 0.5) return; if (m.isMeshBasicMaterial && !signsOnly) return;
+    const bb = new THREE.Box3().setFromObject(o), sz = bb.getSize(new THREE.Vector3()); if (bb.isEmpty()) return;
+    if (Math.min(sz.x, sz.z) < 0.03 && !signsOnly) return;
+    if (signsOnly && Math.max(sz.x, sz.y, sz.z) < 0.3) return;   // Konfetti, Funken   // Poster, Bilder, Fenster
+    if (bb.max.y < 0.12 || bb.min.y > 2.2) return;   // Boden / Decke
+    if (sz.x > 12 || sz.z > 12) return;   // Boden- und Deckenplatten, Rückwand über die ganze Länge
+    const c = bb.getCenter(new THREE.Vector3());
+    out.push({ bb, sz, what: (signsOnly ? 'Schild' : 'Teil') + ' bei ' + (c.x - (signsOnly ? 0 : G.position.x)).toFixed(1) + '/' + c.z.toFixed(1) + ' ' + sz.x.toFixed(1) + 'x' + sz.y.toFixed(1) + 'x' + sz.z.toFixed(1) + ' ' + o.geometry.type.replace('Geometry', '') + ' #' + (m.color ? m.color.getHexString() : '') }); });
+  return out; };
+// Gegenstände, die in einer Wand stecken: node tools/check.mjs ... prüft das für jede Phase eines Sets
+window.checkWalls = () => { const out = [], seen = new Set();
+  D.SHOTS.forEach((S) => { const key = S.set + '|' + (S.stage ?? '') + '|' + !!S.altKeller + '|' + !!S.hideHole; if (seen.has(key)) return; seen.add(key);
+    const set = SETS[S.set]; for (const k in SETS) SETS[k].group.visible = k === S.set; if (set.update) set.update((S.a + S.b) >> 1, { light: S.light, shot: S }); scene.updateMatrixWorld(true);
+    const all = solidBoxes(set.group), walls = all.filter((B) => B.sz.y > 2.9 && Math.max(B.sz.x, B.sz.z) > 1.2 && Math.min(B.sz.x, B.sz.z) < 0.7);
+    for (const B of all) { if (walls.includes(B) || Math.min(B.sz.x, B.sz.y, B.sz.z) < 0.08) continue;
+      for (const W of walls) { const i = B.bb.clone().intersect(W.bb); if (i.isEmpty()) continue; if (Math.min(B.sz.x, B.sz.z) <= 0.25) continue; const d = i.getSize(new THREE.Vector3());   // flach an/in der Wand (Fenster, Balken, Leisten) zählt nicht
+        if (Math.min(d.x, d.y, d.z) > 0.08) { out.push(S.set + ': ' + B.what + ' steckt in Wand ' + W.what); break; } } } });
+  return [...new Set(out)]; };
 { // Sichtlinien-Test für die Kamera-Wahl im Director
   const rc = new THREE.Raycaster(), va = new THREE.Vector3(), vb = new THREE.Vector3(); let upd = false;
   D.setOccluder((setName, a, b) => {
@@ -401,6 +431,22 @@ window.checkShots = (from = 0, to = 1e9) => {
       while (o && o !== G) { if (!o.visible) return false; o = o.parent; } return true; });
   });
 }
+// Figuren nie in Gegenständen: Startpunkt und Ziel rücken zum nächsten freien Platz (Mülltonne, Regal, Tisch, Wand)
+window.moved = [];
+{ const cache = {}, fb = new THREE.Box3(), v0 = new THREE.Vector3(), v1 = new THREE.Vector3();
+  D.setCollider((S, p, size, who) => {
+    const set = SETS[S.set]; if (!set) return p;
+    const key = S.set + '|' + (S.stage ?? '') + '|' + !!S.altKeller + '|' + !!S.hideHole + '|' + !!S.bagger + '|' + (S.wagon || '');
+    let boxes = cache[key];
+    if (!boxes) { const vis = {}; for (const k in SETS) { vis[k] = SETS[k].group.visible; SETS[k].group.visible = k === S.set; }
+      if (set.update) set.update(S.a, { light: S.light, shot: S }); scene.updateMatrixWorld(true);
+      boxes = cache[key] = solidBoxes(set.group).map((B) => B.bb);
+      for (const k in SETS) SETS[k].group.visible = vis[k]; }   // Sichtbarkeit wiederherstellen (sonst zeigt das nächste Bild das falsche Set)
+    const hit = (x, z) => { fb.set(v0.set(x - 0.26 * size, p[1] + 0.15, z - 0.16), v1.set(x + 0.26 * size, p[1] + 1.35 * size, z + 0.16)); return boxes.some((b) => fb.intersectsBox(b)); };
+    if (!hit(p[0], p[2])) return p;
+    for (let r = 0.1; r <= 2.0; r += 0.1) for (let i = 0; i < 24; i++) { const a = Math.PI / 2 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI / 12;   // zuerst nach vorn (zur Kamera)
+      const x = p[0] + Math.cos(a) * r, z = p[2] + Math.sin(a) * r; if (!hit(x, z)) { window.moved.push(S.id + ' ' + who + ' +' + r.toFixed(1) + ' m'); return [x, p[1], z]; } }
+    return p; }); }
 window.dbg = (ids) => D.SHOTS.filter((S) => ids.includes(S.id)).map((S) => { const out = [S.id];
   for (const f of [S.a + 15, (S.a + S.b) >> 1, S.b - 2]) { const C = D.camAt(f, SETS); out.push(f + ': ' + D.actorsAt(f, SETS).map((a) => { const h = D.headOf(a.who, [a.x, a.y, a.z]), q = D.project(C, h.c); return a.who + (q ? ' u' + q[0].toFixed(2) + ' v' + q[1].toFixed(2) + ' d' + q[2].toFixed(1) : ' hinter'); }).join(', ')); }
   return out.join('\n'); }).join('\n');

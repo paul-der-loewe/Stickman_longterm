@@ -14,4 +14,6 @@ await pg.goto(`http://localhost:${srv.address().port}/index.html`);
 await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 300000 });
 const res = await pg.evaluate(([a, z]) => window.checkShots(a, z), [+from, +to]);
 console.log(res.join('\n')); console.log(`${res.length} Shots mit Hinweisen`);
+const mv = await pg.evaluate(() => window.moved); console.log(`${mv.length} Figuren automatisch aus Gegenständen gerückt`);
+const wl = await pg.evaluate(() => window.checkWalls()); console.log(wl.join('\n')); console.log(`${wl.length} Gegenstände in Wänden`);
 await b.close(); srv.close();

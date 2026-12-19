@@ -220,6 +220,7 @@ for i, S in enumerate(SHOTS):
             elif "KLING" in txt: sfx_at(bell(2093, 0.7) * 0.3, at + 0.1); sfx_at(bell(2093, 0.7) * 0.3, at + 0.45)
             elif "ZITTER" in txt: sfx_at(rumble(), at)
         elif ty == "dust": sfx_at(dig(), at); sfx_at(dig(), at + 0.35, 0.7)
+        elif ty == "water": sfx_at(lp(noise(1.6), 2500, 2) * np.sin(np.pi * np.arange(int(1.6 * SR)) / (1.6 * SR)) * 0.5, at); sfx_at(blubb(), at + 0.3, 0.7)
         elif ty == "exclaim": sfx_at(ding(), at)
         elif ty == "question": sfx_at(boing(), at)
         elif ty == "sparkle": sfx_at(twinkle(), at)

@@ -102,6 +102,82 @@
     "preview": "https://storage.googleapis.com/eleven-public-prod/database/workspace/ed9b05e6324c457685490352e9a1ec90/voices/FZkK3TvQ0pjyDmT8fzIW/k39glMGS9gSdJLHIaJ4K.mp3"
    },
    "glow": "#3dff8a"
+  },
+  "lotte": {
+   "name": "Lotte",
+   "gender": "w",
+   "age": "kind",
+   "kid": true,
+   "size": 0.72,
+   "outfit": "dress",
+   "top": "#3d6fb8",
+   "hairStyle": "bun",
+   "glow": "#4dc3ff",
+   "extra": true
+  },
+  "ida": {
+   "name": "Ida",
+   "gender": "w",
+   "age": "kind",
+   "kid": true,
+   "size": 0.7,
+   "outfit": "tee",
+   "top": "#f0bf3a",
+   "pants": "#2d6a4a",
+   "hairStyle": "long",
+   "glow": "#ffe14d",
+   "extra": true
+  },
+  "nele": {
+   "name": "Nele",
+   "gender": "w",
+   "age": "kind",
+   "kid": true,
+   "size": 0.74,
+   "outfit": "school",
+   "top": "#ffffff",
+   "pants": "#c7352f",
+   "hairStyle": "pigtails",
+   "backpack": "#3f9a5a",
+   "glow": "#4dff88",
+   "extra": true
+  },
+  "ali": {
+   "name": "Ali",
+   "gender": "m",
+   "age": "jung",
+   "outfit": "tee",
+   "top": "#c7352f",
+   "pants": "#2d2f3a",
+   "hat": "hardhat",
+   "hatCol": "#f5c02e",
+   "glow": "#ff7a3d",
+   "extra": true
+  },
+  "deniz": {
+   "name": "Deniz",
+   "gender": "m",
+   "age": "jung",
+   "outfit": "overalls",
+   "top": "#3d6fb8",
+   "pants": "#3e5f8f",
+   "hat": "hardhat",
+   "hatCol": "#ff8a2e",
+   "glow": "#4dc3ff",
+   "extra": true
+  },
+  "emre": {
+   "name": "Emre",
+   "gender": "m",
+   "age": "mittel",
+   "outfit": "tee",
+   "top": "#7a4fa0",
+   "pants": "#2d2f3a",
+   "hat": "hardhat",
+   "hatCol": "#f5c02e",
+   "beard": "#1d1a1f",
+   "glow": "#c86aff",
+   "extra": true
   }
  },
  "shots": [
@@ -154,7 +230,8 @@
      "fg": "#2a1f3a"
     }
    ],
-   "preview": true
+   "preview": true,
+   "wagon": "off"
   },
   {
    "id": "s001_1",
@@ -212,17 +289,10 @@
    "light": "day",
    "cam": {
     "type": "truck",
-    "target": "hedge",
+    "target": "center",
     "framing": "wide"
    },
    "actors": [
-    {
-     "who": "kaiser",
-     "at": "hedge",
-     "expr": "stern",
-     "R": "hold",
-     "propR": "zollstock"
-    },
     {
      "who": "ben",
      "at": "ben",
@@ -233,11 +303,24 @@
    "fx": [
     {
      "type": "question",
-     "at": "kaiser",
+     "at": [
+      2.0,
+      -1.8
+     ],
+     "word": 13,
+     "dt": 0.2
+    },
+    {
+     "type": "question",
+     "at": [
+      5.6,
+      -1.8
+     ],
      "word": 13,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s003_2.5",
@@ -256,15 +339,26 @@
      "at": "ben",
      "expr": "smirk",
      "L": "hip"
-    },
-    {
-     "who": "kaiser",
-     "at": "hedge",
-     "expr": "stern",
-     "R": "hold",
-     "propR": "zollstock"
     }
-   ]
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "PSST!",
+     "at": [
+      -1.0,
+      -1.6
+     ],
+     "w": 1.1,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 16,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ],
+   "wagon": "off"
   },
   {
    "id": "s004_3",
@@ -282,13 +376,9 @@
      "who": "ben",
      "at": "ben",
      "expr": "sly"
-    },
-    {
-     "who": "kaiser",
-     "at": "hedge",
-     "expr": "stern"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s005_4",
@@ -306,13 +396,9 @@
      "at": "ben",
      "expr": "smile",
      "R": "wave"
-    },
-    {
-     "who": "mia",
-     "at": "benDoor",
-     "expr": "neutral"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s006_5",
@@ -335,15 +421,6 @@
      ],
      "expr": "grin",
      "R": "point"
-    },
-    {
-     "who": "mia",
-     "at": [
-      -1.4,
-      -1.1
-     ],
-     "expr": "smile",
-     "face": "left"
     }
    ],
    "fx": [
@@ -362,7 +439,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s007_6",
@@ -379,25 +457,8 @@
     {
      "who": "ben",
      "at": "ben",
-     "expr": "nervous"
-    },
-    {
-     "who": "mia",
-     "at": [
-      -1.0,
-      -1.6
-     ],
-     "expr": "angry",
-     "L": "hip"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -3.7,
-      -1.7
-     ],
      "expr": "nervous",
-     "face": "right"
+     "L": "chin"
     }
    ],
    "fx": [
@@ -416,7 +477,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s008_6.5",
@@ -425,10 +487,7 @@
    "light": "day",
    "cam": {
     "type": "orbit",
-    "target": [
-     "mia",
-     "ben"
-    ],
+    "target": "ben",
     "framing": "full",
     "az": 12,
     "sweep": 22
@@ -437,25 +496,9 @@
     {
      "who": "ben",
      "at": "ben",
-     "expr": "nervous"
-    },
-    {
-     "who": "mia",
-     "at": [
-      -1.0,
-      -1.6
-     ],
-     "expr": "angry",
-     "L": "hip"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -3.7,
-      -1.7
-     ],
      "expr": "nervous",
-     "face": "right"
+     "L": "up",
+     "R": "up"
     }
    ],
    "fx": [
@@ -474,7 +517,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s009_7",
@@ -512,7 +556,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s010_8",
@@ -537,15 +582,6 @@
        "squash": true
       }
      ]
-    },
-    {
-     "who": "mia",
-     "at": [
-      -4.2,
-      -1.5
-     ],
-     "expr": "laugh",
-     "face": "right"
     }
    ],
    "fx": [
@@ -555,7 +591,8 @@
      "word": 51,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s011_9",
@@ -588,7 +625,8 @@
      "word": 57,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s012_10",
@@ -621,15 +659,6 @@
      ],
      "expr": "nervous",
      "L": "chin"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -1.55,
-      -1.8
-     ],
-     "expr": "nervous",
-     "face": "left"
     }
    ],
    "fx": [
@@ -648,7 +677,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s013_10.5",
@@ -677,7 +707,8 @@
      "expr": "angry",
      "R": "point"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s014_11",
@@ -706,15 +737,6 @@
       -1.6
      ],
      "expr": "bored"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -1.55,
-      -1.8
-     ],
-     "expr": "smile",
-     "face": "left"
     }
    ],
    "fx": [
@@ -733,7 +755,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s015_12",
@@ -756,19 +779,10 @@
      "R": "up"
     },
     {
-     "who": "kaiser",
+     "who": "ben",
      "at": [
       -2.8,
       -2.4
-     ],
-     "expr": "grin",
-     "face": "left"
-    },
-    {
-     "who": "ben",
-     "at": [
-      -1.45,
-      -2.2
      ],
      "expr": "grin",
      "face": "left"
@@ -790,7 +804,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s016_13",
@@ -827,7 +842,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s017_14",
@@ -860,7 +876,8 @@
      "expr": "bored",
      "face": "right"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s018_15",
@@ -885,11 +902,11 @@
     {
      "who": "mia",
      "at": [
-      2.9,
+      -1.1,
       0.2
      ],
      "expr": "bored",
-     "face": "left"
+     "face": "right"
     }
    ],
    "fx": [
@@ -908,7 +925,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s019_16",
@@ -955,7 +973,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s020_17",
@@ -993,7 +1012,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s021_18",
@@ -1022,7 +1042,8 @@
      ],
      "expr": "bored"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s022_19",
@@ -1375,7 +1396,8 @@
      "word": 157,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s034_30",
@@ -1760,7 +1782,8 @@
      "R": "holdUp",
      "propR": "phone"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s044_40",
@@ -1781,7 +1804,8 @@
      "R": "holdUp",
      "propR": "phone"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s045_41",
@@ -1801,15 +1825,6 @@
      "expr": "sleepy",
      "R": "holdUp",
      "propR": "phone"
-    },
-    {
-     "who": "ben",
-     "at": [
-      8.0,
-      -1.5
-     ],
-     "expr": "smile",
-     "face": "left"
     }
    ],
    "fx": [
@@ -1828,7 +1843,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s046_42",
@@ -1858,7 +1874,8 @@
      "word": 236,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s047_43",
@@ -1878,15 +1895,6 @@
      "at": "right",
      "expr": "smile",
      "R": "wave"
-    },
-    {
-     "who": "ben",
-     "at": [
-      8.0,
-      -1.5
-     ],
-     "expr": "smile",
-     "face": "left"
     }
    ],
    "fx": [
@@ -1905,7 +1913,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "off"
   },
   {
    "id": "s048_44",
@@ -1921,8 +1930,8 @@
     {
      "who": "murat",
      "at": [
-      -3.2,
-      -1.4
+      -2.2,
+      -1.6
      ],
      "expr": "grin",
      "R": "point"
@@ -1930,7 +1939,7 @@
     {
      "who": "ben",
      "at": [
-      -1.7,
+      -0.7,
       -2.4
      ],
      "expr": "smile",
@@ -1953,7 +1962,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s049_45",
@@ -1970,8 +1980,8 @@
     {
      "who": "murat",
      "at": [
-      -3.2,
-      -1.4
+      -2.2,
+      -1.6
      ],
      "expr": "smugsmile",
      "R": "thumb"
@@ -1993,7 +2003,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s050_46",
@@ -2050,25 +2061,28 @@
    "light": "interior",
    "cam": {
     "type": "orbit",
-    "target": "loch",
+    "target": [
+     "murat",
+     "ben"
+    ],
     "framing": "medium",
-    "az": -8,
+    "az": -35,
     "sweep": 22
    },
    "actors": [
     {
      "who": "murat",
      "at": [
-      -11.2,
-      -0.9
+      -11.3,
+      -1.7
      ],
      "expr": "shock"
     },
     {
      "who": "ben",
      "at": [
-      -12.4,
-      -1.0
+      -12.5,
+      -1.1
      ],
      "expr": "grin",
      "R": "point"
@@ -2268,7 +2282,8 @@
      "expr": "sly",
      "R": "hold"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s057_53",
@@ -2317,7 +2332,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s058_53.5",
@@ -2367,7 +2383,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s059_54",
@@ -2426,7 +2443,8 @@
      "word": 293,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s060_55",
@@ -2469,7 +2487,8 @@
      "word": 300,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s061_56",
@@ -2500,7 +2519,8 @@
      ],
      "expr": "nervous"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s062_57",
@@ -2534,7 +2554,8 @@
      ],
      "expr": "smile"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s063_58",
@@ -2560,15 +2581,6 @@
      "expr": "grin",
      "R": "hold",
      "propR": "shovel"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -0.9,
-      -2.4
-     ],
-     "expr": "smile",
-     "face": "right"
     }
    ],
    "fx": [
@@ -2581,7 +2593,8 @@
      "word": 313,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s064_59",
@@ -2626,7 +2639,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s065_60",
@@ -2653,15 +2667,6 @@
      "at": [
       -2.7,
       -2.4
-     ],
-     "expr": "grin",
-     "face": "right"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -4.05,
-      -2.2
      ],
      "expr": "grin",
      "face": "right"
@@ -2692,7 +2697,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s066_60.5",
@@ -2724,13 +2730,9 @@
       -0.6
      ],
      "expr": "beam"
-    },
-    {
-     "who": "kaiser",
-     "at": "kaiserGarden",
-     "expr": "shock"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s067_61",
@@ -2748,26 +2750,9 @@
      "who": "kaiser",
      "at": "kaiserGarden",
      "expr": "stern"
-    },
-    {
-     "who": "ben",
-     "at": [
-      4.9,
-      -2.4
-     ],
-     "expr": "bored",
-     "face": "left"
-    },
-    {
-     "who": "murat",
-     "at": [
-      6.25,
-      -2.3
-     ],
-     "expr": "bored",
-     "face": "left"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s068_62",
@@ -2788,24 +2773,6 @@
      "expr": "stern",
      "R": "hold",
      "propR": "zollstock"
-    },
-    {
-     "who": "ben",
-     "at": [
-      4.9,
-      -2.4
-     ],
-     "expr": "bored",
-     "face": "left"
-    },
-    {
-     "who": "murat",
-     "at": [
-      6.25,
-      -2.3
-     ],
-     "expr": "bored",
-     "face": "left"
     }
    ],
    "fx": [
@@ -2824,7 +2791,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s069_63",
@@ -2845,7 +2813,8 @@
      "R": "holdUp",
      "propR": "zollstock"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s070_64",
@@ -2871,20 +2840,11 @@
     {
      "who": "ben",
      "at": [
-      2.9,
-      -2.4
+      -0.7,
+      -1.4
      ],
      "expr": "smile",
-     "face": "left"
-    },
-    {
-     "who": "murat",
-     "at": [
-      4.25,
-      -1.9
-     ],
-     "expr": "smile",
-     "face": "left"
+     "face": "right"
     }
    ],
    "fx": [
@@ -2903,7 +2863,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s071_65",
@@ -2941,7 +2902,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s072_66",
@@ -2961,24 +2923,6 @@
      "expr": "angry",
      "R": "holdUp",
      "propR": "zollstock"
-    },
-    {
-     "who": "ben",
-     "at": [
-      4.9,
-      -2.4
-     ],
-     "expr": "nervous",
-     "face": "left"
-    },
-    {
-     "who": "murat",
-     "at": [
-      6.25,
-      -2.3
-     ],
-     "expr": "nervous",
-     "face": "left"
     }
    ],
    "fx": [
@@ -2997,7 +2941,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s073_67",
@@ -3026,7 +2971,8 @@
      "word": 375,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s074_68",
@@ -3064,7 +3010,8 @@
      "expr": "grin",
      "face": "right"
     }
-   ]
+   ],
+   "wagon": "out"
   },
   {
    "id": "s075_69",
@@ -3080,18 +3027,29 @@
     {
      "who": "murat",
      "at": [
-      -3.4,
-      -0.6
+      -2.4,
+      -2.3
      ],
      "expr": "nervous",
      "L": "hold",
-     "R": "hold"
+     "R": "hold",
+     "beats": [
+      {
+       "word": 383,
+       "dt": 0.3,
+       "walkTo": [
+        -4.1,
+        -2.4
+       ],
+       "dur": 1.6
+      }
+     ]
     },
     {
      "who": "ben",
      "at": [
-      -1.9,
-      -1.7
+      -0.9,
+      -2.4
      ],
      "expr": "nervous",
      "face": "left"
@@ -3113,7 +3071,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "move"
   },
   {
    "id": "s076_70",
@@ -3134,7 +3093,8 @@
      "R": "hold",
      "propR": "book"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s077_70.5",
@@ -3171,7 +3131,8 @@
      "expr": "bored",
      "face": "right"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s078_71",
@@ -3215,7 +3176,8 @@
      "word": 397,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s079_72",
@@ -3568,8 +3530,8 @@
     {
      "who": "ben",
      "at": [
-      -6.3,
-      -1.3
+      -5.9,
+      -1.7
      ],
      "expr": "smile",
      "face": "left"
@@ -3913,7 +3875,7 @@
     "type": "push_in",
     "target": "regal",
     "framing": "close",
-    "az": 20
+    "az": -45
    },
    "actors": [],
    "fx": [
@@ -3927,8 +3889,8 @@
      "type": "sign",
      "text": "ZITTER ZITTER",
      "at": [
-      -12.6,
-      -1.6
+      -11.8,
+      -1.2
      ],
      "w": 2.38,
      "h": 0.56,
@@ -4414,13 +4376,20 @@
      "expr": "smile"
     },
     {
-     "who": "murat",
+     "who": "lotte",
      "at": [
-      0.3,
-      -0.1
+      0.2,
+      -0.2
      ],
-     "expr": "smile",
-     "face": "left"
+     "expr": "smile"
+    },
+    {
+     "who": "ida",
+     "at": [
+      1.2,
+      0.2
+     ],
+     "expr": "beam"
     }
    ],
    "fx": [
@@ -4473,13 +4442,29 @@
      "expr": "shock"
     },
     {
-     "who": "murat",
+     "who": "lotte",
      "at": [
-      0.3,
-      -0.1
+      0.2,
+      -0.2
      ],
-     "expr": "grin",
-     "face": "left"
+     "expr": "grin"
+    },
+    {
+     "who": "ida",
+     "at": [
+      1.6,
+      -0.4
+     ],
+     "expr": "beam"
+    },
+    {
+     "who": "nele",
+     "at": [
+      -1.6,
+      0.8
+     ],
+     "expr": "smile",
+     "R": "wave"
     }
    ],
    "fx": [
@@ -4641,6 +4626,15 @@
      "dt": 0.25,
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
+    },
+    {
+     "type": "water",
+     "at": [
+      -6.4,
+      -1.7
+     ],
+     "word": 556,
+     "dt": 0.2
     }
    ],
    "stage": 3.5
@@ -4722,7 +4716,7 @@
    ],
    "fx": [
     {
-     "type": "dust",
+     "type": "water",
      "at": [
       -6.4,
       -1.7
@@ -4931,12 +4925,13 @@
    ],
    "fx": [
     {
-     "type": "dust",
+     "type": "water",
      "at": "gully",
      "word": 576,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s117_105",
@@ -4977,12 +4972,13 @@
      "fg": "#2a1f3a"
     },
     {
-     "type": "dust",
+     "type": "water",
      "at": "gully",
      "word": 585,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s118_106",
@@ -5028,7 +5024,8 @@
      "word": 586,
      "dt": 0.35
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s119_107",
@@ -5071,7 +5068,8 @@
      "word": 588,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s120_107.5",
@@ -5091,7 +5089,8 @@
      "expr": "shock",
      "L": "up"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s121_108",
@@ -5110,7 +5109,8 @@
      "at": "kaiserDoor",
      "expr": "sleepy"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s122_109",
@@ -5131,7 +5131,8 @@
      "expr": "nervous",
      "L": "chin"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s123_110",
@@ -5167,7 +5168,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s124_111",
@@ -5202,7 +5204,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s125_112",
@@ -5239,7 +5242,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s126_113",
@@ -5730,8 +5734,8 @@
     {
      "who": "kaiser",
      "at": [
-      -3.2,
-      -1.0
+      -2.3,
+      -0.9
      ],
      "expr": "stern",
      "R": "point",
@@ -5740,8 +5744,8 @@
     {
      "who": "ben",
      "at": [
-      -1.7,
-      -2.1
+      -0.8,
+      -2.0
      ],
      "expr": "bored",
      "face": "left",
@@ -5750,7 +5754,8 @@
       "headlamp": true
      }
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s139_126",
@@ -5779,13 +5784,14 @@
     {
      "who": "kaiser",
      "at": [
-      -3.2,
-      -1.0
+      -2.3,
+      -0.9
      ],
      "expr": "stern",
      "face": "left"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s140_127",
@@ -5811,8 +5817,8 @@
     {
      "who": "kaiser",
      "at": [
-      -3.2,
-      -1.0
+      -2.3,
+      -0.9
      ],
      "expr": "stern",
      "face": "left"
@@ -5825,7 +5831,8 @@
      "word": 668,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s141_128",
@@ -5852,8 +5859,8 @@
     {
      "who": "kaiser",
      "at": [
-      -3.2,
-      -1.0
+      -2.3,
+      -0.9
      ],
      "expr": "stern",
      "face": "left"
@@ -5875,7 +5882,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s142_129",
@@ -5902,13 +5910,14 @@
     {
      "who": "kaiser",
      "at": [
-      -3.2,
-      -1.0
+      -2.3,
+      -0.9
      ],
      "expr": "stern",
      "face": "left"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s143_130",
@@ -5936,13 +5945,14 @@
     {
      "who": "kaiser",
      "at": [
-      -3.2,
-      -1.0
+      -2.3,
+      -0.9
      ],
      "expr": "stern",
      "face": "left"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s144_131",
@@ -5960,8 +5970,8 @@
     {
      "who": "murat",
      "at": [
-      -6.4,
-      -1.8
+      -3.5,
+      -2.6
      ],
      "expr": "grin",
      "R": "holdUp",
@@ -5982,13 +5992,14 @@
     {
      "who": "kaiser",
      "at": [
-      -3.2,
-      -1.0
+      -2.3,
+      -0.9
      ],
      "expr": "stern",
      "face": "left"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s145_132",
@@ -6004,8 +6015,8 @@
     {
      "who": "murat",
      "at": [
-      -6.4,
-      -1.8
+      -3.5,
+      -2.6
      ],
      "expr": "smile",
      "R": "holdUp",
@@ -6031,7 +6042,8 @@
      "word": 690,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s146_133",
@@ -6048,8 +6060,8 @@
     {
      "who": "murat",
      "at": [
-      -6.4,
-      -1.8
+      -3.5,
+      -2.6
      ],
      "expr": "grin",
      "R": "holdUp",
@@ -6061,24 +6073,15 @@
     {
      "who": "ben",
      "at": [
-      -7.9,
+      -2.0,
       -2.4
      ],
      "expr": "smile",
-     "face": "right",
+     "face": "left",
      "wear": {
       "mud": true,
       "headlamp": true
      }
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -9.25,
-      -2.1
-     ],
-     "expr": "smile",
-     "face": "right"
     }
    ],
    "fx": [
@@ -6097,7 +6100,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s147_134",
@@ -6114,8 +6118,8 @@
     {
      "who": "murat",
      "at": [
-      -6.4,
-      -1.8
+      -3.5,
+      -2.6
      ],
      "expr": "beam",
      "R": "wave",
@@ -6134,7 +6138,8 @@
       "headlamp": true
      }
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s148_135",
@@ -6155,8 +6160,8 @@
     {
      "who": "murat",
      "at": [
-      -6.4,
-      -1.8
+      -3.5,
+      -2.6
      ],
      "expr": "smugsmile",
      "R": "holdUp",
@@ -6175,7 +6180,8 @@
       "headlamp": true
      }
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s149_136",
@@ -6192,13 +6198,14 @@
     {
      "who": "kaiser",
      "at": [
-      -3.2,
-      -1.0
+      -2.3,
+      -0.9
      ],
      "expr": "stern",
      "face": "left"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s150_137",
@@ -6215,8 +6222,8 @@
     {
      "who": "kaiser",
      "at": [
-      -3.2,
-      -1.0
+      -2.3,
+      -0.9
      ],
      "expr": "think",
      "face": "left"
@@ -6229,22 +6236,9 @@
       "mud": true,
       "headlamp": true
      }
-    },
-    {
-     "who": "murat",
-     "at": [
-      -1.65,
-      -1.5
-     ],
-     "expr": "smile",
-     "face": "left",
-     "L": "holdUp",
-     "propL": "pickaxe",
-     "wear": {
-      "mud": true
-     }
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s151_138",
@@ -6270,7 +6264,8 @@
       "headlamp": true
      }
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s152_139",
@@ -6288,8 +6283,8 @@
     {
      "who": "kaiser",
      "at": [
-      -3.2,
-      -1.0
+      -2.3,
+      -0.9
      ],
      "expr": "sly",
      "face": "left"
@@ -6297,8 +6292,8 @@
     {
      "who": "ben",
      "at": [
-      -1.7,
-      -2.1
+      -0.8,
+      -2.0
      ],
      "expr": "smirk",
      "face": "left",
@@ -6306,8 +6301,23 @@
       "mud": true,
       "headlamp": true
      }
+    },
+    {
+     "who": "murat",
+     "at": [
+      -3.65,
+      -1.45
+     ],
+     "expr": "smirk",
+     "face": "right",
+     "L": "holdUp",
+     "propL": "pickaxe",
+     "wear": {
+      "mud": true
+     }
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s153_140",
@@ -6323,8 +6333,8 @@
     {
      "who": "kaiser",
      "at": [
-      -3.2,
-      -1.0
+      0.5,
+      -0.3
      ],
      "expr": "stern",
      "beats": [
@@ -6348,18 +6358,19 @@
     {
      "who": "murat",
      "at": [
-      -1.65,
-      -1.5
+      -1.9,
+      -2.4
      ],
      "expr": "bored",
-     "face": "left",
+     "face": "right",
      "L": "holdUp",
      "propL": "pickaxe",
      "wear": {
       "mud": true
      }
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s154_141",
@@ -6385,8 +6396,8 @@
     {
      "who": "murat",
      "at": [
-      -6.4,
-      -1.8
+      -3.5,
+      -2.6
      ],
      "expr": "nervous",
      "L": "holdUp",
@@ -6395,7 +6406,8 @@
       "mud": true
      }
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s155_142",
@@ -6435,7 +6447,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s156_143",
@@ -6464,8 +6477,8 @@
     {
      "who": "murat",
      "at": [
-      -6.4,
-      -1.8
+      -3.5,
+      -2.6
      ],
      "expr": "laugh",
      "R": "wave",
@@ -6475,7 +6488,8 @@
       "mud": true
      }
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s157_144",
@@ -6585,7 +6599,12 @@
    "actors": [
     {
      "who": "wendt",
-     "at": "behindDesk",
+     "at": [
+      0.6,
+      0.54,
+      -3.45
+     ],
+     "pose": "sit",
      "expr": "bored"
     }
    ],
@@ -6622,9 +6641,11 @@
     {
      "who": "wendt",
      "at": [
-      0.4,
-      -2.6
+      0.6,
+      0.54,
+      -3.45
      ],
+     "pose": "sit",
      "expr": "stern",
      "R": "holdUp",
      "propR": "envelope"
@@ -6663,9 +6684,11 @@
     {
      "who": "wendt",
      "at": [
-      0.4,
-      -2.6
+      0.6,
+      0.54,
+      -3.45
      ],
+     "pose": "sit",
      "expr": "think",
      "R": "hold",
      "propR": "envelope"
@@ -6705,9 +6728,11 @@
     {
      "who": "wendt",
      "at": [
-      0.4,
-      -2.6
+      0.6,
+      0.54,
+      -3.45
      ],
+     "pose": "sit",
      "expr": "shock",
      "R": "holdUp",
      "propR": "scroll"
@@ -6773,7 +6798,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s165_152",
@@ -6800,7 +6826,8 @@
      "word": 770,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s166_153",
@@ -6838,7 +6865,8 @@
      "expr": "bored",
      "face": "left"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s167_154",
@@ -6890,7 +6918,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s168_155",
@@ -6913,7 +6942,8 @@
      "expr": "stern",
      "face": "left"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s169_156",
@@ -6962,7 +6992,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s170_156.5",
@@ -6991,7 +7022,8 @@
      "at": "benDoor",
      "expr": "nervous"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s171_157",
@@ -7030,7 +7062,8 @@
      "expr": "bored",
      "face": "left"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s172_159",
@@ -7077,7 +7110,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s173_160",
@@ -7118,7 +7152,8 @@
      "expr": "bored",
      "face": "left"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s174_161",
@@ -7562,15 +7597,15 @@
     "type": "orbit",
     "target": "regal",
     "framing": "close",
-    "az": -8,
+    "az": -40,
     "sweep": 22
    },
    "actors": [
     {
      "who": "wendt",
      "at": [
-      -12.4,
-      -1.4
+      -11.3,
+      -2.0
      ],
      "expr": "think",
      "R": "point"
@@ -7578,8 +7613,8 @@
     {
      "who": "mia",
      "at": [
-      -11.6,
-      -0.8
+      -12.1,
+      -0.9
      ],
      "expr": "nervous"
     }
@@ -7603,19 +7638,19 @@
     {
      "who": "wendt",
      "at": [
-      -12.4,
-      -1.4
+      -11.3,
+      -2.0
      ],
      "expr": "shock"
     },
     {
      "who": "murat",
      "at": [
-      -10.9,
+      -12.8,
       -2.4
      ],
      "expr": "shock",
-     "face": "left"
+     "face": "right"
     }
    ],
    "fx": [
@@ -7629,7 +7664,7 @@
      "type": "sign",
      "text": "LUFTZUG",
      "at": [
-      -11.2,
+      -11.9,
       -1.6
      ],
      "w": 1.42,
@@ -7660,8 +7695,8 @@
     {
      "who": "wendt",
      "at": [
-      -12.4,
-      -1.4
+      -11.3,
+      -2.0
      ],
      "expr": "stern",
      "R": "point"
@@ -7669,8 +7704,8 @@
     {
      "who": "mia",
      "at": [
-      -11.6,
-      -0.8
+      -12.1,
+      -0.9
      ],
      "expr": "nervous"
     }
@@ -7702,24 +7737,24 @@
     {
      "who": "mia",
      "at": [
-      -11.6,
-      -0.8
+      -12.1,
+      -0.9
      ],
      "expr": "smile"
     },
     {
      "who": "wendt",
      "at": [
-      -12.4,
-      -1.4
+      -11.3,
+      -2.0
      ],
      "expr": "stern"
     },
     {
      "who": "murat",
      "at": [
-      -14.1,
-      -1.1
+      -13.8,
+      -1.45
      ],
      "expr": "smile",
      "face": "right"
@@ -7961,7 +7996,8 @@
      "at": "benDoor",
      "expr": "nervous"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s194_181",
@@ -8013,7 +8049,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s195_182",
@@ -8036,7 +8073,8 @@
      "expr": "sly",
      "face": "left"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s196_183",
@@ -8072,7 +8110,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s197_184",
@@ -8110,7 +8149,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s198_185",
@@ -8125,6 +8165,22 @@
     "hTo": 1.6
    },
    "actors": [
+    {
+     "who": "lotte",
+     "at": [
+      -1.8,
+      -0.9
+     ],
+     "expr": "smile"
+    },
+    {
+     "who": "ida",
+     "at": [
+      1.4,
+      -0.6
+     ],
+     "expr": "grin"
+    },
     {
      "who": "mia",
      "at": [
@@ -8609,18 +8665,35 @@
     {
      "who": "ben",
      "at": [
-      -8.2,
-      -0.6
+      -8.6,
+      -0.4
      ],
      "expr": "grin"
     },
     {
      "who": "murat",
      "at": [
-      -5.2,
-      -0.8
+      -4.6,
+      -0.6
      ],
      "expr": "grin"
+    },
+    {
+     "who": "ali",
+     "at": [
+      -7.4,
+      0.2
+     ],
+     "expr": "grin",
+     "R": "wave"
+    },
+    {
+     "who": "emre",
+     "at": [
+      -3.4,
+      0.0
+     ],
+     "expr": "smile"
     }
    ],
    "fx": [
@@ -8649,6 +8722,7 @@
      "dt": 0.2
     }
    ],
+   "bagger": true,
    "kicks": [
     {
      "word": 980,
@@ -8671,8 +8745,8 @@
     {
      "who": "ben",
      "at": [
-      -8.2,
-      -0.6
+      -8.6,
+      -0.4
      ],
      "expr": "angry",
      "R": "holdUp",
@@ -8681,12 +8755,22 @@
     {
      "who": "murat",
      "at": [
-      -5.6,
-      -0.8
+      -4.6,
+      -0.6
      ],
      "expr": "angry",
      "R": "hold",
      "propR": "wrench"
+    },
+    {
+     "who": "deniz",
+     "at": [
+      -7.2,
+      0.4
+     ],
+     "expr": "angry",
+     "R": "holdUp",
+     "propR": "pickaxe"
     }
    ],
    "fx": [
@@ -8706,6 +8790,7 @@
      "fg": "#2a1f3a"
     }
    ],
+   "bagger": true,
    "stage": 3.5
   },
   {
@@ -8729,13 +8814,14 @@
      "expr": "grin"
     },
     {
-     "who": "ben",
+     "who": "ali",
      "at": [
-      5.5,
-      -1.9
+      6.2,
+      -0.4
      ],
-     "expr": "smile",
-     "face": "left"
+     "expr": "grin",
+     "R": "hold",
+     "propR": "wrench"
     }
    ],
    "fx": [
@@ -8827,13 +8913,14 @@
      "expr": "grin"
     },
     {
-     "who": "murat",
+     "who": "deniz",
      "at": [
-      10.5,
-      -1.1
+      11.4,
+      0.2
      ],
      "expr": "smile",
-     "face": "left"
+     "R": "holdUp",
+     "propR": "shovel"
     }
    ],
    "fx": [
@@ -8923,22 +9010,14 @@
      "expr": "grin"
     },
     {
-     "who": "ben",
+     "who": "emre",
      "at": [
-      -4.9,
-      -2.4
+      -4.4,
+      -0.4
      ],
-     "expr": "smile",
-     "face": "left"
-    },
-    {
-     "who": "mia",
-     "at": [
-      -3.65,
-      -1.6
-     ],
-     "expr": "smile",
-     "face": "left"
+     "expr": "grin",
+     "R": "hold",
+     "propR": "wrench"
     }
    ],
    "fx": [
@@ -9140,18 +9219,16 @@
    "light": "interior",
    "cam": {
     "type": "pull_back",
-    "target": [
-     12.0,
-     -0.4
-    ],
-    "framing": "full"
+    "target": "ben",
+    "framing": "full",
+    "az": -30
    },
    "actors": [
     {
      "who": "ben",
      "at": [
-      11.8,
-      -0.4
+      11.0,
+      0.5
      ],
      "expr": "angry",
      "R": "holdUp",
@@ -9163,8 +9240,8 @@
      "type": "sign",
      "text": "TAG 4",
      "at": [
-      10.6,
-      -0.8
+      10.0,
+      -0.4
      ],
      "w": 1.1,
      "h": 0.56,
@@ -9192,8 +9269,8 @@
     {
      "who": "ben",
      "at": [
-      11.8,
-      -0.4
+      11.0,
+      0.5
      ],
      "expr": "angry",
      "R": "holdUp",
@@ -9205,8 +9282,8 @@
      "type": "sign",
      "text": "UNTER HAUS\nKAISER",
      "at": [
-      10.6,
-      -0.8
+      10.0,
+      -0.4
      ],
      "w": 1.9,
      "h": 0.8,
@@ -9434,10 +9511,16 @@
    "actors": [
     {
      "who": "kaiser",
-     "at": "bunker",
+     "at": [
+      16.2,
+      0.45,
+      -0.6
+     ],
+     "pose": "sit",
      "expr": "stern",
      "wear": {
-      "hat": "hardhat"
+      "hat": "hardhat",
+      "hatCol": "#f5c02e"
      }
     },
     {
@@ -9465,10 +9548,16 @@
    "actors": [
     {
      "who": "kaiser",
-     "at": "bunker",
+     "at": [
+      16.2,
+      0.45,
+      -0.6
+     ],
+     "pose": "sit",
      "expr": "stern",
      "wear": {
-      "hat": "hardhat"
+      "hat": "hardhat",
+      "hatCol": "#f5c02e"
      }
     }
    ],
@@ -9506,10 +9595,16 @@
    "actors": [
     {
      "who": "kaiser",
-     "at": "bunker",
+     "at": [
+      16.2,
+      0.45,
+      -0.6
+     ],
+     "pose": "sit",
      "expr": "smugsmile",
      "wear": {
-      "hat": "hardhat"
+      "hat": "hardhat",
+      "hatCol": "#f5c02e"
      }
     },
     {
@@ -9577,10 +9672,16 @@
    "actors": [
     {
      "who": "kaiser",
-     "at": "bunker",
+     "at": [
+      16.2,
+      0.45,
+      -0.6
+     ],
+     "pose": "sit",
      "expr": "stern",
      "wear": {
-      "hat": "hardhat"
+      "hat": "hardhat",
+      "hatCol": "#f5c02e"
      }
     }
    ],
@@ -9599,11 +9700,17 @@
    "actors": [
     {
      "who": "kaiser",
-     "at": "bunker",
+     "at": [
+      16.2,
+      0.45,
+      -0.6
+     ],
+     "pose": "sit",
      "expr": "stern",
      "R": "point",
      "wear": {
-      "hat": "hardhat"
+      "hat": "hardhat",
+      "hatCol": "#f5c02e"
      }
     },
     {
@@ -9631,11 +9738,17 @@
    "actors": [
     {
      "who": "kaiser",
-     "at": "bunker",
+     "at": [
+      16.2,
+      0.45,
+      -0.6
+     ],
+     "pose": "sit",
      "expr": "angry",
      "R": "point",
      "wear": {
-      "hat": "hardhat"
+      "hat": "hardhat",
+      "hatCol": "#f5c02e"
      }
     }
    ],
@@ -9655,11 +9768,17 @@
    "actors": [
     {
      "who": "kaiser",
-     "at": "bunker",
+     "at": [
+      16.2,
+      0.45,
+      -0.6
+     ],
+     "pose": "sit",
      "expr": "stern",
      "R": "hold",
      "wear": {
-      "hat": "hardhat"
+      "hat": "hardhat",
+      "hatCol": "#f5c02e"
      }
     },
     {
@@ -9712,7 +9831,8 @@
      "expr": "stern",
      "R": "hold",
      "wear": {
-      "hat": "hardhat"
+      "hat": "hardhat",
+      "hatCol": "#f5c02e"
      }
     },
     {
@@ -9744,14 +9864,15 @@
     {
      "who": "kaiser",
      "at": [
-      -6.4,
-      -1.2
+      -5.6,
+      -1.0
      ],
      "expr": "grin",
      "R": "hold",
      "propR": "zollstock",
      "wear": {
-      "hat": "hardhat"
+      "hat": "hardhat",
+      "hatCol": "#f5c02e"
      }
     },
     {
@@ -9765,8 +9886,8 @@
     {
      "who": "murat",
      "at": [
-      -4.3,
-      -0.2
+      -3.6,
+      0.6
      ],
      "expr": "grin"
     }
@@ -9812,7 +9933,8 @@
      "R": "holdUp",
      "propR": "zollstock",
      "wear": {
-      "hat": "hardhat"
+      "hat": "hardhat",
+      "hatCol": "#f5c02e"
      }
     }
    ],
@@ -9843,7 +9965,8 @@
      "R": "hold",
      "propR": "zollstock",
      "wear": {
-      "hat": "hardhat"
+      "hat": "hardhat",
+      "hatCol": "#f5c02e"
      }
     },
     {
@@ -9883,19 +10006,10 @@
      "expr": "neutral"
     },
     {
-     "who": "kaiser",
+     "who": "mia",
      "at": [
-      -2.8,
-      -2.4
-     ],
-     "expr": "smile",
-     "face": "left"
-    },
-    {
-     "who": "murat",
-     "at": [
-      -1.45,
-      -2.2
+      -2.3,
+      -1.7
      ],
      "expr": "smile",
      "face": "left"
@@ -9917,7 +10031,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s241_228",
@@ -9944,7 +10059,8 @@
      "word": 1131,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s242_229",
@@ -9974,15 +10090,16 @@
      "expr": "nervous"
     },
     {
-     "who": "kaiser",
+     "who": "mia",
      "at": [
-      -1.65,
-      -1.5
+      -1.75,
+      -1.2
      ],
      "expr": "bored",
      "face": "left"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s243_230",
@@ -10033,7 +10150,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s244_231",
@@ -10049,8 +10167,8 @@
     {
      "who": "wendt",
      "at": [
-      -1.4,
-      -1.4
+      -3.4,
+      -2.0
      ],
      "expr": "stern",
      "R": "hold",
@@ -10060,32 +10178,15 @@
        "word": 1142,
        "dt": 0.3,
        "walkTo": [
-        -0.2,
-        -1.4
+        -1.8,
+        -1.8
        ],
        "dur": 1.6
       }
      ]
-    },
-    {
-     "who": "ben",
-     "at": [
-      -2.9,
-      -2.4
-     ],
-     "expr": "bored",
-     "face": "right"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -4.25,
-      -1.9
-     ],
-     "expr": "bored",
-     "face": "right"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s245_232",
@@ -10102,8 +10203,8 @@
     {
      "who": "wendt",
      "at": [
-      -1.0,
-      -0.6
+      -1.8,
+      -1.8
      ],
      "expr": "think",
      "R": "hold",
@@ -10126,7 +10227,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s246_233",
@@ -10143,8 +10245,8 @@
     {
      "who": "wendt",
      "at": [
-      -1.0,
-      -0.6
+      -1.8,
+      -1.8
      ],
      "expr": "nervous",
      "R": "hold",
@@ -10153,17 +10255,8 @@
     {
      "who": "ben",
      "at": [
-      -2.5,
-      -1.7
-     ],
-     "expr": "nervous",
-     "face": "right"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -3.85,
-      -1.15
+      -3.3,
+      -2.4
      ],
      "expr": "nervous",
      "face": "right"
@@ -10185,7 +10278,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s247_234",
@@ -10203,14 +10297,15 @@
     {
      "who": "wendt",
      "at": [
-      -1.0,
-      -0.6
+      -1.8,
+      -1.8
      ],
      "expr": "think",
      "R": "hold",
      "propR": "radar"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s248_235",
@@ -10227,8 +10322,8 @@
     {
      "who": "wendt",
      "at": [
-      -1.0,
-      -0.6
+      -1.8,
+      -1.8
      ],
      "expr": "shock",
      "L": "up",
@@ -10237,17 +10332,8 @@
     {
      "who": "ben",
      "at": [
-      -2.5,
-      -1.7
-     ],
-     "expr": "shock",
-     "face": "right"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -3.85,
-      -1.15
+      -3.3,
+      -2.4
      ],
      "expr": "shock",
      "face": "right"
@@ -10275,7 +10361,8 @@
      "word": 1160,
      "dt": 0.35
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s249_236",
@@ -10292,8 +10379,8 @@
     {
      "who": "wendt",
      "at": [
-      -1.0,
-      -0.6
+      -1.8,
+      -1.8
      ],
      "expr": "think",
      "R": "holdUp",
@@ -10316,7 +10403,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s250_237",
@@ -10333,8 +10421,8 @@
     {
      "who": "wendt",
      "at": [
-      -1.0,
-      -0.6
+      -1.8,
+      -1.8
      ],
      "expr": "shock",
      "R": "holdUp",
@@ -10343,17 +10431,8 @@
     {
      "who": "ben",
      "at": [
-      -2.5,
-      -1.7
-     ],
-     "expr": "shock",
-     "face": "right"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -3.85,
-      -1.15
+      -3.3,
+      -2.4
      ],
      "expr": "shock",
      "face": "right"
@@ -10375,7 +10454,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s251_238",
@@ -10431,7 +10511,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s252_239",
@@ -10485,7 +10566,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s253_240",
@@ -10507,7 +10589,8 @@
      ],
      "expr": "shock"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s254_241",
@@ -10531,24 +10614,16 @@
      "R": "wave"
     },
     {
-     "who": "kaiser",
+     "who": "mia",
      "at": [
-      -0.9,
-      -1.7
-     ],
-     "expr": "smile",
-     "face": "left"
-    },
-    {
-     "who": "murat",
-     "at": [
-      -3.75,
-      -1.15
+      -4.4,
+      -0.3
      ],
      "expr": "smile",
      "face": "right"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s255_242",
@@ -10573,7 +10648,8 @@
      "R": "hold",
      "propR": "zollstock"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s256_243",
@@ -10630,7 +10706,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s257_244",
@@ -10653,7 +10730,8 @@
      "expr": "angry",
      "R": "point"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s258_245",
@@ -10687,7 +10765,7 @@
      "face": "right"
     },
     {
-     "who": "kaiser",
+     "who": "murat",
      "at": [
       -3.85,
       -1.15
@@ -10695,7 +10773,8 @@
      "expr": "nervous",
      "face": "right"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s259_246",
@@ -10720,7 +10799,8 @@
      "L": "up",
      "R": "up"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s260_246.5",
@@ -10766,7 +10846,8 @@
      "expr": "angry",
      "R": "point"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s261_247",
@@ -10800,7 +10881,7 @@
      "face": "right"
     },
     {
-     "who": "kaiser",
+     "who": "murat",
      "at": [
       -3.85,
       -1.15
@@ -10808,7 +10889,8 @@
      "expr": "bored",
      "face": "right"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s262_248",
@@ -10830,7 +10912,8 @@
      ],
      "expr": "sleepy"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s263_249",
@@ -10863,7 +10946,7 @@
      "face": "right"
     },
     {
-     "who": "kaiser",
+     "who": "murat",
      "at": [
       -3.85,
       -1.15
@@ -10871,7 +10954,8 @@
      "expr": "bored",
      "face": "right"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s264_250",
@@ -10905,7 +10989,8 @@
      ],
      "expr": "shock"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s265_251",
@@ -10930,15 +11015,16 @@
      "propR": "helmet"
     },
     {
-     "who": "kaiser",
+     "who": "mia",
      "at": [
-      -3.5,
-      -1.9
+      -4.0,
+      -0.5
      ],
      "expr": "smile",
      "face": "right"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s266_252",
@@ -10973,7 +11059,8 @@
      ],
      "expr": "stern"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s267_253",
@@ -11164,7 +11251,7 @@
      "face": "left"
     },
     {
-     "who": "kaiser",
+     "who": "murat",
      "at": [
       -0.75,
       -1.9
@@ -11189,7 +11276,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s272_258",
@@ -11223,7 +11311,7 @@
      "face": "left"
     },
     {
-     "who": "kaiser",
+     "who": "murat",
      "at": [
       -0.75,
       -1.9
@@ -11248,7 +11336,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s273_259",
@@ -11280,7 +11369,8 @@
      "word": 1277,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s274_260",
@@ -11312,7 +11402,7 @@
      "expr": "shock"
     },
     {
-     "who": "kaiser",
+     "who": "murat",
      "at": [
       -0.7,
       -1.1
@@ -11337,7 +11427,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s275_261",
@@ -11377,7 +11468,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s276_262",
@@ -11411,7 +11503,7 @@
      "face": "left"
     },
     {
-     "who": "kaiser",
+     "who": "murat",
      "at": [
       -0.75,
       -1.9
@@ -11436,7 +11528,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s277_263",
@@ -11477,7 +11570,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s278_264",
@@ -11541,7 +11635,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s279_265",
@@ -11590,6 +11685,24 @@
       -0.4
      ],
      "expr": "smile"
+    },
+    {
+     "who": "nele",
+     "at": [
+      1.6,
+      -0.6
+     ],
+     "expr": "beam",
+     "L": "up",
+     "R": "up"
+    },
+    {
+     "who": "lotte",
+     "at": [
+      -0.2,
+      -1.2
+     ],
+     "expr": "grin"
     }
    ],
    "fx": [
@@ -11692,7 +11805,8 @@
      "expr": "think",
      "L": "chin"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s282_267",
@@ -11749,7 +11863,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s283_268",
@@ -11790,7 +11905,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s284_268.5",
@@ -11834,7 +11950,8 @@
      ],
      "expr": "laugh"
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s285_270",
@@ -11886,7 +12003,8 @@
      "word": 1336,
      "dt": 0.2
     }
-   ]
+   ],
+   "wagon": "hide"
   },
   {
    "id": "s286_271",
@@ -11975,6 +12093,33 @@
     "framing": "establish"
    },
    "actors": [
+    {
+     "who": "ida",
+     "at": [
+      -1.8,
+      -1.0
+     ],
+     "expr": "beam",
+     "R": "wave"
+    },
+    {
+     "who": "nele",
+     "at": [
+      0.9,
+      -1.0
+     ],
+     "expr": "beam",
+     "R": "wave"
+    },
+    {
+     "who": "lotte",
+     "at": [
+      2.4,
+      -0.6
+     ],
+     "expr": "beam",
+     "R": "wave"
+    },
     {
      "who": "ben",
      "at": [
@@ -12067,10 +12212,30 @@
     "*": 147
    },
    "mia": {
+    "*": 9,
     "untergrund": 86
    },
    "kaiser": {
+    "*": 14,
     "untergrund": 214
+   },
+   "lotte": {
+    "*": 94
+   },
+   "ida": {
+    "*": 94
+   },
+   "nele": {
+    "*": 95
+   },
+   "ali": {
+    "*": 196
+   },
+   "deniz": {
+    "*": 196
+   },
+   "emre": {
+    "*": 196
    }
   },
   "away": [
@@ -12083,8 +12248,8 @@
    [
     "kaiser",
     52,
-    57,
-    "nachts um drei: eine Nachbarin, nicht Kaiser"
+    60,
+    "nachts / beim Verteilen der Erde: Kaiser merkt erst am Samstag etwas"
    ],
    [
     "murat",
@@ -12139,7 +12304,8 @@
     214,
     226,
     {
-     "hat": "hardhat"
+     "hat": "hardhat",
+     "hatCol": "#f5c02e"
     },
     "mit Helm"
    ],

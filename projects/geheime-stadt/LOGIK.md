@@ -9,20 +9,20 @@ Jede Zeile = ein Bild (Shot). ⚠ = passt nicht zur Geschichte, 💡 = Hinweis.
 |---|---|---|---|
 | 1 | Unter deinem Reihenhaus liegt eine ganze Stadt. | Reihenhaus · Vorschau | Ben, Herr Kaiser, Mia |
 | 2 | Mit Kino, Imbiss und eigener U-Bahn. | Untergrund · + Kaisers Raum offen · Vorschau | Mia, Murat, Ben |
-| 3 | Und niemand in deiner Straße weiß davon. | Reihenhaus | Herr Kaiser (zollstock), Ben |
-| 4 | Und niemand in deiner Straße weiß davon. | Reihenhaus | Ben, Herr Kaiser (zollstock) |
-| 5 | Noch nicht. | Reihenhaus | Ben, Herr Kaiser |
-| 6 | Aber fangen wir vorne an. | Reihenhaus | Ben, Mia |
-| 7 | Du wohnst in der Lindenstraße, Hausnummer siebzehn. | Reihenhaus | Ben, Mia |
-| 8 | Zweiundsechzig Quadratmeter, vier Leute, ein Bad. | Reihenhaus | Ben, Mia, Herr Kaiser |
-| 9 | Zweiundsechzig Quadratmeter, vier Leute, ein Bad. | Reihenhaus | Ben, Mia, Herr Kaiser |
+| 3 | Und niemand in deiner Straße weiß davon. | Reihenhaus | Ben |
+| 4 | Und niemand in deiner Straße weiß davon. | Reihenhaus | Ben |
+| 5 | Noch nicht. | Reihenhaus | Ben |
+| 6 | Aber fangen wir vorne an. | Reihenhaus | Ben |
+| 7 | Du wohnst in der Lindenstraße, Hausnummer siebzehn. | Reihenhaus | Ben |
+| 8 | Zweiundsechzig Quadratmeter, vier Leute, ein Bad. | Reihenhaus | Ben |
+| 9 | Zweiundsechzig Quadratmeter, vier Leute, ein Bad. | Reihenhaus | Ben |
 | 10 | Dein Zimmer ist so klein, dass du die Tür nur aufkriegst, | Reihenhaus | Ben |
-| 11 | wenn du vorher ins Bett springst. | Reihenhaus | Ben, Mia |
+| 11 | wenn du vorher ins Bett springst. | Reihenhaus | Ben |
 | 12 | *Mia:* Ben! | Reihenhaus | Mia, Ben |
-| 13 | *Mia:* Du hast schon wieder meinen Schreibtisch mit deinen Socken zugestellt! | Reihenhaus | Mia, Ben, Herr Kaiser |
+| 13 | *Mia:* Du hast schon wieder meinen Schreibtisch mit deinen Socken zugestellt! | Reihenhaus | Mia, Ben |
 | 14 | *Mia:* Du hast schon wieder meinen Schreibtisch mit deinen Socken zugestellt! | Reihenhaus | Ben, Mia |
-| 15 | Das ist Mia, deine kleine Schwester. | Reihenhaus | Mia, Ben, Herr Kaiser |
-| 16 | Sie hat das größere Zimmer. | Reihenhaus | Mia, Herr Kaiser, Ben |
+| 15 | Das ist Mia, deine kleine Schwester. | Reihenhaus | Mia, Ben |
+| 16 | Sie hat das größere Zimmer. | Reihenhaus | Mia, Ben |
 | 17 | Sie ist acht. | Reihenhaus | Mia |
 | 18 | Nebenan wohnt Herr Kaiser. | Reihenhaus | Herr Kaiser, Ben, Mia |
 | 19 | Herr Kaiser misst jeden Samstag mit dem Zollstock nach, | Reihenhaus | Herr Kaiser (zollstock), Mia |
@@ -57,9 +57,9 @@ Jede Zeile = ein Bild (Shot). ⚠ = passt nicht zur Geschichte, 💡 = Hinweis.
 | 43 | Du willst zehn. | Keller · Gang offen | Ben |
 | 44 | Also rufst du den einzigen Menschen an, | Reihenhaus (night) | Ben (phone) |
 | 45 | der verrückt genug ist, mitzumachen. | Reihenhaus (night) | Ben (phone) |
-| 46 | *Murat:* Bruder, es ist elf Uhr nachts. | Reihenhaus (night) | Murat (phone), Ben |
+| 46 | *Murat:* Bruder, es ist elf Uhr nachts. | Reihenhaus (night) | Murat (phone) |
 | 47 | *Murat:* Was willst du? | Reihenhaus (night) | Murat (phone) |
-| 48 | Das ist Murat. | Reihenhaus (night) | Murat, Ben |
+| 48 | Das ist Murat. | Reihenhaus (night) | Murat |
 | 49 | Murat hat zwei Dinge: | Reihenhaus (night) | Murat, Ben |
 | 50 | einen Bollerwagen und keine Fragen. | Reihenhaus (night) | Murat |
 | 51 | Zwanzig Minuten später steht er in deinem Keller und starrt in das Loch. | Keller · Gang offen | Ben, Murat |
@@ -75,16 +75,16 @@ Jede Zeile = ein Bild (Shot). ⚠ = passt nicht zur Geschichte, 💡 = Hinweis.
 | 61 | warum ihr einen Koffer voller Erde spazieren fahrt. | Reihenhaus (night) | Ben (briefcase), Murat |
 | 62 | *Murat:* Wir ziehen um. | Reihenhaus (night) | Murat, Ben |
 | 63 | *Murat:* Ganz langsam. | Reihenhaus (night) | Murat, Ben |
-| 64 | Eine Woche lang verteilt ihr die Erde in jedem Beet der Straße. | Reihenhaus | Ben (shovel), Murat (shovel), Herr Kaiser |
+| 64 | Eine Woche lang verteilt ihr die Erde in jedem Beet der Straße. | Reihenhaus | Ben (shovel), Murat (shovel) |
 | 65 | Vierzehn Tonnen. | Reihenhaus | Ben, Murat |
-| 66 | Die Tulpen in der Lindenstraße wachsen in diesem Frühling so hoch wie noch nie. | Reihenhaus | Ben, Murat, Herr Kaiser |
-| 67 | Die Tulpen in der Lindenstraße wachsen in diesem Frühling so hoch wie noch nie. | Reihenhaus | Ben, Murat, Herr Kaiser |
-| 68 | Und dann passiert es. | Reihenhaus (golden) | Herr Kaiser, Ben, Murat |
-| 69 | Herr Kaiser steht am Samstag in seinem Garten. | Reihenhaus (golden) | Herr Kaiser (zollstock), Ben, Murat |
+| 66 | Die Tulpen in der Lindenstraße wachsen in diesem Frühling so hoch wie noch nie. | Reihenhaus | Ben, Murat |
+| 67 | Die Tulpen in der Lindenstraße wachsen in diesem Frühling so hoch wie noch nie. | Reihenhaus | Ben, Murat |
+| 68 | Und dann passiert es. | Reihenhaus (golden) | Herr Kaiser |
+| 69 | Herr Kaiser steht am Samstag in seinem Garten. | Reihenhaus (golden) | Herr Kaiser (zollstock) |
 | 70 | Mit dem Zollstock. | Reihenhaus (golden) | Herr Kaiser (zollstock) |
-| 71 | Und er misst nicht die Hecke. | Reihenhaus (golden) | Herr Kaiser (zollstock), Ben, Murat |
+| 71 | Und er misst nicht die Hecke. | Reihenhaus (golden) | Herr Kaiser (zollstock), Ben |
 | 72 | Er misst den Rasen. | Reihenhaus (golden) | Herr Kaiser |
-| 73 | *Herr Kaiser:* Der Boden ist drei Zentimeter höher als letzte Woche. | Reihenhaus (golden) | Herr Kaiser (zollstock), Ben, Murat |
+| 73 | *Herr Kaiser:* Der Boden ist drei Zentimeter höher als letzte Woche. | Reihenhaus (golden) | Herr Kaiser (zollstock) |
 | 74 | *Herr Kaiser:* Das gibt es nicht. | Reihenhaus (golden) | Herr Kaiser |
 | 75 | Du winkst freundlich rüber. | Reihenhaus (golden) | Ben, Herr Kaiser, Murat |
 | 76 | Murat versteckt den Bollerwagen hinter der Mülltonne. | Reihenhaus (golden) | Murat, Ben |
@@ -121,8 +121,8 @@ Jede Zeile = ein Bild (Shot). ⚠ = passt nicht zur Geschichte, 💡 = Hinweis.
 | 102 | Ihr einigt euch auf acht Euro und den besten Sitzsack. | Untergrund · + Kino | Ben (coin), Mia (pajama), Murat |
 | 103 | Ihr einigt euch auf acht Euro und den besten Sitzsack. | Untergrund · + Kino | Mia (coin, pajama), Ben |
 | 104 | Mia wird eure erste Bewohnerin. | Untergrund · + Kino | Mia, Ben, Murat |
-| 105 | Am nächsten Tag bringt sie zwei Freundinnen mit. | Untergrund · + Kino | Mia, Ben, Murat |
-| 106 | Am Tag danach fünf. | Untergrund · + Kino | Mia, Ben, Murat |
+| 105 | Am nächsten Tag bringt sie zwei Freundinnen mit. | Untergrund · + Kino | Mia, Ben, Lotte, Ida |
+| 106 | Am Tag danach fünf. | Untergrund · + Kino | Mia, Ben, Lotte, Ida, Nele |
 | 107 | Und dann, in vier Metern Tiefe, stößt deine Schaufel auf etwas Nasses. | Untergrund · + Kino | Ben (shovel), Murat |
 | 108 | Und dann, in vier Metern Tiefe, stößt deine Schaufel auf etwas Nasses. | Untergrund · + Kino | Ben (shovel) |
 | 109 | Wasser. | Untergrund · + Grundwasser, Pumpe | Ben, Murat |
@@ -168,13 +168,13 @@ Jede Zeile = ein Bild (Shot). ⚠ = passt nicht zur Geschichte, 💡 = Hinweis.
 | 144 | *Ben:* Ich, ähm, gärtnere. | Reihenhaus | Ben (shovel, mud, headlamp), Herr Kaiser |
 | 145 | Hinter dir im Flur taucht Murat auf. | Reihenhaus | Murat (pickaxe, mud), Ben (mud, headlamp), Herr Kaiser |
 | 146 | Auch voller Lehm. | Reihenhaus | Murat (pickaxe, mud), Ben (mud, headlamp) |
-| 147 | Mit einer Spitzhacke über der Schulter. | Reihenhaus | Murat (pickaxe, mud), Ben (mud, headlamp), Herr Kaiser |
+| 147 | Mit einer Spitzhacke über der Schulter. | Reihenhaus | Murat (pickaxe, mud), Ben (mud, headlamp) |
 | 148 | *Murat:* Hallo, Herr Kaiser. | Reihenhaus | Murat (pickaxe, mud), Ben (mud, headlamp) |
 | 149 | *Murat:* Ich gärtnere auch. | Reihenhaus | Murat (pickaxe, mud), Ben (mud, headlamp) |
 | 150 | Herr Kaiser sagt nichts. | Reihenhaus | Herr Kaiser |
-| 151 | Er schaut auf deine Stirnlampe. | Reihenhaus | Herr Kaiser, Ben (mud, headlamp), Murat (pickaxe, mud) |
+| 151 | Er schaut auf deine Stirnlampe. | Reihenhaus | Herr Kaiser, Ben (mud, headlamp) |
 | 152 | Dann auf deine Schaufel. | Reihenhaus | Ben (shovel, mud, headlamp) |
-| 153 | Dann wieder auf die Stirnlampe. | Reihenhaus | Herr Kaiser, Ben (mud, headlamp) |
+| 153 | Dann wieder auf die Stirnlampe. | Reihenhaus | Herr Kaiser, Ben (mud, headlamp), Murat (pickaxe, mud) |
 | 154 | Er dreht sich um und geht. | Reihenhaus | Herr Kaiser, Ben (mud, headlamp), Murat (pickaxe, mud) |
 | 155 | Und du denkst: | Reihenhaus | Ben (mud, headlamp), Murat (pickaxe, mud) |
 | 156 | Puh. | Reihenhaus | Ben (mud, headlamp) |
@@ -225,7 +225,7 @@ Jede Zeile = ein Bild (Shot). ⚠ = passt nicht zur Geschichte, 💡 = Hinweis.
 | 196 | *Frau Wendt:* Der sieht alles. | Reihenhaus | Frau Wendt |
 | 197 | Sieben Tage. | Reihenhaus | Ben |
 | 198 | Ein Radar. | Reihenhaus | Ben |
-| 199 | Und unter deinem Haus liegt ein Kino für acht Kinder. | Untergrund · + Grundwasser, Pumpe | Mia, Murat, Ben |
+| 199 | Und unter deinem Haus liegt ein Kino für acht Kinder. | Untergrund · + Grundwasser, Pumpe | Lotte, Ida, Mia, Murat, Ben |
 | 200 | Du hast zwei Möglichkeiten. | Untergrund · + Grundwasser, Pumpe | Ben |
 | 201 | Alles zuschütten. | Untergrund · + Grundwasser, Pumpe | Ben (shovel), Murat |
 | 202 | Oder es so groß machen, dass niemand mehr Nein sagen kann. | Untergrund · + Grundwasser, Pumpe | Ben |
@@ -241,13 +241,13 @@ Jede Zeile = ein Bild (Shot). ⚠ = passt nicht zur Geschichte, 💡 = Hinweis.
 | 207 | *Murat:* Kommt drauf an. | Untergrund · + Grundwasser, Pumpe | Murat, Ben (doener) |
 | 208 | Murat ruft seine Cousins an. | Untergrund · + Grundwasser, Pumpe | Murat (phone), Ben |
 | 209 | Alle sieben. | Untergrund · + Grundwasser, Pumpe | Murat (phone), Ben |
-| 210 | Die Cousins bringen einen Minibagger, der eigentlich einem Onkel gehört. | Untergrund · + Grundwasser, Pumpe | Ben, Murat |
-| 211 | Ihr arbeitet in drei Schichten. | Untergrund · + Grundwasser, Pumpe | Ben (shovel), Murat (wrench) |
-| 212 | Tag eins: | Untergrund · + Imbiss | Murat, Ben |
+| 210 | Die Cousins bringen einen Minibagger, der eigentlich einem Onkel gehört. | Untergrund · + Grundwasser, Pumpe | Ben, Murat, Ali, Emre |
+| 211 | Ihr arbeitet in drei Schichten. | Untergrund · + Grundwasser, Pumpe | Ben (shovel), Murat (wrench), Deniz (pickaxe) |
+| 212 | Tag eins: | Untergrund · + Imbiss | Murat, Ali (wrench) |
 | 213 | ein Imbiss mit Dönerspieß und Lüftungsrohr. | Untergrund · + Imbiss | Murat (wrench), Ben |
-| 214 | Tag zwei: | Untergrund · + Bowling | Ben, Murat |
+| 214 | Tag zwei: | Untergrund · + Bowling | Ben, Deniz (shovel) |
 | 215 | eine Bowlingbahn aus Regenrinnen. | Untergrund · + Bowling | Ben, Murat |
-| 216 | Tag drei: | Untergrund · + Schienen, Lore | Murat, Ben, Mia |
+| 216 | Tag drei: | Untergrund · + Schienen, Lore | Murat, Emre (wrench) |
 | 217 | Schienen. | Untergrund · + Schienen, Lore | Murat (wrench) |
 | 218 | Ihr baut eine Lore, die von deinem Keller bis unter das Haus Nummer fünfundzwanzig fährt. | Untergrund · + Schienen, Lore | Murat, Ben |
 | 219 | Ihr baut eine Lore, die von deinem Keller bis unter das Haus Nummer fünfundzwanzig fährt. | Untergrund · + Schienen, Lore | Murat, Ben |
@@ -260,63 +260,63 @@ Jede Zeile = ein Bild (Shot). ⚠ = passt nicht zur Geschichte, 💡 = Hinweis.
 | 226 | Mit Kerzen, mit einer Werkbank und mit einer Modelleisenbahn, | Untergrund · + Kaisers Raum offen | Ben |
 | 227 | Mit Kerzen, mit einer Werkbank und mit einer Modelleisenbahn, | Untergrund · + Kaisers Raum offen | Ben |
 | 228 | die über drei Tische geht. | Untergrund · + Kaisers Raum offen | Ben |
-| 229 | Und in der Mitte sitzt Herr Kaiser. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat), Ben |
-| 230 | Mit Helm. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat) |
-| 231 | *Herr Kaiser:* Junge. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat), Ben |
+| 229 | Und in der Mitte sitzt Herr Kaiser. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat, #f5c02e), Ben |
+| 230 | Mit Helm. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat, #f5c02e) |
+| 231 | *Herr Kaiser:* Junge. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat, #f5c02e), Ben |
 | 232 | Du starrst ihn an. | Untergrund · + Kaisers Raum offen | Ben |
-| 233 | Er starrt zurück. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat) |
-| 234 | Dann zeigt er auf deine Lore. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat), Ben |
-| 235 | *Herr Kaiser:* Eure Schienen sind schief. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat) |
-| 236 | *Herr Kaiser:* Zwei Komma drei Millimeter. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat), Ben |
-| 237 | *Herr Kaiser:* Gib mir den Zollstock. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat), Ben (zollstock) |
-| 238 | Ab diesem Moment hat deine Stadt einen Chefingenieur. | Untergrund · + Kaisers Raum offen | Herr Kaiser (zollstock, hardhat), Ben, Murat |
-| 239 | Er misst alles. | Untergrund · + Kaisers Raum offen | Herr Kaiser (zollstock, hardhat) |
-| 240 | Und zum ersten Mal ist das richtig nützlich. | Untergrund · + Kaisers Raum offen | Herr Kaiser (zollstock, hardhat), Ben |
-| 241 | Tag sieben. | Reihenhaus | Ben, Herr Kaiser, Murat |
+| 233 | Er starrt zurück. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat, #f5c02e) |
+| 234 | Dann zeigt er auf deine Lore. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat, #f5c02e), Ben |
+| 235 | *Herr Kaiser:* Eure Schienen sind schief. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat, #f5c02e) |
+| 236 | *Herr Kaiser:* Zwei Komma drei Millimeter. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat, #f5c02e), Ben |
+| 237 | *Herr Kaiser:* Gib mir den Zollstock. | Untergrund · + Kaisers Raum offen | Herr Kaiser (hardhat, #f5c02e), Ben (zollstock) |
+| 238 | Ab diesem Moment hat deine Stadt einen Chefingenieur. | Untergrund · + Kaisers Raum offen | Herr Kaiser (zollstock, hardhat, #f5c02e), Ben, Murat |
+| 239 | Er misst alles. | Untergrund · + Kaisers Raum offen | Herr Kaiser (zollstock, hardhat, #f5c02e) |
+| 240 | Und zum ersten Mal ist das richtig nützlich. | Untergrund · + Kaisers Raum offen | Herr Kaiser (zollstock, hardhat, #f5c02e), Ben |
+| 241 | Tag sieben. | Reihenhaus | Ben, Mia |
 | 242 | Es klingelt. | Reihenhaus | Ben |
-| 243 | Frau Wendt steht vor der Tür. | Reihenhaus | Frau Wendt, Ben, Herr Kaiser |
+| 243 | Frau Wendt steht vor der Tür. | Reihenhaus | Frau Wendt, Ben, Mia |
 | 244 | Mit dem Radar. | Reihenhaus | Frau Wendt (clipboard), Ben |
 
 ## Kapitel 7 – Der Radar
 
 | Bild | Erzählt | Ort | Zu sehen |
 |---|---|---|---|
-| 245 | Frau Wendt schiebt das Radar über deinen Rasen. | Reihenhaus | Frau Wendt (radar), Ben, Herr Kaiser |
+| 245 | Frau Wendt schiebt das Radar über deinen Rasen. | Reihenhaus | Frau Wendt (radar) |
 | 246 | Es piept. | Reihenhaus | Frau Wendt (radar) |
-| 247 | Es piept lauter. | Reihenhaus | Frau Wendt (radar), Ben, Herr Kaiser |
+| 247 | Es piept lauter. | Reihenhaus | Frau Wendt (radar), Ben |
 | 248 | Dann piept es nicht mehr. | Reihenhaus | Frau Wendt (radar) |
-| 249 | Es pfeift. | Reihenhaus | Frau Wendt, Ben, Herr Kaiser |
+| 249 | Es pfeift. | Reihenhaus | Frau Wendt, Ben |
 | 250 | Auf dem Bildschirm ist kein Keller. | Reihenhaus | Frau Wendt (phone) |
-| 251 | Auf dem Bildschirm ist ein Hohlraum. | Reihenhaus | Frau Wendt (phone), Ben, Herr Kaiser |
+| 251 | Auf dem Bildschirm ist ein Hohlraum. | Reihenhaus | Frau Wendt (phone), Ben |
 | 252 | Unter der ganzen Lindenstraße. | Reihenhaus | Frau Wendt, Ben, Herr Kaiser |
 | 253 | Vierhundert Meter lang. | Reihenhaus | Frau Wendt, Ben, Herr Kaiser |
 | 254 | Frau Wendt wird blass. | Reihenhaus | Frau Wendt |
-| 255 | Sie schaut auf dich. | Reihenhaus | Ben, Herr Kaiser, Murat |
+| 255 | Sie schaut auf dich. | Reihenhaus | Ben, Mia |
 | 256 | Dann auf Herrn Kaiser. | Reihenhaus | Herr Kaiser (zollstock) |
 | 257 | Dann auf Mia, die ein Ticket verkauft. | Reihenhaus | Mia (ticket), Murat, Ben |
 | 258 | *Frau Wendt:* Das ist illegal. | Reihenhaus | Frau Wendt |
-| 259 | *Frau Wendt:* Das ist gefährlich. | Reihenhaus | Frau Wendt, Ben, Herr Kaiser |
+| 259 | *Frau Wendt:* Das ist gefährlich. | Reihenhaus | Frau Wendt, Ben, Murat |
 | 260 | *Frau Wendt:* Das ist der größte Verstoß, den ich in meiner Laufbahn gesehen habe. | Reihenhaus | Frau Wendt |
 | 261 | *Frau Wendt:* Das ist der größte Verstoß, den ich in meiner Laufbahn gesehen habe. | Reihenhaus | Ben, Herr Kaiser, Mia, Frau Wendt |
-| 262 | Sie klappt ihr Klemmbrett zu. | Reihenhaus | Frau Wendt (clipboard), Ben, Herr Kaiser |
+| 262 | Sie klappt ihr Klemmbrett zu. | Reihenhaus | Frau Wendt (clipboard), Ben, Murat |
 | 263 | Sie atmet tief ein. | Reihenhaus | Frau Wendt |
-| 264 | *Frau Wendt:* Ich muss das von innen prüfen. | Reihenhaus | Frau Wendt, Ben, Herr Kaiser |
+| 264 | *Frau Wendt:* Ich muss das von innen prüfen. | Reihenhaus | Frau Wendt, Ben, Murat |
 | 265 | *Frau Wendt:* Gründlich. | Reihenhaus | Frau Wendt, Ben |
-| 266 | *Ben:* Bitte Helm aufsetzen. | Reihenhaus | Ben (helmet), Herr Kaiser |
+| 266 | *Ben:* Bitte Helm aufsetzen. | Reihenhaus | Ben (helmet), Mia |
 | 267 | *Ben:* Und nicht die Kartoffeln erschrecken. | Reihenhaus | Ben, Frau Wendt |
 | 268 | Du führst sie runter. | Keller · Gang offen | Ben, Frau Wendt (hardhat) |
 | 269 | Durch das Kino. | Untergrund · + Kaisers Raum offen | Ben, Frau Wendt (hardhat) |
 | 270 | An der Bowlingbahn vorbei. | Untergrund · + Kaisers Raum offen | Ben, Frau Wendt (hardhat) |
 | 271 | Herr Kaiser fährt sie in der Lore bis zum Imbiss. | Untergrund · + Kaisers Raum offen | Herr Kaiser, Frau Wendt (hardhat) |
-| 272 | Nach zwei Stunden kommt Frau Wendt wieder hoch. | Reihenhaus | Frau Wendt, Ben, Herr Kaiser |
-| 273 | Mit einem Döner in der Hand. | Reihenhaus | Frau Wendt (doener), Ben, Herr Kaiser |
+| 272 | Nach zwei Stunden kommt Frau Wendt wieder hoch. | Reihenhaus | Frau Wendt, Ben, Murat |
+| 273 | Mit einem Döner in der Hand. | Reihenhaus | Frau Wendt (doener), Ben, Murat |
 | 274 | Und sie lächelt. | Reihenhaus | Frau Wendt (doener) |
-| 275 | Zum ersten Mal seit neunzehnhundertachtundneunzig. | Reihenhaus | Frau Wendt, Ben, Herr Kaiser |
+| 275 | Zum ersten Mal seit neunzehnhundertachtundneunzig. | Reihenhaus | Frau Wendt, Ben, Murat |
 | 276 | *Frau Wendt:* Ich brauche Stützbalken aus Stahl. | Reihenhaus | Frau Wendt |
-| 277 | *Frau Wendt:* Notausgänge. | Reihenhaus | Frau Wendt (clipboard), Ben, Herr Kaiser |
+| 277 | *Frau Wendt:* Notausgänge. | Reihenhaus | Frau Wendt (clipboard), Ben, Murat |
 | 278 | *Frau Wendt:* Und einen Vereinsnamen. | Reihenhaus | Frau Wendt |
 | 279 | *Frau Wendt:* Und ich will freitags auf die Bowlingbahn. | Reihenhaus | Frau Wendt, Ben, Herr Kaiser, Mia |
-| 280 | So wird aus deinem Loch im Keller der Kulturverein Lindenstraße unter null. | Untergrund · + Kaisers Raum offen | Ben, Mia, Murat, Frau Wendt |
+| 280 | So wird aus deinem Loch im Keller der Kulturverein Lindenstraße unter null. | Untergrund · + Kaisers Raum offen | Ben, Mia, Murat, Frau Wendt, Nele, Lotte |
 | 281 | So wird aus deinem Loch im Keller der Kulturverein Lindenstraße unter null. | Untergrund · + Kaisers Raum offen | Frau Wendt, Murat, Herr Kaiser, Mia |
 | 282 | Aber jede Superkraft hat einen Haken. | Reihenhaus (golden) | Ben |
 | 283 | Herr Kaiser misst jetzt jeden Samstag deinen Rasen. | Reihenhaus (golden) | Herr Kaiser (zollstock), Ben, Mia |
@@ -324,4 +324,4 @@ Jede Zeile = ein Bild (Shot). ⚠ = passt nicht zur Geschichte, 💡 = Hinweis.
 | 285 | Und jede Woche ist er einen Millimeter tiefer. | Reihenhaus (golden) | Herr Kaiser (zollstock), Ben, Mia |
 | 286 | *Herr Kaiser:* Wir müssen reden. | Reihenhaus (golden) | Herr Kaiser, Ben, Mia |
 | 287 | Und was würdest du unter deinem Haus bauen? | Untergrund · + Kaisers Raum offen | Ben, Mia, Murat, Herr Kaiser, Frau Wendt |
-| 288 | Schreib es in die Kommentare. | Untergrund · + Kaisers Raum offen | Ben, Mia, Murat, Herr Kaiser, Frau Wendt |
+| 288 | Schreib es in die Kommentare. | Untergrund · + Kaisers Raum offen | Ida, Nele, Lotte, Ben, Mia, Murat, Herr Kaiser, Frau Wendt |

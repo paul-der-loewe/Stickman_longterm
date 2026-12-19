@@ -96,7 +96,11 @@ export default function reihenhaus(c) {
       hedge: [0.9, -0.1], benGarden: [-2.2, -2.2], kaiserGarden: [3.4, -2.2], tonne: [-3.0, -0.3], wagon: [-4.0, -2.0],
       street: [0, 2.6], left: [-6.5, -0.4], right: [6.5, -0.4], gully: [-3.0, 1.4], front: [0, 3.4] },
     bounds: { x: [-14, 14], y: [0.4, 9], z: [-3.2, 16] },
-    update(f) {
+    update(f, o = {}) {
+      // Bollerwagen (gehört Murat): shot.wagon = "off" (noch nicht da) | "out" (vor dem Haus) | "hide" (hinter der Mülltonne) | "move" (wird dorthin geschoben)
+      { const S = o.shot || {}, w = S.wagon ?? 'hide', OUT = [-3.4, -2.5], HIDE = [-5.0, -2.9];
+        let t = w === 'out' ? 0 : 1; if (w === 'move' && S.b > S.a) t = Math.min(1, Math.max(0, (f - S.a - 10) / Math.max(1, (S.b - S.a) * 0.6)));
+        wagon.visible = w !== 'off'; wagon.position.set(OUT[0] + (HIDE[0] - OUT[0]) * t, 0, OUT[1] + (HIDE[1] - OUT[1]) * t); }
       tulips.forEach((t, i) => { t.rotation.z = 0.08 * Math.sin(f * 0.05 + i); });
       birds.forEach((b, i) => { const u = (f * 0.0025 + i * 0.27) % 1; b.position.set(-16 + u * 32, 8.5 + i * 0.6 + Math.sin(f * 0.05 + i) * 0.3, -9 - i * 2);
         b.children.forEach((w) => { w.rotation.z = w.userData.s * 0.5 * Math.sin(f * 0.4 + i); }); });

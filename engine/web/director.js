@@ -12,6 +12,7 @@ export const TOTAL = SCENE.frames || (SHOTS[SHOTS.length - 1].b + 1);
 export const SETS_USED = [...new Set(SHOTS.map((s) => s.set))];
 export const SET_SPACING = 400;
 const CAST = SCENE.cast || {};
+export const CASTS = CAST;
 // Figuren-Sprache: SPEECH[castId] = [[f0, f1], ...], MOUTH = "0123..." (Öffnung pro Frame aus der Lautstärke)
 const SPEECH = SCENE.speech || {}, MOUTH = SCENE.mouth || '';
 const MOUTH_OPEN = [0, 0.3, 0.65, 1];
@@ -50,7 +51,9 @@ const place = (S, at, SETS) => {
 };
 
 // Pre-pass: where every actor starts and ends each shot (positions carry over between shots in the same set).
-let PLAN = null;
+let PLAN = null, COLLIDE = null;
+export const setCollider = (fn) => { COLLIDE = fn; PLAN = null; };
+const free = (S, p, who) => COLLIDE ? COLLIDE(S, p, (CAST[who] || {}).size || 1, who) : p;
 const plan = (SETS) => {
   if (PLAN) return PLAN;
   PLAN = new Map(); const last = {};
@@ -58,11 +61,11 @@ const plan = (SETS) => {
     const per = {};
     for (const A of S.actors || []) {
       const key = S.set + ':' + A.who;
-      let p0 = A.at != null ? place(S, A.at, SETS) : last[key] || place(S, 'center', SETS);
+      let p0 = free(S, A.at != null ? place(S, A.at, SETS) : last[key] || place(S, 'center', SETS), A.who);
       const walks = [];
       let cur = p0;
       for (const b of [...(A.beats || [])].sort((x, y) => x.f - y.f)) if (b.walkTo != null) {
-        const to = place(S, b.walkTo, SETS); walks.push({ f0: b.f, f1: b.f + (b.dur || Math.round(Math.hypot(to[0] - cur[0], to[2] - cur[2]) / 1.3 * FPS)), from: cur, to }); cur = to;
+        const to = free(S, place(S, b.walkTo, SETS), A.who); walks.push({ f0: b.f, f1: b.f + (b.dur || Math.round(Math.hypot(to[0] - cur[0], to[2] - cur[2]) / 1.3 * FPS)), from: cur, to }); cur = to;
       }
       per[A.who] = { p0, walks }; last[key] = cur;
     }
@@ -297,7 +300,11 @@ const signBad = (S, SETS, pos, w, h, ry, s) => { let bad = 0;
     for (const hb of headBoxes(S, c, f, SETS, B)) if (hb.x1 > 0 && hb.x0 < 1 && hb.y1 > 0 && hb.y0 < 1 && hit(r, hb)) bad += 2;
     for (const who of targetIds(S)) { if (!(S.actors || []).some((x) => x.who === who)) continue; const p = actorPos(S, who, f, SETS), h = headOf(who, p);
       const bb = screenBox(c, [[p[0] - h.r, p[1] + 0.3 * (h.c[1] - p[1]), p[2]], [p[0] + h.r, h.c[1], p[2]]], B); if (bb && hit(r, bb)) bad += 2; }
-    if (OCC && OCC(S.set, c.pos, pos)) bad += 3; }
+    if (OCC && OCC(S.set, c.pos, pos)) bad += 3;
+    // Schild darf nicht in einer Figur stecken (auch nicht hinter/vor ihr im Körper)
+    const R = rectOf(pos, w, h, ry, s), xs = R.map((q) => q[0]), ys = R.map((q) => q[1]), zs = R.map((q) => q[2]);
+    for (const A of S.actors || []) { const p = actorPos(S, A.who, f, SETS), hh = headOf(A.who, p), top = hh.c[1] + hh.r * 0.8, rr = 0.3;
+      if (Math.min(...xs) < p[0] + rr && Math.max(...xs) > p[0] - rr && Math.min(...zs) < p[2] + rr && Math.max(...zs) > p[2] - rr && Math.min(...ys) < top && Math.max(...ys) > p[1] + 0.1) bad += 5; } }
   return bad; };
 const sampleFrames = (S) => { const a = Math.min(S.b, S.a + INTRO + 1); return [a, (S.a + S.b) >> 1, Math.max(a, S.b - 8)]; };
 const SIGNPOS = new Map();
@@ -342,6 +349,11 @@ export const fxAt = (f, SETS) => {
     } else if (e.type === 'dust') {
       const k = clamp(t / (e.dur ?? 24));
       if (k < 1) for (let i = 0; i < (e.n ?? 8); i++) { const a = i / (e.n ?? 8) * 6.283; parts.push({ pos: [base[0] + Math.cos(a) * (0.2 + k * 0.9), 0.15 + k * 0.5 * rnd(i, 2), base[2] + Math.sin(a) * (0.2 + k * 0.9) * 0.6], s: (0.5 + k * 1.4) * (1 - k) * 1.4 }); }
+    } else if (e.type === 'water') {   // Wasser sprudelt aus dem Boden (Fontäne aus Tropfen)
+      const N = e.n ?? 30, T = 24;
+      if (t <= dur) for (let i = 0; i < N; i++) { const t1 = t - i * T / N; if (t1 < 0) continue; const ph = (t1 % T) / FPS;
+        const a = rnd(i, 4) * 6.283, sp = 0.5 + rnd(i, 5) * 0.7, vy = (e.h ?? 3.2) * (0.75 + 0.25 * rnd(i, 6)), y = vy * ph - 4.9 * ph * ph;
+        if (y > 0) parts.push({ pos: [base[0] + Math.cos(a) * sp * ph, y + 0.05, base[2] + Math.sin(a) * sp * ph * 0.6], s: 1 }); }
     } else if (e.type === 'sparkle') {
       for (let i = 0; i < (e.n ?? 10); i++) { const a = rnd(i, 5) * 6.283, r = 0.4 + rnd(i, 6) * 0.6, s = Math.max(0, Math.sin((t + i * 7) * 0.25)) * clamp(1 - (t - dur) / 15);
         if (s > 0.02) parts.push({ pos: [base[0] + Math.cos(a) * r, 1.1 + rnd(i, 7) * 1.0, base[2] + Math.sin(a) * r * 0.5], rot: [t * 0.1, t * 0.13 + i, 0], s }); }
