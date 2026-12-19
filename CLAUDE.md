@@ -26,16 +26,20 @@ Lies vor der Arbeit: `docs/SCENE_FORMAT.md` (Szenenformat), `docs/kit/RULEBOOK.m
    - Mund: Die Figur, deren Zeile gerade läuft, bewegt den Mund automatisch im Takt der Lautstärke (4 Stufen). Dafür muss sie im Shot als Darsteller stehen (`who` = cast-ID) und ihr Gesicht sichtbar sein. Während der Erzähler spricht, bleiben die Münder zu (außer bei `talk`-Beats).
    - Figuren-Sätze im Szenenplan immer mit Close/Medium auf die sprechende Figur zeigen, die anderen reagieren.
 5. **Aussehen**: Figuren in `cast` gestalten (Outfit, Haare …), passend zu Geschlecht und Alter (`kind: true`, `size` ~0.75 für Kinder). Look fürs ganze Video mit `"style"` oben in `scene.json`: ohne Angabe weiße Köpfe, `"shadow"` = Schatten-Figuren (schwarzer Kopf, weiße Augen, Lider statt Brauen). Design-Blatt: `node tools/castsheet.mjs projects/<slug>` → `castsheet.jpg` (5 Ausdrücke je Figur + Stimme) und dem Nutzer zeigen. Keine dunklen Brillen im Schatten-Look (verdecken die Augen). **Markenzeichen des Kanals:** Jede Figur bekommt `glow` (eigene Leuchtfarbe: leuchtende Augen + farbiger Leuchtrand am Kopf). Sets bunt halten: kräftige Wandfarben, Lichterketten, Neon, Poster, viele kleine Requisiten.
-6. **Szenenplan** `projects/<slug>/scene.json` (Format: `docs/SCENE_FORMAT.md`), Zeiten über `"word": i`:
+6. **Logik-Liste** (vor dem Szenenplan): Aus dem Skript ableiten, was wann zu sehen sein muss, und als `"story"` in `scene.json` ablegen (bei geheime-stadt: `STORY` in `plan.py`):
+   - `enter` (ab welchem Satz eine Figur an einem Ort auftauchen darf), `away` (wann sie nicht da ist), `wear` (Helm, Stirnlampe, Schlafanzug, Lehm … – wird automatisch angezogen), `hold` (Requisiten wie Spitzhacke, Taschenlampe – werden automatisch in die Hand gegeben), `stage` (was im Set schon gebaut ist), `flash` (Vorschau am Anfang, darf alles zeigen).
+   - Orte, die in der Geschichte getrennt sind, auch im Set trennen (feste Wand, Kamera bleibt im Raum: `room` + `boundsFor` im Set). Nichts zeigen, bevor es erzählt wurde (Bauphasen, Figuren erst ab ihrem Auftritt, auch als Statisten).
+   - `python3 tools/logic.py projects/<slug>` prüft jeden Satz gegen die Bilder (auch Stichwörter wie „Stirnlampe“, „Helm“, „Schaufel“ → muss im Bild sein) und schreibt `LOGIK.md` (Tabelle „Erzählt | Ort | Zu sehen“). Muss 0 Fehler melden.
+7. **Szenenplan** `projects/<slug>/scene.json` (Format: `docs/SCENE_FORMAT.md`), Zeiten über `"word": i`:
    - Neue Einstellung spätestens alle 2–3 s (Langform darf etwas ruhiger sein als Shorts, nie über 4 s).
    - Jeder Satzteil bekommt eine Handlung der Figur UND eine Kamerabewegung. Gesichter wechseln alle 0,5–1 s.
    - In mindestens einem Viertel der Shots 3+ Figuren (Reaktionen). Jedes Substantiv bekommt ein Bild (Schild, Requisite, Effekt).
    - Ein Set pro Kapitel-Abschnitt, Wechsel per Reißschwenk. Kamera-Typen und Blickwinkel abwechseln, nie zweimal hintereinander dieselbe Bildgröße.
-7. **Bauen + Prüfen**: `python3 tools/build_project.py projects/<slug>`, dann ein Standbild aus der Mitte jedes Shots: `node tools/render.mjs projects/<slug> projects/<slug>/stills mid 0.5` und Kontaktbogen ansehen. Leere Bilder, abgeschnittene Gesichter, Verdeckungen korrigieren.
+8. **Bauen + Prüfen**: `python3 tools/build_project.py projects/<slug>`, dann ein Standbild aus der Mitte jedes Shots: `node tools/render.mjs projects/<slug> projects/<slug>/stills mid 0.5`, Kontaktbogen mit Satz unter jedem Bild: `python3 tools/contactsheet.py projects/<slug>` und ansehen. Leere Bilder, abgeschnittene Gesichter, Verdeckungen korrigieren.
    - Vorher automatisch prüfen: `node tools/check.mjs projects/<slug>` (dauert Sekunden) meldet abgeschnittene/verdeckte Köpfe, überlappende Figuren und unsichtbare Schilder. Die Kamera sucht schon selbst den besten Winkel, Schilder rücken selbst ins Bild; was übrig bleibt, im Szenenplan ändern (Figuren nicht hinter Hecke/Tonnen, Kinder nach vorn).
-   - **FREIGABE 2: Kontaktbogen vom Nutzer bestätigen lassen.**
-8. **Ton**: Untertitel `python3 tools/captions.py projects/<slug>/work/words.json projects/<slug>/work/captions.ass`; Mischung: `python3 tools/mix.py projects/<slug>` → `work/mix.wav` (Stimme + selbst erzeugte Musik je Set-Stimmung, ~20 dB unter der Stimme mit Ducking + Geräusche aus dem Szenenplan: Reißschwenk, Schilder, dust, kick, exclaim … + Atmo; -14 LUFS). Kostenlos, keine fremden Dateien. Anhören: `--probe 90` mischt nur die ersten 90 s; lauter/leiser: `--musik-db -18`.
-9. **Render-Paket**: `python3 tools/package.py projects/<slug> --name <Titel>` → Ordner `package/` auf den PC kopieren, `RENDER.bat` doppelklicken. Gerendert wird nur auf dem PC des Nutzers, die Cloud macht nur Standbilder.
+   - **FREIGABE 2: Kontaktbogen + LOGIK.md vom Nutzer bestätigen lassen.**
+9. **Ton**: Untertitel `python3 tools/captions.py projects/<slug>/work/words.json projects/<slug>/work/captions.ass`; Mischung: `python3 tools/mix.py projects/<slug>` → `work/mix.wav` (Stimme + selbst erzeugte Musik je Set-Stimmung, ~20 dB unter der Stimme mit Ducking + Geräusche aus dem Szenenplan: Reißschwenk, Schilder, dust, kick, exclaim … + Atmo; -14 LUFS). Kostenlos, keine fremden Dateien. Anhören: `--probe 90` mischt nur die ersten 90 s; lauter/leiser: `--musik-db -18`.
+10. **Render-Paket**: `python3 tools/package.py projects/<slug> --name <Titel>` → Ordner `package/` auf den PC kopieren, `RENDER.bat` doppelklicken. Gerendert wird nur auf dem PC des Nutzers, die Cloud macht nur Standbilder.
 
 ## Regeln
 - Stil übernehmen, nicht kopieren: eigene Figuren, Geschichten und Sets. Keine Figuren, Namen oder Logos fremder Kanäle.
@@ -49,9 +53,9 @@ Lies vor der Arbeit: `docs/SCENE_FORMAT.md` (Szenenformat), `docs/kit/RULEBOOK.m
 ```
 engine/web/        Renderer (main.js), Director (director.js), Sets (sets/*.js), three.js, Texturen (paint.js)
 engine/characters/ Figuren-Renderer (rick.js, rick_ext.js) aus dem Kit
-tools/             voices.py (Stimmenwahl), tts.py (Ton), script_parse.py, timing.py, build_project.py,
+tools/             voices.py (Stimmenwahl), tts.py (Ton), script_parse.py, timing.py, build_project.py, logic.py, check.mjs, contactsheet.py, mix.py,
                    render.mjs (Cloud-Standbilder), captions.py, package.py, pc/ (PC-Render)
-projects/<slug>/   script.txt, scene.json, voices/ (Hörproben, LISTE.md),
+projects/<slug>/   script.txt, scene.json, LOGIK.md, voices/ (Hörproben, LISTE.md),
                    work/ (voice.mp3, segments.json, words.json, mouth.json, captions.ass, mix.wav)
 docs/              SCENE_FORMAT.md, kit/ (Original-Doku des Kits)
 blender/           Blender-Weg aus dem Kit (noch nicht an 16:9 angepasst)

@@ -48,9 +48,9 @@ PLAN = r"""
 33   | U  | loch wide                         | ben@[-11.6/-1.0] grin R=hold/shovel | sign"LOCH = BADEWANNE"@[-10.8/-1.6] ; dust@loch
 34   | U  | ben close push_in                 | ben@[-11.6/-1.0] nervous L=chin
 35   | U  | keller wide pull_back             | ben@keller shock L=up R=up | sign"WOHIN MIT\nDER ERDE?"@[-14.4/-1.4] ; dust@keller
-36   | U  | -8.8/-1.2 wide                    | ben@[-8.8/-1.0] bored R=hold/shovel | sign"1 METER =\n1,5 TONNEN"@[-8.4/-1.2]
-37   | U  | ben medium orbit                  | ben@[-8.8/-1.0] stern R=point | sign"1 M"@[-8.2/-1.2]
-38   | U  | ben close push_in                 | ben@[-8.8/-1.0] grin R=holdUp | sign"10 M!"@[-8.2/-1.2]
+36   | U  | loch wide                         | ben@[-12.8/-1.0] bored R=hold/shovel | sign"1 METER =\n1,5 TONNEN"@[-14.2/-1.2]
+37   | U  | ben medium orbit                  | ben@[-12.8/-1.0] stern R=point | sign"1 M"@[-11.2/-1.6]
+38   | U  | ben close push_in                 | ben@[-12.8/-1.0] grin R=holdUp | sign"10 M!"@[-11.2/-1.6]
 39   | RN | ben medium                        | ben@ben sly R=holdUp/phone
 40   | RN | ben close static                  | ben@ben grin R=holdUp/phone
 41   | RN | murat close push_in               | murat@right sleepy R=holdUp/phone | sign"23:00"@[7.6/-0.6]
@@ -68,7 +68,7 @@ PLAN = r"""
 53   | RN | wagon full                        | murat@[-3.4/-1.2] grin R=holdUp ; ben@[-4.6/-1.0] grin | sign"RUCKSÄCKE"@[-2.4/-1.6]
 53.5 | RN | ben medium orbit                  | ben@[-4.6/-1.0] smugsmile R=holdUp/briefcase ; murat@[-3.4/-1.2] grin | sign"KOFFER MIT\nURLAUBSAUFKLEBER"@[-3.0/-2.2]
 54   | RN | center wide crane                 | ben@[-1.2/0.4] nervous R=hold/briefcase ; murat@[0.2/0.5] nervous | sign"3:00 UHR"@[3.0/-1.6] ; question@[2.0/-1.6]
-55   | RN | ben,murat medium                  | ben@[-1.2/0.4] nervous ; murat@[0.2/0.5] nervous L=chin | question@ben
+55   | RN | ben,murat medium                  | ben@[-1.2/0.4] nervous R=hold/briefcase ; murat@[0.2/0.5] nervous L=chin | question@ben
 56   | RN | murat close push_in               | murat@[0.2/0.5] smugsmile R=thumb ; ben@[-1.2/0.4] nervous
 57   | RN | ben,murat medium static            | murat@[0.2/0.5] smile R=wave ; ben@[-1.2/0.4] smile
 58   | R  | benGarden wide truck              | ben@benGarden grin R=hold/shovel ; murat@kaiserGarden grin R=hold/shovel | dust@[-1.7/-2.8]
@@ -103,9 +103,9 @@ PLAN = r"""
 84   | U  | kino wide static                  | ben@[-1.8/0.2] grin ; murat@[0.2/0.2] grin | sign"FREITAG\n20 UHR"@[1.4/-1.6]
 85   | U  | kino medium orbit                 | ben@[-1.8/0.2] laugh ; murat@[0.2/0.2] laugh L=up R=up | kick
 85.5 | U  | regal close push_in               | | dust@regal ; sign"ZITTER ZITTER"@[-12.6/-1.6] ; kick
-86   | U  | kino full                         | ben@kino grin ; mia@[-2.4/0.6] sly
-87   | U  | mia close push_in                 | mia@[-2.4/0.6] smirk R=holdUp/magnifier ; ben@kino shock
-88   | U  | mia full static                   | mia@[-2.4/0.6] smugsmile L=hip | sign"SCHLAFANZUG"@[-3.2/0.2]
+86   | U  | kino full                         | ben@kino grin ; mia@[-2.4/0.6] sly R=holdUp/flashlight
+87   | U  | mia close push_in                 | mia@[-2.4/0.6] smirk R=holdUp/flashlight ; ben@kino shock
+88   | U  | mia full static                   | mia@[-2.4/0.6] smugsmile L=hip R=holdUp/flashlight | sign"SCHLAFANZUG"@[-3.2/0.2]
 89   | U  | mia close orbit                   | mia@[-2.4/0.6] sly L=hip ; ben@kino nervous
 90   | U  | mia medium push_in                | mia@[-2.4/0.6] smugsmile R=holdUp/coin | sign"10 EURO\nPRO WOCHE"@[-3.4/0.2]
 91   | U  | ben close                         | ben@kino nervous L=chin ; mia@[-2.4/0.6] smugsmile
@@ -134,37 +134,37 @@ PLAN = r"""
 110  | RN | kaiser close static               | kaiser@kaiserDoor shock | sign"KRATZ"@[2.8/-2.0]
 111  | RN | kaiser medium                     | kaiser@kaiserDoor nervous | sign"SCHAB"@[0.2/-2.0]
 112  | RN | kaiser close push_in              | kaiser@kaiserDoor shock L=up | sign"PUMP"@[2.8/-2.0]
-113  | S  | shop full                         | kaiser@[-6.0/-3.6] stern R=hold/magnifier | sign"STETHOSKOP"@[-4.6/-3.6]
-114  | S  | kaiser close push_in              | kaiser@[-6.0/-3.6] smugsmile R=holdUp/coin | sign"19,90 EURO"@[-4.8/-3.8]
-115  | RN | kaiserDoor medium truck           | kaiser@[1.0/-2.8] think L=mouth f=left
+113  | S  | shop full                         | kaiser@[-6.0/-3.6] stern R=holdUp/stethoscope | sign"STETHOSKOP"@[-4.6/-3.6]
+114  | S  | kaiser close push_in              | kaiser@[-6.0/-3.6] smugsmile R=holdUp/coin L=holdUp/stethoscope | sign"19,90 EURO"@[-4.8/-3.8]
+115  | UK | -14.0/-2.0 medium truck          | kaiser@[-14.0/-2.0] think R=holdUp/stethoscope | sign"KELLER\nHERR KAISER"@[-15.0/-1.4]
 116  | U  | tunnel medium orbit               | murat@tunnel laugh L=up R=wave | sign"LA LA LAAA"@[-8.2/-1.4]
 117  | U  | murat close push_in               | murat@tunnel laugh L=up R=up | sign"FALSCH"@[-8.2/-1.4]
 118  | U  | murat full static                 | murat@tunnel beam L=up R=up | sign"LAUT!"@[-8.2/-1.4] ; kick
-119  | RN | kaiser close push_in              | kaiser@kaiserDoor angry R=point | exclaim@kaiser
-120  | RN | kaiser medium crane               | kaiser@kaiserDoor shock L=up R=up
-121  | R  | kaiserDoor full                   | kaiser@kaiserDoor stern | sign"RISS"@[2.4/-2.4]
-122  | R  | kaiser close static               | kaiser@kaiserDoor think
-123  | R  | kaiser medium orbit               | kaiser@kaiserDoor stern R=holdUp/zollstock
-124  | R  | kaiser close push_in              | kaiser@kaiserDoor angry R=holdUp/zollstock | sign"4 MM"@[2.4/-2.2]
+119  | UK | kaiser close push_in              | kaiser@[-14.0/-2.0] angry R=point | exclaim@kaiser
+120  | UK | kaiser medium crane               | kaiser@[-14.0/-2.0] shock L=up R=holdUp/stethoscope
+121  | UK | -14.2/-2.2 full                   | kaiser@[-13.4/-1.6] stern | sign"RISS"@[-15.0/-1.6]
+122  | UK | kaiser close static               | kaiser@[-13.4/-1.6] think
+123  | UK | kaiser medium orbit               | kaiser@[-13.4/-1.6] stern R=holdUp/zollstock
+124  | UK | kaiser close push_in              | kaiser@[-13.4/-1.6] angry R=holdUp/zollstock | sign"4 MM"@[-15.0/-1.6]
 125  | R  | benDoor wide truck                | kaiser@[-3.2/-1.0] stern R=point f=left
 126  | R  | ben,kaiser full                   | ben@benDoor shock ; kaiser@[-3.2/-1.0] stern f=left
 127  | R  | ben close push_in                 | ben@benDoor nervous ; kaiser@[-3.2/-1.0] stern f=left | dust@ben
 128  | R  | ben medium orbit                  | ben@benDoor smile ; kaiser@[-3.2/-1.0] stern f=left | sign"STIRNLAMPE"@[-5.4/-2.0]
 129  | R  | ben close static                  | ben@benDoor smile R=wave ; kaiser@[-3.2/-1.0] stern f=left
 130  | R  | ben medium push_in                | ben@benDoor nervous R=hold/shovel ; kaiser@[-3.2/-1.0] stern f=left
-131  | R  | benDoor wide                      | murat@[-6.4/-1.8] grin ; ben@benDoor nervous ; kaiser@[-3.2/-1.0] stern f=left
-132  | R  | murat medium truck                | murat@[-6.4/-1.8] smile ; ben@benDoor nervous | dust@murat
-133  | R  | murat full                        | murat@[-6.4/-1.8] grin R=holdUp/shovel
-134  | R  | murat close push_in               | murat@[-6.4/-1.8] beam R=wave ; ben@benDoor nervous
-135  | R  | murat,ben medium orbit            | murat@[-6.4/-1.8] smugsmile R=hold/shovel ; ben@benDoor nervous L=chin
+131  | R  | benDoor wide                      | murat@[-6.4/-1.8] grin R=holdUp/pickaxe ; ben@benDoor nervous ; kaiser@[-3.2/-1.0] stern f=left
+132  | R  | murat medium truck                | murat@[-6.4/-1.8] smile R=holdUp/pickaxe ; ben@benDoor nervous | dust@murat
+133  | R  | murat full                        | murat@[-6.4/-1.8] grin R=holdUp/pickaxe | sign"SPITZHACKE"@[-5.2/-2.2]
+134  | R  | murat close push_in               | murat@[-6.4/-1.8] beam R=wave L=holdUp/pickaxe ; ben@benDoor nervous
+135  | R  | murat,ben medium orbit            | murat@[-6.4/-1.8] smugsmile R=holdUp/pickaxe ; ben@benDoor nervous L=chin
 136  | R  | kaiser close static               | kaiser@[-3.2/-1.0] stern f=left
 137  | R  | kaiser medium push_in             | kaiser@[-3.2/-1.0] think f=left ; ben@benDoor nervous
 138  | R  | ben close                         | ben@benDoor nervous R=holdUp/shovel
 139  | R  | kaiser close orbit                | kaiser@[-3.2/-1.0] sly f=left
 140  | R  | kaiser full truck                 | kaiser@[-3.2/-1.0] stern to=kaiserDoor ; ben@benDoor nervous
-141  | R  | ben medium                        | ben@benDoor nervous ; murat@[-6.4/-1.8] nervous
+141  | R  | ben medium                        | ben@benDoor nervous ; murat@[-6.4/-1.8] nervous L=holdUp/pickaxe
 142  | R  | ben close push_in                 | ben@benDoor smile | sign"PUH"@[-5.4/-2.0]
-143  | R  | ben,murat medium static           | ben@benDoor laugh ; murat@[-6.4/-1.8] laugh R=wave
+143  | R  | ben,murat medium static           | ben@benDoor laugh ; murat@[-6.4/-1.8] laugh R=wave L=holdUp/pickaxe
 144  | S  | left wide truck                   | kaiser@left stern to=[-4.4/-3.0]
 145  | S  | shop full                         | kaiser@[-5.0/-3.4] stern | sign"POST"@[-6.0/-3.4]
 146  | S  | kaiser medium push_in             | kaiser@[-5.0/-3.4] smugsmile R=holdUp/envelope
@@ -193,7 +193,7 @@ PLAN = r"""
 169  | U  | wendt close push_in               | wendt@[-13.6/-1.0] bored
 170  | U  | wendt full static                 | wendt@[-12.4/-1.2] think ; mia@[-11.6/-0.8] nervous
 171  | U  | regal close orbit                 | wendt@[-12.4/-1.4] think R=point ; mia@[-11.6/-0.8] nervous
-172  | U  | wendt close push_in               | wendt@[-12.4/-1.4] shock | dust@regal ; sign"LUFTZUG"@[-13.2/-1.6]
+172  | U  | wendt close push_in               | wendt@[-12.4/-1.4] shock | dust@regal ; sign"LUFTZUG"@[-11.2/-1.6]
 173  | U  | wendt close static az-20          | wendt@[-12.4/-1.4] stern R=point ; mia@[-11.6/-0.8] nervous | question@wendt
 174  | U  | mia close push_in                 | mia@[-11.6/-0.8] smile ; wendt@[-12.4/-1.4] stern
 175  | U  | mia medium orbit                  | mia@[-11.6/-0.8] beam L=hip ; wendt@[-12.4/-1.4] stern | sparkle@regal
@@ -214,7 +214,7 @@ PLAN = r"""
 189  | U  | tunnel full                       | ben@[-6.4/-0.6] grin R=holdUp/shovel | sign"MÖGLICHKEIT 2"@[-8.0/-1.2]
 190  | U  | ben close push_in                 | ben@[-6.4/-0.6] wink
 191  | U  | ben,murat medium orbit            | ben@[-6.4/-0.6] sly ; murat@[-5.2/-0.8] bored
-193  | U  | murat close push_in               | murat@[-5.2/-0.8] smugsmile R=thumb ; ben@[-6.4/-0.6] grin
+193  | U  | murat close push_in               | murat@[-5.2/-0.8] smugsmile R=thumb ; ben@[-6.4/-0.6] grin R=holdUp/doener
 195  | U  | murat medium static               | murat@[-5.2/-0.8] grin R=holdUp/phone
 196  | U  | murat full truck                  | murat@[-5.2/-0.8] beam R=holdUp/phone | sign"7 COUSINS"@[-6.8/-1.2]
 197  | U  | tunnel wide crane                 | ben@[-8.2/-0.6] grin ; murat@[-5.2/-0.8] grin | sign"MINIBAGGER\n(VOM ONKEL)"@[-7.0/-1.4] ; dust@[-6.8/-1.4] ; kick
@@ -230,7 +230,7 @@ PLAN = r"""
 206  | U  | murat medium static               | murat@[-6.0/-1.6] laugh R=up | sign"KLING KLING!"@[-4.8/-1.4]
 207  | U  | 12.0/-0.4 full                    | ben@[11.8/-0.4] angry R=holdUp/shovel | sign"TAG 4"@[10.6/-0.8]
 208  | U  | ben medium push_in                | ben@[11.8/-0.4] angry R=holdUp/shovel | sign"UNTER HAUS\nKAISER"@[10.6/-0.8]
-209  | U  | ben close static                  | ben@[11.8/-0.4] shock | dust@[12.6/-1.0] ; kick
+209  | U  | ben close static                  | ben@[11.8/-0.4] shock R=holdUp/shovel | dust@[12.6/-1.0] ; kick
 210  | U  | bunker wide                       | ben@[13.2/-0.2] shock
 211  | U  | bunker full orbit                 | ben@[13.2/-0.2] nervous | sign"EIN ALTER RAUM"@[15.0/-1.2]
 212  | U  | werkbank medium truck             | ben@[13.2/-0.2] shock | sparkle@werkbank
@@ -252,10 +252,10 @@ PLAN = r"""
 228  | R  | ben close push_in                 | ben@benDoor shock | exclaim@ben
 229  | R  | wendt full orbit                  | wendt@[-3.2/-1.0] stern f=left ; ben@benDoor nervous
 230  | R  | wendt medium static               | wendt@[-3.2/-1.0] smugsmile R=hold/clipboard f=left | sign"RADAR"@[-2.0/-1.4]
-231  | R  | benGarden full truck              | wendt@[-1.4/-1.4] stern L=hold R=hold to=[-0.2/-1.4]
-232  | R  | wendt close push_in               | wendt@[-1.0/-0.6] think L=hold R=hold | sign"PIEP"@[0.8/-1.8]
-233  | R  | wendt medium static               | wendt@[-1.0/-0.6] nervous L=hold R=hold | sign"PIEP! PIEP!"@[0.8/-1.8]
-234  | R  | wendt close orbit                 | wendt@[-1.0/-0.6] think
+231  | R  | benGarden full truck              | wendt@[-1.4/-1.4] stern R=hold/radar to=[-0.2/-1.4]
+232  | R  | wendt close push_in               | wendt@[-1.0/-0.6] think R=hold/radar | sign"PIEP"@[0.8/-1.8]
+233  | R  | wendt medium static               | wendt@[-1.0/-0.6] nervous R=hold/radar | sign"PIEP! PIEP!"@[0.8/-1.8]
+234  | R  | wendt close orbit                 | wendt@[-1.0/-0.6] think R=hold/radar
 235  | R  | wendt medium push_in              | wendt@[-1.0/-0.6] shock L=up R=up | sign"PFIIIIIEP!"@[0.8/-1.8] ; kick
 236  | R  | wendt close static                | wendt@[-1.0/-0.6] think R=holdUp/phone | sign"KEIN KELLER"@[1.0/-1.8]
 237  | R  | wendt medium push_in              | wendt@[-1.0/-0.6] shock R=holdUp/phone | sign"HOHLRAUM!"@[1.0/-1.8]
@@ -264,7 +264,7 @@ PLAN = r"""
 240  | R  | wendt close push_in               | wendt@[-1.0/-0.6] shock
 241  | R  | ben close static                  | ben@[-2.4/-0.6] smile R=wave
 242  | R  | kaiser medium orbit               | kaiser@[2.2/-0.6] smugsmile R=hold/zollstock
-243  | R  | mia medium truck                  | mia@[-4.6/-0.2] beam R=holdUp/bill ; murat@[-5.4/-2.2] grin | sign"TICKETS\n1 EURO"@[-3.6/-1.8]
+243  | R  | mia medium truck                  | mia@[-4.6/-0.2] beam R=holdUp/ticket ; murat@[-5.4/-2.2] grin | sign"TICKETS\n1 EURO"@[-3.6/-1.8]
 244  | R  | wendt close push_in               | wendt@[-1.0/-0.6] angry R=point
 245  | R  | wendt medium static               | wendt@[-1.0/-0.6] angry L=up R=up
 246  | R  | wendt close orbit                 | wendt@[-1.0/-0.6] shock L=up R=up
@@ -273,15 +273,15 @@ PLAN = r"""
 248  | R  | wendt close static                | wendt@[-1.0/-0.6] sleepy
 249  | R  | wendt close push_in az20          | wendt@[-1.0/-0.6] stern R=point
 250  | R  | wendt,ben medium                  | wendt@[-1.0/-0.6] sly ; ben@[-2.0/-0.8] shock
-251  | R  | ben close push_in                 | ben@[-2.0/-0.8] grin R=holdUp
+251  | R  | ben close push_in                 | ben@[-2.0/-0.8] grin R=holdUp/helmet
 252  | R  | ben,wendt medium orbit            | ben@[-2.0/-0.8] wink R=point ; wendt@[-1.0/-0.6] stern
 253  | U  | treppe wide                       | ben@[-14.0/-0.6] grin R=point ; wendt@[-14.4/0.6] stern
 254  | U  | kino full truck                   | ben@[-2.0/0.2] grin R=point ; wendt@[-0.6/0.4] shock
 255  | U  | bowling full orbit                | ben@[8.6/0.4] grin R=point ; wendt@[9.8/0.6] shock
-256  | U  | lore wide crane                   | kaiser@[-7.0/-1.2] grin R=wave ; wendt@[-5.8/-1.4] shock | sign"NÄCHSTER HALT:\nIMBISS"@[-6.4/-2.2]
+256  | U  | lore wide crane                   | kaiser@[-7.6/-2.4] grin R=wave ; wendt@[-6.35/-3.45] shock | sign"NÄCHSTER HALT:\nIMBISS"@[-6.4/-2.2]
 257  | R  | benDoor full                      | wendt@[-3.6/-1.4] neutral | sign"2 STUNDEN SPÄTER"@[-2.0/-1.6]
-258  | R  | wendt medium push_in              | wendt@[-3.6/-1.4] smile R=holdUp | sign"DÖNER"@[-2.4/-1.6]
-259  | R  | wendt close static                | wendt@[-3.6/-1.4] smile | sparkle@wendt
+258  | R  | wendt medium push_in              | wendt@[-3.6/-1.4] smile R=holdUp/doener | sign"DÖNER"@[-2.4/-1.6]
+259  | R  | wendt close static                | wendt@[-3.6/-1.4] smile R=holdUp/doener | sparkle@wendt
 260  | R  | wendt medium orbit                | wendt@[-3.6/-1.4] beam ; ben@[-2.0/-0.8] shock | sign"ZUM ERSTEN MAL\nSEIT 1998"@[-2.0/-1.8]
 261  | R  | wendt close push_in               | wendt@[-3.6/-1.4] grin R=point | sign"STAHLBALKEN"@[-2.2/-1.8]
 262  | R  | wendt medium static               | wendt@[-3.6/-1.4] grin R=holdUp/clipboard | sign"NOTAUSGÄNGE"@[-2.2/-1.8]
@@ -299,12 +299,12 @@ PLAN = r"""
 """
 
 SETS = {"R": ("reihenhaus", "day"), "RG": ("reihenhaus", "golden"), "RN": ("reihenhaus", "night"),
-        "U": ("untergrund", "interior"), "S": ("street", "day"), "O": ("office", "interior")}
+        "U": ("untergrund", "interior"), "UK": ("untergrund", "interior"), "S": ("street", "day"), "O": ("office", "interior")}
 ANCH = {
  "reihenhaus": {"center": [0, -0.4], "ben": [-2.2, -1.8], "benDoor": [-4.3, -2.0], "benGarden": [-2.2, -2.2], "kaiser": [2.0, -1.4], "kaiserDoor": [1.4, -2.6],
                 "kaiserGarden": [3.4, -2.2], "hedge": [0.9, -0.1], "tonne": [-3.0, -0.3], "wagon": [-4.0, -2.0], "gully": [-3, 1.4], "street": [0, 2.6],
                 "left": [-6.5, -0.4], "right": [6.5, -0.4], "front": [0, 3.4]},
- "untergrund": {"keller": [-13, -0.6], "regal": [-12.6, -2.6], "loch": [-10.8, -2.4], "treppe": [-15.4, 0.2], "tunnel": [-7, -0.8], "pumpe": [-5.6, -1.6],
+ "untergrund": {"keller": [-13, -0.6], "regal": [-11.8, -2.6], "loch": [-11.2, -2.4], "treppe": [-15.4, 0.2], "tunnel": [-7, -0.8], "pumpe": [-5.6, -1.6],
                 "dynamo": [-7.8, -0.2], "kino": [-1, -0.2], "leinwand": [-1, -2.8], "imbiss": [5, -1.2], "theke": [5, -1.5], "lore": [-6.35, -2.2],
                 "bowling": [9.0, 0.0], "bunker": [16.2, -0.4], "werkbank": [16.8, -2.4], "bahn": [14.6, -0.2], "center": [-1, 0.6], "left": [-4, 0.6],
                 "right": [4, 0.6], "front": [0, 2.6]},
@@ -313,11 +313,36 @@ ANCH = {
 }
 
 # Statisten je Abschnitt: (von, bis, set, {figur: [x, z]}) – kommen in Bildgrößen establish/wide/full/medium dazu, wenn frei
-CREW = [(0, 18, "reihenhaus", ["mia", "kaiser", "ben"]), (41, 71, "reihenhaus", ["ben", "murat", "kaiser"]),
-        (46, 51, "untergrund", ["ben", "murat"]), (72, 103, "untergrund", ["ben", "murat", "mia"]),
-        (124, 160, "reihenhaus", ["ben", "murat", "kaiser"]), (161, 179, "untergrund", ["murat", "mia", "wendt"]),
-        (180, 184, "reihenhaus", ["ben", "kaiser"]), (185, 226, "untergrund", ["ben", "murat", "mia"]),
+CREW = [(0, 18, "reihenhaus", ["mia", "kaiser", "ben"]), (41, 57, "reihenhaus", ["ben", "murat"]), (58, 71, "reihenhaus", ["ben", "murat", "kaiser"]),
+        (46, 51, "untergrund", ["ben", "murat"]), (72, 85, "untergrund", ["ben", "murat"]), (86, 103, "untergrund", ["ben", "murat", "mia"]),
+        (125, 130, "reihenhaus", ["ben", "kaiser"]), (131, 140, "reihenhaus", ["ben", "murat", "kaiser"]), (141, 143, "reihenhaus", ["ben", "murat"]),
+        (151, 160, "reihenhaus", ["ben", "murat"]), (161, 179, "untergrund", ["murat", "mia", "wendt"]),
+        (180, 184, "reihenhaus", ["ben"]), (185, 206, "untergrund", ["ben", "murat", "mia"]), (224, 226, "untergrund", ["ben", "murat"]),
         (227, 272, "reihenhaus", ["ben", "kaiser", "mia", "murat", "wendt"])]
+
+# ---- Logik der Geschichte: was erzählt wird, muss so zu sehen sein (prüft tools/logic.py) ----
+#  enter: ab welchem Satzstück eine Figur in einem Set auftauchen darf ("*" = überall)
+#  away:  Figur darf in diesem Bereich nicht zu sehen sein
+#  wear:  Kleidung/Zustand in einem Bereich (wird automatisch angezogen)
+#  hold:  Requisite, die die Figur in dem Bereich zeigen muss (in jedem Shot, in dem sie zu sehen ist)
+#  stage: Bauphase des Untergrunds je Satzstück (bis einschließlich)
+STORY = {
+ "flash": [[0, 1]],   # Vorschau am Anfang ("Unter deinem Reihenhaus liegt eine ganze Stadt") darf alles zeigen
+ "enter": {"murat": {"*": 41}, "wendt": {"*": 147}, "mia": {"untergrund": 86}, "kaiser": {"untergrund": 214}},
+ "away": [["kaiser", 141, 143, "Herr Kaiser ist gegangen"], ["kaiser", 52, 57, "nachts um drei: eine Nachbarin, nicht Kaiser"],
+          ["murat", 125, 130, "Murat taucht erst bei 'Hinter dir im Flur' auf"], ["mia", 207, 223, "Ben findet Kaiser allein"], ["murat", 207, 223, "Ben findet Kaiser allein"]],
+ "wear": [["ben", 125, 143, {"mud": True, "headlamp": True}, "voller Lehm, Stirnlampe"],
+          ["murat", 131, 143, {"mud": True}, "auch voller Lehm"],
+          ["mia", 86, 92, {"outfit": "pajama"}, "im Schlafanzug"],
+          ["kaiser", 214, 226, {"hat": "hardhat"}, "mit Helm"],
+          ["wendt", 253, 256, {"hat": "hardhat"}, "Helm aufsetzen"]],
+ "hold": [["murat", 131, 143, "pickaxe", "Spitzhacke über der Schulter"], ["mia", 86, 88, "flashlight", "mit Taschenlampe"],
+          ["kaiser", 113, 115, "stethoscope", "Stethoskop"], ["wendt", 231, 233, "radar", "Radar"], ["wendt", 258, 259, "doener", "Döner in der Hand"],
+          ["mia", 243, 243, "ticket", "verkauft ein Ticket"]],
+ "stage": [[18, 7], [30, 0], [51, 1], [71, 2], [78, 3], [81, 3.2], [96, 3.3], [198, 3.5], [200, 4], [202, 5], [209, 6], [1e9, 7]],
+ "stageNames": {"0": "normaler Keller", "1": "Loch hinter dem Regal", "2": "Tunnelanfang", "3": "Tunnel 12 m + leerer Raum", "3.2": "+ Fahrrad-Dynamo, Licht",
+                "3.3": "+ Kino", "3.5": "+ Grundwasser, Pumpe", "4": "+ Imbiss", "5": "+ Bowling", "6": "+ Schienen, Lore", "7": "+ Kaisers Raum offen"},
+}
 OFFS = [(1.5, -1.1), (-1.5, -1.1), (2.1, 0.0), (-2.1, 0.0), (0.0, -1.6)]
 REACT = {"shock": "shock", "nervous": "nervous", "laugh": "laugh", "beam": "grin", "grin": "smile", "angry": "nervous", "stern": "bored", "sly": "smirk"}
 CAST = ["ben", "kaiser", "wendt", "mia", "murat"]
@@ -377,9 +402,18 @@ for n, line in enumerate(l for l in PLAN.strip("\n").split("\n") if l.strip()):
                 for dx, dz in (OFFS if who != "mia" else [(2.0, 0.3), (-2.0, 0.3), (1.4, 0.6), (-1.4, 0.6)]):
                     xz = [round(c0[0] + dx, 2), round(max(-2.4, min(0.8, c0[1] + dz)), 2)]
                     occ = list(pos.values()) + [bt["walkTo"] for A2 in shot["actors"] for bt in A2.get("beats", []) if isinstance(bt.get("walkTo"), list)]
+                    if setname == "untergrund" and (c0[0] < -10) != (xz[0] < -10.6) or setname == "untergrund" and -10.6 <= xz[0] <= -9.3: continue  # nicht durch die Trennwand Keller|Stadt
                     if setname == "reihenhaus" and (-0.7 < xz[0] < 2.5 or -6.0 < xz[0] < -4.3 and xz[1] < -0.5): continue  # Hecke, Tonnen
                     if all(abs(xz[0] - v[0]) > 1.25 for v in occ):
                         shot["actors"].append({"who": who, "at": xz, "expr": REACT.get(lead, "smile"), "face": "left" if dx > 0 else "right"}); pos[who] = xz; break
+    for A in shot["actors"]:   # Requisiten aus der Logik-Liste (auch für Statisten)
+        for who, a0, a1, prop, _ in STORY["hold"]:
+            if A["who"] == who and a0 <= i <= a1 and prop not in (A.get("propL"), A.get("propR")):
+                side = "L" if not A.get("propL") and A.get("L", "hang") in ("hang", "hip") else "R"
+                A[side] = "holdUp"; A["prop" + side] = prop
+    for A in shot["actors"]:   # Kleidung aus der Logik-Liste
+        for who, a0, a1, wear, _ in STORY["wear"]:
+            if A["who"] == who and a0 <= i <= a1: A["wear"] = {**A.get("wear", {}), **wear}
     for e in [x for x in fxs.split(";") if x.strip()]:
         e = e.strip()
         if e == "kick": shot["kicks"] = [{"word": word, "dt": 0.35}]; continue
@@ -393,11 +427,15 @@ for n, line in enumerate(l for l in PLAN.strip("\n").split("\n") if l.strip()):
         typ_, at = e.split("@"); shot["fx"].append({"type": typ_, "at": pt(at), "word": word, "dt": 0.2})
     if not shot["fx"]: del shot["fx"]
     if setname == "untergrund":   # Bauphase passend zur Geschichte
-        shot["stage"] = 7 if i < 19 else next(st for lim, st in [(30, 0), (35, 1), (71, 2), (96, 3), (198, 3.5), (200, 4), (202, 5), (206, 6), (1e9, 7)] if i <= lim)
+        shot["stage"] = next(st for lim, st in STORY["stage"] if i <= lim)
         if 161 <= i <= 179: shot["hideHole"] = True   # Frau Wendt im Keller: Regal steht vor dem Loch
+        tx = [pos[t][0] for t in tgt if t in pos] if isinstance(tgt, list) and isinstance(tgt[0], str) else [tgt[0]] if isinstance(tgt, list) else [ANCH[setname].get(tgt, pos.get(tgt, [0]))[0]]
+        if tx and sum(tx) / len(tx) < -10: shot["room"] = "keller"   # Kamera bleibt im Keller (Trennwand zur Stadt)
+        if setk == "UK": shot.update({"stage": 0, "hideHole": True, "altKeller": True, "crack": i >= 121})   # Keller von Herrn Kaiser
+    if any(a <= i <= b for a, b in STORY["flash"]): shot["preview"] = True
     shots.append(shot); last_frame, last_type, last_set = framing, typ, setname
 
 sp = os.path.join(HERE, "scene.json"); S = json.load(open(sp, encoding="utf-8"))
-S["shots"] = shots; S.pop("duration", None)
+S["shots"] = shots; S["story"] = STORY; S.pop("duration", None)
 json.dump(S, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"{len(shots)} Shots geschrieben")

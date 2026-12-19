@@ -36,3 +36,44 @@ PROPS.zollstock = (g, x, y) => { const seg = [[x, y], [x + 8, y - 46], [x + 40, 
 // Schaufel
 PROPS.shovel = (g, x, y) => { line(g, [[x, y + 120], [x, y - 110]], 11, FC); line(g, [[x, y + 120], [x, y - 110]], 6, "#a8743f"); line(g, [[x - 14, y - 110], [x + 14, y - 110]], 8, FC);
   P(g, [[x - 22, y + 118], [x + 22, y + 118], [x + 20, y + 170], [x, y + 186], [x - 20, y + 170]]); fillLine(g, "#9aa3ad", 4, FC); };
+// ---------- Requisiten und Kleidung für die Logik der Geschichte (Stirnlampe, Lehm, Spitzhacke, Schlafanzug ...) ----------
+// Stirnlampe: Gummiband über die Stirn, Lampe mit Lichtschein (wird ÜBER Mütze/Haare gezeichnet: o.headlamp)
+HATS.headlamp = (g, cx, cy, o) => { const y = cy - 52;
+  line(g, qc([cx - 104, y + 14], [cx, y - 12], [cx + 104, y + 14]), 16, FC); line(g, qc([cx - 104, y + 14], [cx, y - 12], [cx + 104, y + 14]), 9, "#2d2f3a");
+  const gl = g.createRadialGradient(cx, y - 4, 4, cx, y - 4, 70); gl.addColorStop(0, "rgba(255,248,190,0.85)"); gl.addColorStop(1, "rgba(255,248,190,0)"); g.fillStyle = gl; g.fillRect(cx - 70, y - 74, 140, 140);
+  P(g, sup(cx, y - 4, 24, 19, 2.2, 2.2)); fillLine(g, "#f2c230", 4.5, FC); ell(g, cx, y - 3, 12, 11, "#fff8c8", 3.5); };
+// Lehm-Flecken auf der Kleidung (o.mud)
+const MUD = (g, b) => { g.fillStyle = "rgba(118,82,48,0.78)";
+  for (const [dx, dy, rx, ry] of [[-30, 40, 22, 14], [26, 90, 26, 16], [-12, 150, 30, 18], [34, 180, 16, 11], [-40, 110, 12, 9], [8, 20, 10, 8]]) {
+    g.beginPath(); g.ellipse(b.cx + dx, b.y0 + dy * b.h / 225, rx, ry, dx * 0.02, 0, 7); g.fill(); } };
+// Schlafanzug: hellblau mit Sternen und Knopfleiste
+OUTFIT.pajama = (g, b, o) => { const c = o.pjCol ?? "#9cc8f0"; g.fillStyle = c; g.fillRect(b.x0 - 20, b.y0 - 20, b.w + 40, b.h + 40);
+  for (let i = 0; i < 9; i++) { const x = b.x0 + 10 + ((i * 37) % (b.w - 10)), y = b.y0 + 18 + ((i * 53) % (b.h - 20)); g.fillStyle = "#fff6c8"; g.beginPath();
+    for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5 - Math.PI / 2, r = k % 2 ? 4 : 10; g.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)); } g.fill(); }
+  line(g, [[b.cx, b.y0], [b.cx, b.y1]], 3, mulc(c, 0.7)); for (const k of [0.25, 0.5, 0.75]) ell(g, b.cx + 8, b.y0 + b.h * k, 5, 5, "#ffffff", 2);
+  for (const s of [-1, 1]) { P(g, [[b.cx, b.y0 + 4], [b.cx + s * 42, b.y0 - 6], [b.cx + s * 32, b.y0 + 30]]); fillLine(g, mulc(c, 1.12), 3); } };
+// Spitzhacke (über der Schulter: R=holdUp/pickaxe)
+PROPS.pickaxe = (g, x, y) => { line(g, [[x, y + 60], [x, y - 150]], 12, FC); line(g, [[x, y + 60], [x, y - 150]], 7, "#a8743f");
+  const hd = [...qc([x - 82, y - 128], [x, y - 176], [x + 82, y - 128]), [x + 78, y - 120], ...qc([x + 72, y - 132], [x, y - 156], [x - 72, y - 132]), [x - 78, y - 120]];
+  P(g, hd); fillLine(g, "#9aa3ad", 4.5, FC); };
+// Taschenlampe mit Lichtkegel
+PROPS.flashlight = (g, x, y) => { const gl = g.createLinearGradient(x, y, x + 160, y - 40); gl.addColorStop(0, "rgba(255,246,190,0.75)"); gl.addColorStop(1, "rgba(255,246,190,0)");
+  g.fillStyle = gl; g.beginPath(); g.moveTo(x + 22, y - 12); g.lineTo(x + 180, y - 80); g.lineTo(x + 190, y + 20); g.closePath(); g.fill();
+  P(g, [[x - 26, y - 8], [x + 14, y - 12], [x + 24, y - 20], [x + 26, y + 10], [x + 14, y + 4], [x - 26, y + 8]]); fillLine(g, "#3d6fb8", 4, FC); ell(g, x + 25, y - 5, 4, 13, "#fff8c8", 3); };
+// Stethoskop
+PROPS.stethoscope = (g, x, y) => { line(g, qc([x - 18, y - 70], [x - 40, y - 10], [x, y + 10]), 6, "#3a3f4a"); line(g, qc([x + 18, y - 70], [x + 40, y - 10], [x, y + 10]), 6, "#3a3f4a");
+  line(g, qc([x, y + 10], [x + 6, y + 40], [x + 30, y + 50]), 6, "#3a3f4a"); ell(g, x + 36, y + 52, 15, 15, "#b6bec7", 4); ell(g, x + 36, y + 52, 7, 7, "#dfe5ea", 2); };
+// Bodenradar (Gerät mit Bildschirm und Griff)
+PROPS.radar = (g, x, y) => { line(g, [[x, y], [x + 30, y + 150]], 11, FC); line(g, [[x, y], [x + 30, y + 150]], 6, "#2d2f3a");
+  P(g, [[x - 10, y + 140], [x + 80, y + 140], [x + 84, y + 196], [x - 14, y + 196]]); fillLine(g, "#f2c230", 4, FC);
+  P(g, [[x - 22, y - 20], [x + 26, y - 20], [x + 26, y + 16], [x - 22, y + 16]]); fillLine(g, "#22232b", 3.5, FC); P(g, [[x - 16, y - 14], [x + 20, y - 14], [x + 20, y + 10], [x - 16, y + 10]]); fillLine(g, "#4dff88", 0);
+  for (const wx of [0, 70]) ell(g, x + wx, y + 200, 12, 12, "#22232b", 3); };
+// Döner im Fladenbrot
+PROPS.doener = (g, x, y) => { P(g, [[x - 26, y + 30], [x - 34, y - 30], [x + 34, y - 30], [x + 26, y + 30]]); fillLine(g, "#e8c17a", 4, FC);
+  for (const [dx, c] of [[-16, "#4f9a4a"], [0, "#9a5a2e"], [14, "#e2453c"]]) ell(g, x + dx, y - 30, 11, 9, c, 2.5); line(g, [[x - 30, y], [x + 30, y]], 2.5, "#c99a50"); };
+// Eintrittskarte
+PROPS.ticket = (g, x, y) => { P(g, [[x - 30, y - 18], [x + 30, y - 18], [x + 30, y + 18], [x - 30, y + 18]]); fillLine(g, "#ffd23a", 4, FC);
+  line(g, [[x + 12, y - 16], [x + 12, y + 16]], 2.5, "#8e1f4a"); g.fillStyle = "#8e1f4a"; g.font = "bold 15px sans-serif"; g.fillText("KINO", x - 25, y + 6); };
+// Bauhelm in der Hand
+PROPS.helmet = (g, x, y) => { const d = [[x - 46, y], ...qc([x - 46, y], [x - 46, y - 58], [x, y - 58]), ...qc([x, y - 58], [x + 46, y - 58], [x + 46, y])];
+  P(g, d); fillLine(g, "#f5c02e", 4.5, FC); P(g, [[x - 58, y], [x + 58, y], [x + 54, y + 10], [x - 54, y + 10]]); fillLine(g, "#e0ab1c", 4, FC); };

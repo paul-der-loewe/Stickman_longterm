@@ -57,7 +57,10 @@ Gezeichnet mit `engine/characters/rick.js`. Felder:
 - `at`: Ankername des Sets oder `[x, z]`. Fehlt `at`, bleibt die Figur, wo sie im vorigen Shot (gleiches Set) stand.
 - `expr`: `neutral`, `grin`, `beam`, `smile`, `smugsmile`, `smirk`, `sly`, `bored`, `sleepy`, `stern`, `angry`, `shock`, `nervous`, `think`, `laugh`, `wink`
 - Arme `L`/`R`: `hang`, `hip`, `wave`, `up`, `point`, `hold`, `holdUp`, `staff`, `chin`, `mouth`, `cross`, `thumb`
-- Requisiten `propL`/`propR`: `pipe`, `clipboard`, `flask`, `pitchfork`, `wrench`, `briefcase`, `scroll`, `phone`, `book`, `magnifier`, `coffee`, `coin`, `envelope`, `bill`, `cash`, `cigar`, `zollstock`, `shovel`
+- Requisiten `propL`/`propR`: `pipe`, `clipboard`, `flask`, `pitchfork`, `wrench`, `briefcase`, `scroll`, `phone`, `book`, `magnifier`, `coffee`, `coin`, `envelope`, `bill`, `cash`, `cigar`, `zollstock`, `shovel`, `pickaxe`, `flashlight`, `stethoscope`, `radar`, `doener`, `ticket`, `helmet`
+- `wear` (nur in diesem Shot): überschreibt das Aussehen aus `cast`, z. B. `{"hat": "hardhat"}`, `{"headlamp": true}` (Stirnlampe über Mütze/Haaren), `{"mud": true}` (Lehmflecken), `{"outfit": "pajama"}`
+- Shot-Felder für Sets mit Bauphasen (untergrund): `stage` (was schon gebaut ist), `hideHole` (Regal vor dem Gang), `room: "keller"` (Kamera bleibt im Keller), `altKeller` + `crack` (Keller von Herrn Kaiser mit Riss), `preview` (Vorschau-Shot)
+- `story` (oben in scene.json): Logik-Regeln `enter`/`away`/`wear`/`hold`/`stage`/`flash`, geprüft von `tools/logic.py`
 - `face`: `left`/`right` spiegelt die Figur. Beim Gehen automatisch in Laufrichtung.
 - Beats wechseln Ausdruck, Arme (weich überblendet), Requisiten, Blick; `talk` bewegt den Mund von Hand (für eigene Skript-Zeilen nicht nötig: die bewegen den Mund automatisch nach `work/words.json` + `work/mouth.json`); `walkTo` lässt laufen; `hop` springt; `squash` staucht.
 - Automatisch: Blinzeln, Atmen, Kopfneigung, Augenbewegungen.

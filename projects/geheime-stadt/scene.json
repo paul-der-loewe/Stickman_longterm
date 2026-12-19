@@ -153,7 +153,8 @@
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "preview": true
   },
   {
    "id": "s001_1",
@@ -201,7 +202,8 @@
      "dt": 0.2
     }
    ],
-   "stage": 7
+   "stage": 7,
+   "preview": true
   },
   {
    "id": "s002_2",
@@ -1041,7 +1043,8 @@
      "expr": "neutral"
     }
    ],
-   "stage": 0
+   "stage": 0,
+   "room": "keller"
   },
   {
    "id": "s023_20",
@@ -1077,7 +1080,8 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 0
+   "stage": 0,
+   "room": "keller"
   },
   {
    "id": "s024_21",
@@ -1100,7 +1104,8 @@
      "L": "chin"
     }
    ],
-   "stage": 0
+   "stage": 0,
+   "room": "keller"
   },
   {
    "id": "s025_21.5",
@@ -1125,7 +1130,8 @@
      "R": "point"
     }
    ],
-   "stage": 0
+   "stage": 0,
+   "room": "keller"
   },
   {
    "id": "s026_22",
@@ -1166,7 +1172,8 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 0
+   "stage": 0,
+   "room": "keller"
   },
   {
    "id": "s027_23",
@@ -1197,7 +1204,8 @@
      "dt": 0.2
     }
    ],
-   "stage": 0
+   "stage": 0,
+   "room": "keller"
   },
   {
    "id": "s028_24",
@@ -1220,7 +1228,8 @@
      "L": "chin"
     }
    ],
-   "stage": 0
+   "stage": 0,
+   "room": "keller"
   },
   {
    "id": "s029_25",
@@ -1259,7 +1268,8 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 0
+   "stage": 0,
+   "room": "keller"
   },
   {
    "id": "s030_26",
@@ -1280,7 +1290,8 @@
      "R": "point"
     }
    ],
-   "stage": 0
+   "stage": 0,
+   "room": "keller"
   },
   {
    "id": "s031_27",
@@ -1302,7 +1313,8 @@
      "R": "holdUp"
     }
    ],
-   "stage": 0
+   "stage": 0,
+   "room": "keller"
   },
   {
    "id": "s032_28",
@@ -1332,7 +1344,8 @@
      "dt": 0.2
     }
    ],
-   "stage": 0
+   "stage": 0,
+   "room": "keller"
   },
   {
    "id": "s033_29",
@@ -1394,7 +1407,8 @@
      "dt": 0.2
     }
    ],
-   "stage": 0
+   "stage": 0,
+   "room": "keller"
   },
   {
    "id": "s035_31",
@@ -1433,7 +1447,8 @@
      "dt": 0.35
     }
    ],
-   "stage": 1
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s036_32",
@@ -1476,7 +1491,8 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 1
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s037_33",
@@ -1524,7 +1540,8 @@
      "dt": 0.2
     }
    ],
-   "stage": 1
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s038_34",
@@ -1548,7 +1565,8 @@
      "L": "chin"
     }
    ],
-   "stage": 1
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s039_35",
@@ -1592,7 +1610,8 @@
      "dt": 0.2
     }
    ],
-   "stage": 1
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s040_36",
@@ -1601,10 +1620,7 @@
    "light": "interior",
    "cam": {
     "type": "push_in",
-    "target": [
-     -8.8,
-     -1.2
-    ],
+    "target": "loch",
     "framing": "full",
     "az": -24
    },
@@ -1612,7 +1628,7 @@
     {
      "who": "ben",
      "at": [
-      -8.8,
+      -12.8,
       -1.0
      ],
      "expr": "bored",
@@ -1625,7 +1641,7 @@
      "type": "sign",
      "text": "1 METER =\n1,5 TONNEN",
      "at": [
-      -8.4,
+      -14.2,
       -1.2
      ],
      "w": 1.9,
@@ -1637,7 +1653,8 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 2
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s041_37",
@@ -1655,7 +1672,7 @@
     {
      "who": "ben",
      "at": [
-      -8.8,
+      -12.8,
       -1.0
      ],
      "expr": "stern",
@@ -1667,8 +1684,8 @@
      "type": "sign",
      "text": "1 M",
      "at": [
-      -8.2,
-      -1.2
+      -11.2,
+      -1.6
      ],
      "w": 0.9,
      "h": 0.56,
@@ -1679,7 +1696,8 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 2
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s042_38",
@@ -1696,7 +1714,7 @@
     {
      "who": "ben",
      "at": [
-      -8.8,
+      -12.8,
       -1.0
      ],
      "expr": "grin",
@@ -1708,8 +1726,8 @@
      "type": "sign",
      "text": "10 M!",
      "at": [
-      -8.2,
-      -1.2
+      -11.2,
+      -1.6
      ],
      "w": 1.1,
      "h": 0.56,
@@ -1720,7 +1738,8 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 2
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s043_39",
@@ -1788,15 +1807,6 @@
      "at": [
       8.0,
       -1.5
-     ],
-     "expr": "smile",
-     "face": "left"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      9.35,
-      -0.95
      ],
      "expr": "smile",
      "face": "left"
@@ -1874,15 +1884,6 @@
      "at": [
       8.0,
       -1.5
-     ],
-     "expr": "smile",
-     "face": "left"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      9.35,
-      -0.95
      ],
      "expr": "smile",
      "face": "left"
@@ -2039,7 +2040,8 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 2
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s051_46.5",
@@ -2080,7 +2082,8 @@
      "dt": 0.2
     }
    ],
-   "stage": 2
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s052_47",
@@ -2111,7 +2114,8 @@
      "expr": "grin"
     }
    ],
-   "stage": 2
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s053_49",
@@ -2139,11 +2143,11 @@
     {
      "who": "ben",
      "at": [
-      -9.7,
+      -12.7,
       -2.0
      ],
      "expr": "shock",
-     "face": "left"
+     "face": "right"
     }
    ],
    "fx": [
@@ -2154,7 +2158,8 @@
      "dt": 0.2
     }
    ],
-   "stage": 2
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s054_50",
@@ -2186,7 +2191,8 @@
      "expr": "shock"
     }
    ],
-   "stage": 2
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s055_51",
@@ -2231,7 +2237,8 @@
      "dt": 0.2
     }
    ],
-   "stage": 2
+   "stage": 1,
+   "room": "keller"
   },
   {
    "id": "s056_52",
@@ -2260,15 +2267,6 @@
      ],
      "expr": "sly",
      "R": "hold"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -4.8,
-      0.45
-     ],
-     "expr": "smirk",
-     "face": "right"
     }
    ]
   },
@@ -2301,15 +2299,6 @@
       -1.0
      ],
      "expr": "grin"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -1.9,
-      -1.1
-     ],
-     "expr": "smile",
-     "face": "left"
     }
    ],
    "fx": [
@@ -2360,15 +2349,6 @@
       -1.2
      ],
      "expr": "grin"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -1.9,
-      -1.1
-     ],
-     "expr": "smile",
-     "face": "left"
     }
    ],
    "fx": [
@@ -2419,15 +2399,6 @@
       0.5
      ],
      "expr": "nervous"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -2.6,
-      0.45
-     ],
-     "expr": "nervous",
-     "face": "right"
     }
    ],
    "fx": [
@@ -2477,7 +2448,9 @@
       -1.2,
       0.4
      ],
-     "expr": "nervous"
+     "expr": "nervous",
+     "R": "hold",
+     "propR": "briefcase"
     },
     {
      "who": "murat",
@@ -2487,15 +2460,6 @@
      ],
      "expr": "nervous",
      "L": "chin"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -2.6,
-      0.45
-     ],
-     "expr": "nervous",
-     "face": "right"
     }
    ],
    "fx": [
@@ -2569,15 +2533,6 @@
       0.4
      ],
      "expr": "smile"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -2.6,
-      0.45
-     ],
-     "expr": "smile",
-     "face": "right"
     }
    ]
   },
@@ -3286,15 +3241,6 @@
      "who": "murat",
      "at": "pumpe",
      "expr": "grin"
-    },
-    {
-     "who": "mia",
-     "at": [
-      -4.3,
-      -0.9
-     ],
-     "expr": "smile",
-     "face": "left"
     }
    ],
    "fx": [
@@ -3578,15 +3524,6 @@
      ],
      "expr": "bored",
      "face": "left"
-    },
-    {
-     "who": "mia",
-     "at": [
-      -8.05,
-      -1.6
-     ],
-     "expr": "bored",
-     "face": "right"
     }
    ],
    "fx": [
@@ -3636,15 +3573,6 @@
      ],
      "expr": "smile",
      "face": "left"
-    },
-    {
-     "who": "mia",
-     "at": [
-      -9.05,
-      -0.45
-     ],
-     "expr": "smile",
-     "face": "right"
     }
    ],
    "fx": [
@@ -3655,7 +3583,7 @@
      "dt": 0.2
     }
    ],
-   "stage": 3
+   "stage": 3.2
   },
   {
    "id": "s087_80",
@@ -3684,15 +3612,6 @@
       -0.4
      ],
      "expr": "laugh"
-    },
-    {
-     "who": "mia",
-     "at": [
-      -5.1,
-      -0.0
-     ],
-     "expr": "laugh",
-     "face": "left"
     }
    ],
    "fx": [
@@ -3712,7 +3631,7 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 3
+   "stage": 3.2
   },
   {
    "id": "s088_81",
@@ -3744,7 +3663,7 @@
      "expr": "grin"
     }
    ],
-   "stage": 3
+   "stage": 3.2
   },
   {
    "id": "s089_82",
@@ -3798,7 +3717,7 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s090_83",
@@ -3846,7 +3765,7 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s091_83.5",
@@ -3895,7 +3814,7 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s092_84",
@@ -3943,7 +3862,7 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s093_85",
@@ -3983,7 +3902,7 @@
      "dt": 0.35
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s094_85.5",
@@ -4026,7 +3945,8 @@
      "dt": 0.35
     }
    ],
-   "stage": 3
+   "stage": 3.3,
+   "room": "keller"
   },
   {
    "id": "s095_86",
@@ -4052,7 +3972,12 @@
       -2.4,
       0.6
      ],
-     "expr": "sly"
+     "expr": "sly",
+     "R": "holdUp",
+     "propR": "flashlight",
+     "wear": {
+      "outfit": "pajama"
+     }
     },
     {
      "who": "murat",
@@ -4064,7 +3989,7 @@
      "face": "left"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s096_87",
@@ -4086,7 +4011,10 @@
      ],
      "expr": "smirk",
      "R": "holdUp",
-     "propR": "magnifier"
+     "propR": "flashlight",
+     "wear": {
+      "outfit": "pajama"
+     }
     },
     {
      "who": "ben",
@@ -4094,7 +4022,7 @@
      "expr": "shock"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s097_88",
@@ -4115,7 +4043,12 @@
       0.6
      ],
      "expr": "smugsmile",
-     "L": "hip"
+     "L": "hip",
+     "R": "holdUp",
+     "propR": "flashlight",
+     "wear": {
+      "outfit": "pajama"
+     }
     },
     {
      "who": "ben",
@@ -4153,7 +4086,7 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s098_89",
@@ -4175,7 +4108,10 @@
       0.6
      ],
      "expr": "sly",
-     "L": "hip"
+     "L": "hip",
+     "wear": {
+      "outfit": "pajama"
+     }
     },
     {
      "who": "ben",
@@ -4183,7 +4119,7 @@
      "expr": "nervous"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s099_90",
@@ -4205,7 +4141,10 @@
      ],
      "expr": "smugsmile",
      "R": "holdUp",
-     "propR": "coin"
+     "propR": "coin",
+     "wear": {
+      "outfit": "pajama"
+     }
     },
     {
      "who": "ben",
@@ -4243,7 +4182,7 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s100_91",
@@ -4268,10 +4207,13 @@
       -2.4,
       0.6
      ],
-     "expr": "smugsmile"
+     "expr": "smugsmile",
+     "wear": {
+      "outfit": "pajama"
+     }
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s101_92",
@@ -4300,7 +4242,10 @@
       -2.4,
       0.6
      ],
-     "expr": "beam"
+     "expr": "beam",
+     "wear": {
+      "outfit": "pajama"
+     }
     },
     {
      "who": "murat",
@@ -4335,7 +4280,7 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s102_92.5",
@@ -4357,7 +4302,10 @@
      ],
      "expr": "beam",
      "R": "holdUp",
-     "propR": "coin"
+     "propR": "coin",
+     "wear": {
+      "outfit": "pajama"
+     }
     },
     {
      "who": "ben",
@@ -4373,7 +4321,7 @@
      "dt": 0.2
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s103_93",
@@ -4434,7 +4382,7 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s104_94",
@@ -4492,7 +4440,7 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s105_95",
@@ -4557,7 +4505,7 @@
      "dt": 0.2
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s106_96",
@@ -4619,7 +4567,7 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s107_96.5",
@@ -4644,7 +4592,7 @@
      "propR": "shovel"
     }
    ],
-   "stage": 3
+   "stage": 3.3
   },
   {
    "id": "s108_97",
@@ -5313,8 +5261,8 @@
       -3.6
      ],
      "expr": "stern",
-     "R": "hold",
-     "propR": "magnifier"
+     "R": "holdUp",
+     "propR": "stethoscope"
     }
    ],
    "fx": [
@@ -5355,7 +5303,9 @@
      ],
      "expr": "smugsmile",
      "R": "holdUp",
-     "propR": "coin"
+     "propR": "coin",
+     "L": "holdUp",
+     "propL": "stethoscope"
     }
    ],
    "fx": [
@@ -5379,25 +5329,50 @@
   {
    "id": "s128_115",
    "word": 623,
-   "set": "reihenhaus",
-   "light": "night",
+   "set": "untergrund",
+   "light": "interior",
    "cam": {
     "type": "truck",
-    "target": "kaiserDoor",
+    "target": [
+     -14.0,
+     -2.0
+    ],
     "framing": "medium"
    },
    "actors": [
     {
      "who": "kaiser",
      "at": [
-      1.0,
-      -2.8
+      -14.0,
+      -2.0
      ],
      "expr": "think",
-     "L": "mouth",
-     "face": "left"
+     "R": "holdUp",
+     "propR": "stethoscope"
     }
-   ]
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "KELLER\nHERR KAISER",
+     "at": [
+      -15.0,
+      -1.4
+     ],
+     "w": 2.06,
+     "h": 0.8,
+     "y": 1.95,
+     "word": 623,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
+    }
+   ],
+   "stage": 0,
+   "room": "keller",
+   "hideHole": true,
+   "altKeller": true,
+   "crack": false
   },
   {
    "id": "s129_116",
@@ -5407,7 +5382,7 @@
    "cam": {
     "type": "orbit",
     "target": "tunnel",
-    "framing": "medium",
+    "framing": "close",
     "az": 20,
     "sweep": 22
    },
@@ -5447,7 +5422,7 @@
    "cam": {
     "type": "push_in",
     "target": "murat",
-    "framing": "close",
+    "framing": "medium",
     "az": 0
    },
    "actors": [
@@ -5526,8 +5501,8 @@
   {
    "id": "s132_119",
    "word": 637,
-   "set": "reihenhaus",
-   "light": "night",
+   "set": "untergrund",
+   "light": "interior",
    "cam": {
     "type": "push_in",
     "target": "kaiser",
@@ -5537,7 +5512,10 @@
    "actors": [
     {
      "who": "kaiser",
-     "at": "kaiserDoor",
+     "at": [
+      -14.0,
+      -2.0
+     ],
      "expr": "angry",
      "R": "point"
     }
@@ -5549,13 +5527,18 @@
      "word": 637,
      "dt": 0.2
     }
-   ]
+   ],
+   "stage": 0,
+   "room": "keller",
+   "hideHole": true,
+   "altKeller": true,
+   "crack": false
   },
   {
    "id": "s133_120",
    "word": 640,
-   "set": "reihenhaus",
-   "light": "night",
+   "set": "untergrund",
+   "light": "interior",
    "cam": {
     "type": "crane",
     "target": "kaiser",
@@ -5566,21 +5549,33 @@
    "actors": [
     {
      "who": "kaiser",
-     "at": "kaiserDoor",
+     "at": [
+      -14.0,
+      -2.0
+     ],
      "expr": "shock",
      "L": "up",
-     "R": "up"
+     "R": "holdUp",
+     "propR": "stethoscope"
     }
-   ]
+   ],
+   "stage": 0,
+   "room": "keller",
+   "hideHole": true,
+   "altKeller": true,
+   "crack": false
   },
   {
    "id": "s134_121",
    "word": 643,
-   "set": "reihenhaus",
-   "light": "day",
+   "set": "untergrund",
+   "light": "interior",
    "cam": {
     "type": "orbit",
-    "target": "kaiserDoor",
+    "target": [
+     -14.2,
+     -2.2
+    ],
     "framing": "full",
     "az": 12,
     "sweep": 22
@@ -5588,7 +5583,10 @@
    "actors": [
     {
      "who": "kaiser",
-     "at": "kaiserDoor",
+     "at": [
+      -13.4,
+      -1.6
+     ],
      "expr": "stern"
     }
    ],
@@ -5597,24 +5595,29 @@
      "type": "sign",
      "text": "RISS",
      "at": [
-      2.4,
-      -2.4
+      -15.0,
+      -1.6
      ],
      "w": 0.94,
      "h": 0.56,
-     "y": 2.35,
+     "y": 1.95,
      "word": 643,
      "dt": 0.25,
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "stage": 0,
+   "room": "keller",
+   "hideHole": true,
+   "altKeller": true,
+   "crack": true
   },
   {
    "id": "s135_122",
    "word": 650,
-   "set": "reihenhaus",
-   "light": "day",
+   "set": "untergrund",
+   "light": "interior",
    "cam": {
     "type": "static",
     "target": "kaiser",
@@ -5624,16 +5627,24 @@
    "actors": [
     {
      "who": "kaiser",
-     "at": "kaiserDoor",
+     "at": [
+      -13.4,
+      -1.6
+     ],
      "expr": "think"
     }
-   ]
+   ],
+   "stage": 0,
+   "room": "keller",
+   "hideHole": true,
+   "altKeller": true,
+   "crack": true
   },
   {
    "id": "s136_123",
    "word": 653,
-   "set": "reihenhaus",
-   "light": "day",
+   "set": "untergrund",
+   "light": "interior",
    "cam": {
     "type": "orbit",
     "target": "kaiser",
@@ -5644,18 +5655,26 @@
    "actors": [
     {
      "who": "kaiser",
-     "at": "kaiserDoor",
+     "at": [
+      -13.4,
+      -1.6
+     ],
      "expr": "stern",
      "R": "holdUp",
      "propR": "zollstock"
     }
-   ]
+   ],
+   "stage": 0,
+   "room": "keller",
+   "hideHole": true,
+   "altKeller": true,
+   "crack": true
   },
   {
    "id": "s137_124",
    "word": 658,
-   "set": "reihenhaus",
-   "light": "day",
+   "set": "untergrund",
+   "light": "interior",
    "cam": {
     "type": "push_in",
     "target": "kaiser",
@@ -5665,7 +5684,10 @@
    "actors": [
     {
      "who": "kaiser",
-     "at": "kaiserDoor",
+     "at": [
+      -13.4,
+      -1.6
+     ],
      "expr": "angry",
      "R": "holdUp",
      "propR": "zollstock"
@@ -5676,18 +5698,23 @@
      "type": "sign",
      "text": "4 MM",
      "at": [
-      2.4,
-      -2.2
+      -15.0,
+      -1.6
      ],
      "w": 0.94,
      "h": 0.56,
-     "y": 2.35,
+     "y": 1.95,
      "word": 658,
      "dt": 0.25,
      "bg": "#ffd23a",
      "fg": "#2a1f3a"
     }
-   ]
+   ],
+   "stage": 0,
+   "room": "keller",
+   "hideHole": true,
+   "altKeller": true,
+   "crack": true
   },
   {
    "id": "s138_125",
@@ -5717,7 +5744,11 @@
       -2.1
      ],
      "expr": "bored",
-     "face": "left"
+     "face": "left",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     }
    ]
   },
@@ -5739,7 +5770,11 @@
     {
      "who": "ben",
      "at": "benDoor",
-     "expr": "shock"
+     "expr": "shock",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     },
     {
      "who": "kaiser",
@@ -5748,15 +5783,6 @@
       -1.0
      ],
      "expr": "stern",
-     "face": "left"
-    },
-    {
-     "who": "murat",
-     "at": [
-      -1.65,
-      -1.5
-     ],
-     "expr": "shock",
      "face": "left"
     }
    ]
@@ -5776,7 +5802,11 @@
     {
      "who": "ben",
      "at": "benDoor",
-     "expr": "nervous"
+     "expr": "nervous",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     },
     {
      "who": "kaiser",
@@ -5813,7 +5843,11 @@
     {
      "who": "ben",
      "at": "benDoor",
-     "expr": "smile"
+     "expr": "smile",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     },
     {
      "who": "kaiser",
@@ -5822,15 +5856,6 @@
       -1.0
      ],
      "expr": "stern",
-     "face": "left"
-    },
-    {
-     "who": "murat",
-     "at": [
-      -1.65,
-      -1.5
-     ],
-     "expr": "smile",
      "face": "left"
     }
    ],
@@ -5868,7 +5893,11 @@
      "who": "ben",
      "at": "benDoor",
      "expr": "smile",
-     "R": "wave"
+     "R": "wave",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     },
     {
      "who": "kaiser",
@@ -5898,7 +5927,11 @@
      "at": "benDoor",
      "expr": "nervous",
      "R": "hold",
-     "propR": "shovel"
+     "propR": "shovel",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     },
     {
      "who": "kaiser",
@@ -5907,15 +5940,6 @@
       -1.0
      ],
      "expr": "stern",
-     "face": "left"
-    },
-    {
-     "who": "murat",
-     "at": [
-      -1.65,
-      -1.5
-     ],
-     "expr": "nervous",
      "face": "left"
     }
    ]
@@ -5939,12 +5963,21 @@
       -6.4,
       -1.8
      ],
-     "expr": "grin"
+     "expr": "grin",
+     "R": "holdUp",
+     "propR": "pickaxe",
+     "wear": {
+      "mud": true
+     }
     },
     {
      "who": "ben",
      "at": "benDoor",
-     "expr": "nervous"
+     "expr": "nervous",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     },
     {
      "who": "kaiser",
@@ -5974,12 +6007,21 @@
       -6.4,
       -1.8
      ],
-     "expr": "smile"
+     "expr": "smile",
+     "R": "holdUp",
+     "propR": "pickaxe",
+     "wear": {
+      "mud": true
+     }
     },
     {
      "who": "ben",
      "at": "benDoor",
-     "expr": "nervous"
+     "expr": "nervous",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     }
    ],
    "fx": [
@@ -6011,7 +6053,10 @@
      ],
      "expr": "grin",
      "R": "holdUp",
-     "propR": "shovel"
+     "propR": "pickaxe",
+     "wear": {
+      "mud": true
+     }
     },
     {
      "who": "ben",
@@ -6020,7 +6065,11 @@
       -2.4
      ],
      "expr": "smile",
-     "face": "right"
+     "face": "right",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     },
     {
      "who": "kaiser",
@@ -6030,6 +6079,23 @@
      ],
      "expr": "smile",
      "face": "right"
+    }
+   ],
+   "fx": [
+    {
+     "type": "sign",
+     "text": "SPITZHACKE",
+     "at": [
+      -5.2,
+      -2.2
+     ],
+     "w": 1.9,
+     "h": 0.56,
+     "y": 2.35,
+     "word": 693,
+     "dt": 0.25,
+     "bg": "#ffd23a",
+     "fg": "#2a1f3a"
     }
    ]
   },
@@ -6052,12 +6118,21 @@
       -1.8
      ],
      "expr": "beam",
-     "R": "wave"
+     "R": "wave",
+     "L": "holdUp",
+     "propL": "pickaxe",
+     "wear": {
+      "mud": true
+     }
     },
     {
      "who": "ben",
      "at": "benDoor",
-     "expr": "nervous"
+     "expr": "nervous",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     }
    ]
   },
@@ -6084,14 +6159,21 @@
       -1.8
      ],
      "expr": "smugsmile",
-     "R": "hold",
-     "propR": "shovel"
+     "R": "holdUp",
+     "propR": "pickaxe",
+     "wear": {
+      "mud": true
+     }
     },
     {
      "who": "ben",
      "at": "benDoor",
      "expr": "nervous",
-     "L": "chin"
+     "L": "chin",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     }
    ]
   },
@@ -6142,7 +6224,11 @@
     {
      "who": "ben",
      "at": "benDoor",
-     "expr": "nervous"
+     "expr": "nervous",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     },
     {
      "who": "murat",
@@ -6151,7 +6237,12 @@
       -1.5
      ],
      "expr": "smile",
-     "face": "left"
+     "face": "left",
+     "L": "holdUp",
+     "propL": "pickaxe",
+     "wear": {
+      "mud": true
+     }
     }
    ]
   },
@@ -6173,7 +6264,11 @@
      "at": "benDoor",
      "expr": "nervous",
      "R": "holdUp",
-     "propR": "shovel"
+     "propR": "shovel",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     }
    ]
   },
@@ -6206,7 +6301,11 @@
       -2.1
      ],
      "expr": "smirk",
-     "face": "left"
+     "face": "left",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     }
    ]
   },
@@ -6240,7 +6339,11 @@
     {
      "who": "ben",
      "at": "benDoor",
-     "expr": "nervous"
+     "expr": "nervous",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     },
     {
      "who": "murat",
@@ -6249,7 +6352,12 @@
       -1.5
      ],
      "expr": "bored",
-     "face": "left"
+     "face": "left",
+     "L": "holdUp",
+     "propL": "pickaxe",
+     "wear": {
+      "mud": true
+     }
     }
    ]
   },
@@ -6268,7 +6376,11 @@
     {
      "who": "ben",
      "at": "benDoor",
-     "expr": "nervous"
+     "expr": "nervous",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     },
     {
      "who": "murat",
@@ -6276,7 +6388,12 @@
       -6.4,
       -1.8
      ],
-     "expr": "nervous"
+     "expr": "nervous",
+     "L": "holdUp",
+     "propL": "pickaxe",
+     "wear": {
+      "mud": true
+     }
     }
    ]
   },
@@ -6295,7 +6412,11 @@
     {
      "who": "ben",
      "at": "benDoor",
-     "expr": "smile"
+     "expr": "smile",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     }
    ],
    "fx": [
@@ -6334,7 +6455,11 @@
     {
      "who": "ben",
      "at": "benDoor",
-     "expr": "laugh"
+     "expr": "laugh",
+     "wear": {
+      "mud": true,
+      "headlamp": true
+     }
     },
     {
      "who": "murat",
@@ -6343,7 +6468,12 @@
       -1.8
      ],
      "expr": "laugh",
-     "R": "wave"
+     "R": "wave",
+     "L": "holdUp",
+     "propL": "pickaxe",
+     "wear": {
+      "mud": true
+     }
     }
    ]
   },
@@ -6622,15 +6752,6 @@
      "at": [
       -2.8,
       -2.4
-     ],
-     "expr": "nervous",
-     "face": "left"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -1.45,
-      -2.2
      ],
      "expr": "nervous",
      "face": "left"
@@ -7056,7 +7177,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s175_162",
@@ -7082,11 +7204,11 @@
     {
      "who": "mia",
      "at": [
-      -9.4,
+      -13.4,
       -1.5
      ],
      "expr": "nervous",
-     "face": "left"
+     "face": "right"
     }
    ],
    "fx": [
@@ -7104,7 +7226,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s176_163",
@@ -7137,15 +7260,16 @@
     {
      "who": "wendt",
      "at": [
-      -10.0,
+      -14.2,
       -1.1
      ],
      "expr": "smile",
-     "face": "left"
+     "face": "right"
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s177_164",
@@ -7187,7 +7311,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s178_165",
@@ -7223,7 +7348,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s179_166",
@@ -7258,7 +7384,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s180_167",
@@ -7299,7 +7426,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s181_168",
@@ -7355,7 +7483,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s182_169",
@@ -7379,7 +7508,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s183_170",
@@ -7412,15 +7542,16 @@
     {
      "who": "murat",
      "at": [
-      -9.9,
+      -14.1,
       -1.0
      ],
      "expr": "smile",
-     "face": "left"
+     "face": "right"
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s184_171",
@@ -7454,7 +7585,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s185_172",
@@ -7497,7 +7629,7 @@
      "type": "sign",
      "text": "LUFTZUG",
      "at": [
-      -13.2,
+      -11.2,
       -1.6
      ],
      "w": 1.42,
@@ -7510,7 +7642,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s186_173",
@@ -7551,7 +7684,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s187_174",
@@ -7584,15 +7718,16 @@
     {
      "who": "murat",
      "at": [
-      -9.9,
+      -14.1,
       -1.1
      ],
      "expr": "smile",
-     "face": "left"
+     "face": "right"
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s188_175",
@@ -7634,7 +7769,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s189_176",
@@ -7667,15 +7803,16 @@
     {
      "who": "murat",
      "at": [
-      -9.9,
+      -14.1,
       -1.1
      ],
      "expr": "bored",
-     "face": "left"
+     "face": "right"
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s190_177",
@@ -7707,7 +7844,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s191_178",
@@ -7748,7 +7886,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s192_179",
@@ -7792,7 +7931,8 @@
     }
    ],
    "stage": 3.5,
-   "hideHole": true
+   "hideHole": true,
+   "room": "keller"
   },
   {
    "id": "s193_180",
@@ -7914,15 +8054,6 @@
      "who": "ben",
      "at": "benDoor",
      "expr": "shock"
-    },
-    {
-     "who": "kaiser",
-     "at": [
-      -2.8,
-      -2.4
-     ],
-     "expr": "shock",
-     "face": "left"
     }
    ],
    "fx": [
@@ -8371,7 +8502,9 @@
       -6.4,
       -0.6
      ],
-     "expr": "grin"
+     "expr": "grin",
+     "R": "holdUp",
+     "propR": "doener"
     }
    ],
    "stage": 3.5
@@ -9023,15 +9156,6 @@
      "expr": "angry",
      "R": "holdUp",
      "propR": "shovel"
-    },
-    {
-     "who": "murat",
-     "at": [
-      13.3,
-      -1.5
-     ],
-     "expr": "nervous",
-     "face": "left"
     }
    ],
    "fx": [
@@ -9051,7 +9175,7 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 7
+   "stage": 6
   },
   {
    "id": "s221_208",
@@ -9074,15 +9198,6 @@
      "expr": "angry",
      "R": "holdUp",
      "propR": "shovel"
-    },
-    {
-     "who": "murat",
-     "at": [
-      13.3,
-      -1.5
-     ],
-     "expr": "nervous",
-     "face": "left"
     }
    ],
    "fx": [
@@ -9102,7 +9217,7 @@
      "fg": "#2a1f3a"
     }
    ],
-   "stage": 7
+   "stage": 6
   },
   {
    "id": "s222_209",
@@ -9122,7 +9237,9 @@
       11.8,
       -0.4
      ],
-     "expr": "shock"
+     "expr": "shock",
+     "R": "holdUp",
+     "propR": "shovel"
     }
    ],
    "fx": [
@@ -9142,7 +9259,7 @@
      "dt": 0.35
     }
    ],
-   "stage": 7
+   "stage": 6
   },
   {
    "id": "s223_210",
@@ -9164,15 +9281,6 @@
       -0.2
      ],
      "expr": "shock"
-    },
-    {
-     "who": "murat",
-     "at": [
-      14.7,
-      -1.3
-     ],
-     "expr": "shock",
-     "face": "left"
     }
    ],
    "stage": 7
@@ -9197,15 +9305,6 @@
       -0.2
      ],
      "expr": "nervous"
-    },
-    {
-     "who": "murat",
-     "at": [
-      14.7,
-      -1.3
-     ],
-     "expr": "nervous",
-     "face": "left"
     }
    ],
    "fx": [
@@ -9245,15 +9344,6 @@
       -0.2
      ],
      "expr": "shock"
-    },
-    {
-     "who": "murat",
-     "at": [
-      14.7,
-      -1.3
-     ],
-     "expr": "shock",
-     "face": "left"
     }
    ],
    "fx": [
@@ -9325,15 +9415,6 @@
       0.2
      ],
      "expr": "shock"
-    },
-    {
-     "who": "murat",
-     "at": [
-      14.7,
-      -0.9
-     ],
-     "expr": "shock",
-     "face": "left"
     }
    ],
    "stage": 7
@@ -9354,7 +9435,10 @@
     {
      "who": "kaiser",
      "at": "bunker",
-     "expr": "stern"
+     "expr": "stern",
+     "wear": {
+      "hat": "hardhat"
+     }
     },
     {
      "who": "ben",
@@ -9363,15 +9447,6 @@
       0.2
      ],
      "expr": "shock"
-    },
-    {
-     "who": "murat",
-     "at": [
-      14.9,
-      -1.7
-     ],
-     "expr": "bored",
-     "face": "right"
     }
    ],
    "stage": 7
@@ -9391,7 +9466,10 @@
     {
      "who": "kaiser",
      "at": "bunker",
-     "expr": "stern"
+     "expr": "stern",
+     "wear": {
+      "hat": "hardhat"
+     }
     }
    ],
    "fx": [
@@ -9429,7 +9507,10 @@
     {
      "who": "kaiser",
      "at": "bunker",
-     "expr": "smugsmile"
+     "expr": "smugsmile",
+     "wear": {
+      "hat": "hardhat"
+     }
     },
     {
      "who": "ben",
@@ -9438,15 +9519,6 @@
       0.2
      ],
      "expr": "shock"
-    },
-    {
-     "who": "murat",
-     "at": [
-      14.9,
-      -1.7
-     ],
-     "expr": "smile",
-     "face": "right"
     }
    ],
    "fx": [
@@ -9506,25 +9578,10 @@
     {
      "who": "kaiser",
      "at": "bunker",
-     "expr": "stern"
-    },
-    {
-     "who": "ben",
-     "at": [
-      17.7,
-      -1.5
-     ],
-     "expr": "bored",
-     "face": "left"
-    },
-    {
-     "who": "murat",
-     "at": [
-      19.05,
-      -0.95
-     ],
-     "expr": "bored",
-     "face": "left"
+     "expr": "stern",
+     "wear": {
+      "hat": "hardhat"
+     }
     }
    ],
    "stage": 7
@@ -9544,7 +9601,10 @@
      "who": "kaiser",
      "at": "bunker",
      "expr": "stern",
-     "R": "point"
+     "R": "point",
+     "wear": {
+      "hat": "hardhat"
+     }
     },
     {
      "who": "ben",
@@ -9573,25 +9633,10 @@
      "who": "kaiser",
      "at": "bunker",
      "expr": "angry",
-     "R": "point"
-    },
-    {
-     "who": "ben",
-     "at": [
-      17.7,
-      -1.5
-     ],
-     "expr": "nervous",
-     "face": "left"
-    },
-    {
-     "who": "murat",
-     "at": [
-      19.05,
-      -0.95
-     ],
-     "expr": "nervous",
-     "face": "left"
+     "R": "point",
+     "wear": {
+      "hat": "hardhat"
+     }
     }
    ],
    "stage": 7
@@ -9612,7 +9657,10 @@
      "who": "kaiser",
      "at": "bunker",
      "expr": "stern",
-     "R": "hold"
+     "R": "hold",
+     "wear": {
+      "hat": "hardhat"
+     }
     },
     {
      "who": "ben",
@@ -9662,7 +9710,10 @@
      "who": "kaiser",
      "at": "bunker",
      "expr": "stern",
-     "R": "hold"
+     "R": "hold",
+     "wear": {
+      "hat": "hardhat"
+     }
     },
     {
      "who": "ben",
@@ -9673,15 +9724,6 @@
      "expr": "smile",
      "R": "holdUp",
      "propR": "zollstock"
-    },
-    {
-     "who": "murat",
-     "at": [
-      17.5,
-      -0.2
-     ],
-     "expr": "bored",
-     "face": "left"
     }
    ],
    "stage": 7
@@ -9707,7 +9749,10 @@
      ],
      "expr": "grin",
      "R": "hold",
-     "propR": "zollstock"
+     "propR": "zollstock",
+     "wear": {
+      "hat": "hardhat"
+     }
     },
     {
      "who": "ben",
@@ -9765,7 +9810,10 @@
      ],
      "expr": "think",
      "R": "holdUp",
-     "propR": "zollstock"
+     "propR": "zollstock",
+     "wear": {
+      "hat": "hardhat"
+     }
     }
    ],
    "stage": 7
@@ -9793,7 +9841,10 @@
      ],
      "expr": "beam",
      "R": "hold",
-     "propR": "zollstock"
+     "propR": "zollstock",
+     "wear": {
+      "hat": "hardhat"
+     }
     },
     {
      "who": "ben",
@@ -10002,8 +10053,8 @@
       -1.4
      ],
      "expr": "stern",
-     "L": "hold",
      "R": "hold",
+     "propR": "radar",
      "beats": [
       {
        "word": 1142,
@@ -10055,8 +10106,8 @@
       -0.6
      ],
      "expr": "think",
-     "L": "hold",
-     "R": "hold"
+     "R": "hold",
+     "propR": "radar"
     }
    ],
    "fx": [
@@ -10096,8 +10147,8 @@
       -0.6
      ],
      "expr": "nervous",
-     "L": "hold",
-     "R": "hold"
+     "R": "hold",
+     "propR": "radar"
     },
     {
      "who": "ben",
@@ -10155,7 +10206,9 @@
       -1.0,
       -0.6
      ],
-     "expr": "think"
+     "expr": "think",
+     "R": "hold",
+     "propR": "radar"
     }
    ]
   },
@@ -10541,7 +10594,7 @@
      ],
      "expr": "beam",
      "R": "holdUp",
-     "propR": "bill"
+     "propR": "ticket"
     },
     {
      "who": "murat",
@@ -10873,7 +10926,8 @@
       -0.8
      ],
      "expr": "grin",
-     "R": "holdUp"
+     "R": "holdUp",
+     "propR": "helmet"
     },
     {
      "who": "kaiser",
@@ -10948,10 +11002,14 @@
       -14.4,
       0.6
      ],
-     "expr": "stern"
+     "expr": "stern",
+     "wear": {
+      "hat": "hardhat"
+     }
     }
    ],
-   "stage": 7
+   "stage": 7,
+   "room": "keller"
   },
   {
    "id": "s268_254",
@@ -10979,7 +11037,10 @@
       -0.6,
       0.4
      ],
-     "expr": "shock"
+     "expr": "shock",
+     "wear": {
+      "hat": "hardhat"
+     }
     }
    ],
    "stage": 7
@@ -11012,7 +11073,10 @@
       9.8,
       0.6
      ],
-     "expr": "shock"
+     "expr": "shock",
+     "wear": {
+      "hat": "hardhat"
+     }
     }
    ],
    "stage": 7
@@ -11033,8 +11097,8 @@
     {
      "who": "kaiser",
      "at": [
-      -7.0,
-      -1.2
+      -7.6,
+      -2.4
      ],
      "expr": "grin",
      "R": "wave"
@@ -11042,10 +11106,13 @@
     {
      "who": "wendt",
      "at": [
-      -5.8,
-      -1.4
+      -6.35,
+      -3.45
      ],
-     "expr": "shock"
+     "expr": "shock",
+     "wear": {
+      "hat": "hardhat"
+     }
     }
    ],
    "fx": [
@@ -11143,7 +11210,8 @@
       -1.4
      ],
      "expr": "smile",
-     "R": "holdUp"
+     "R": "holdUp",
+     "propR": "doener"
     },
     {
      "who": "ben",
@@ -11200,7 +11268,9 @@
       -3.6,
       -1.4
      ],
-     "expr": "smile"
+     "expr": "smile",
+     "R": "holdUp",
+     "propR": "doener"
     }
    ],
    "fx": [
@@ -11981,5 +12051,214 @@
   "id": "5KvpaGteYkNayiswuX2h",
   "name": "Helmut - Distinctive and Authentic",
   "owner": "2cf3785cce84abdefb1ef5e0d850a14e8566318dcfc9240163df12ad681955ae"
+ },
+ "story": {
+  "flash": [
+   [
+    0,
+    1
+   ]
+  ],
+  "enter": {
+   "murat": {
+    "*": 41
+   },
+   "wendt": {
+    "*": 147
+   },
+   "mia": {
+    "untergrund": 86
+   },
+   "kaiser": {
+    "untergrund": 214
+   }
+  },
+  "away": [
+   [
+    "kaiser",
+    141,
+    143,
+    "Herr Kaiser ist gegangen"
+   ],
+   [
+    "kaiser",
+    52,
+    57,
+    "nachts um drei: eine Nachbarin, nicht Kaiser"
+   ],
+   [
+    "murat",
+    125,
+    130,
+    "Murat taucht erst bei 'Hinter dir im Flur' auf"
+   ],
+   [
+    "mia",
+    207,
+    223,
+    "Ben findet Kaiser allein"
+   ],
+   [
+    "murat",
+    207,
+    223,
+    "Ben findet Kaiser allein"
+   ]
+  ],
+  "wear": [
+   [
+    "ben",
+    125,
+    143,
+    {
+     "mud": true,
+     "headlamp": true
+    },
+    "voller Lehm, Stirnlampe"
+   ],
+   [
+    "murat",
+    131,
+    143,
+    {
+     "mud": true
+    },
+    "auch voller Lehm"
+   ],
+   [
+    "mia",
+    86,
+    92,
+    {
+     "outfit": "pajama"
+    },
+    "im Schlafanzug"
+   ],
+   [
+    "kaiser",
+    214,
+    226,
+    {
+     "hat": "hardhat"
+    },
+    "mit Helm"
+   ],
+   [
+    "wendt",
+    253,
+    256,
+    {
+     "hat": "hardhat"
+    },
+    "Helm aufsetzen"
+   ]
+  ],
+  "hold": [
+   [
+    "murat",
+    131,
+    143,
+    "pickaxe",
+    "Spitzhacke über der Schulter"
+   ],
+   [
+    "mia",
+    86,
+    88,
+    "flashlight",
+    "mit Taschenlampe"
+   ],
+   [
+    "kaiser",
+    113,
+    115,
+    "stethoscope",
+    "Stethoskop"
+   ],
+   [
+    "wendt",
+    231,
+    233,
+    "radar",
+    "Radar"
+   ],
+   [
+    "wendt",
+    258,
+    259,
+    "doener",
+    "Döner in der Hand"
+   ],
+   [
+    "mia",
+    243,
+    243,
+    "ticket",
+    "verkauft ein Ticket"
+   ]
+  ],
+  "stage": [
+   [
+    18,
+    7
+   ],
+   [
+    30,
+    0
+   ],
+   [
+    51,
+    1
+   ],
+   [
+    71,
+    2
+   ],
+   [
+    78,
+    3
+   ],
+   [
+    81,
+    3.2
+   ],
+   [
+    96,
+    3.3
+   ],
+   [
+    198,
+    3.5
+   ],
+   [
+    200,
+    4
+   ],
+   [
+    202,
+    5
+   ],
+   [
+    209,
+    6
+   ],
+   [
+    1000000000.0,
+    7
+   ]
+  ],
+  "stageNames": {
+   "0": "normaler Keller",
+   "1": "Loch hinter dem Regal",
+   "2": "Tunnelanfang",
+   "3": "Tunnel 12 m + leerer Raum",
+   "3.2": "+ Fahrrad-Dynamo, Licht",
+   "3.3": "+ Kino",
+   "3.5": "+ Grundwasser, Pumpe",
+   "4": "+ Imbiss",
+   "5": "+ Bowling",
+   "6": "+ Schienen, Lore",
+   "7": "+ Kaisers Raum offen"
+  }
  }
 }

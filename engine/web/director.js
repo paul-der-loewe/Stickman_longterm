@@ -117,8 +117,8 @@ const actorState = (S, A, f, SETS) => {
   if (ht >= 1 && ht < 1.6) opts.squash = q(0.1 * Math.sin((ht - 1) / 0.6 * Math.PI), 2);
   return { pos: [pos[0], y, pos[2]], opts, flip };
 };
-const drawFor = (who, opts) => (g) => {
-  const c = CAST[who] || {}; const k = 1.15 * (c.size || 1);
+const drawFor = (who, opts, wear) => (g) => {
+  const c = wear ? { ...(CAST[who] || {}), ...wear } : (CAST[who] || {}); const k = 1.15 * (c.size || 1);   // wear: Kleidung nur in diesem Shot (Helm, Stirnlampe, Lehm ...)
   g.save(); g.translate(300, 975); g.scale(k, k); rick(g, c, opts); g.restore();
 };
 export const actorsAt = (f, SETS) => {
@@ -126,7 +126,7 @@ export const actorsAt = (f, SETS) => {
   for (const A of S.actors || []) {
     if (A.from != null && f < A.from) continue; if (A.until != null && f > A.until) continue;
     const st = actorState(S, A, f, SETS);
-    out.push({ who: A.who, key: A.who + JSON.stringify(st.opts), draw: drawFor(A.who, st.opts), x: st.pos[0], y: st.pos[1], z: st.pos[2], flip: st.flip, ground: 0, s: A.s || 1 });
+    out.push({ who: A.who, key: A.who + JSON.stringify(st.opts) + (A.wear ? JSON.stringify(A.wear) : ''), draw: drawFor(A.who, st.opts, A.wear), x: st.pos[0], y: st.pos[1], z: st.pos[2], flip: st.flip, ground: 0, s: A.s || 1 });
   }
   return out;
 };
@@ -238,7 +238,7 @@ const rawCam = (S, f, SETS) => {
   return comp(S, C, u, f, SETS);
 };
 const clampToSet = (S, p, SETS) => {
-  const B = SETS?.[S.set]?.bounds; if (!B) return p; const ox = setOrigin(S.set);
+  const B = SETS?.[S.set]?.boundsFor?.(S) || SETS?.[S.set]?.bounds; if (!B) return p; const ox = setOrigin(S.set);   // boundsFor: Raum des Shots (z. B. Keller ohne Blick in die Stadt)
   return [clamp(p[0], B.x[0] + ox, B.x[1] + ox), clamp(p[1], B.y[0], B.y[1]), clamp(p[2], B.z[0], B.z[1])];
 };
 const noise = (f, s) => Math.sin(f * 0.031 + s) * 0.6 + Math.sin(f * 0.077 + s * 2.1) * 0.3 + Math.sin(f * 0.19 + s * 3.7) * 0.1;
