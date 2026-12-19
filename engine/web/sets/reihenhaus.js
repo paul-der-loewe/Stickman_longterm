@@ -52,10 +52,18 @@ export default function reihenhaus(c) {
   const tulips = [];
   for (const h of HOUSES) {
     ground(W - 1.2, 3.0, M.grass, 1.5, root, h.x + 0.9, 0.03, -2.4);
-    const bed = add(tbox(2.6, 0.18, 0.7, 1), M.dirt, h.x + 1.3, 0.09, -3.2, root);
-    for (let i = 0; i < 7; i++) { const t = new THREE.Group(); t.position.set(h.x + 0.2 + i * 0.36, 0.18, -3.2 + (r() - 0.5) * 0.3); root.add(t);
+    const bw = h.n === '17' ? 2.1 : 2.6;   // bei 17 steht rechts der Geräteschuppen
+    const bed = add(tbox(bw, 0.18, 0.7, 1), M.dirt, h.x + 1.3 - (2.6 - bw) / 2, 0.09, -3.2, root);
+    for (let i = 0; i < (h.n === '17' ? 6 : 7); i++) { const t = new THREE.Group(); t.position.set(h.x + 0.2 + i * 0.36, 0.18, -3.2 + (r() - 0.5) * 0.3); root.add(t);
       add(box(0.025, 0.45, 0.025), M.leaf, 0, 0.22, 0, t); add(new THREE.SphereGeometry(0.07, 8, 6), colorMat(['#e2453c', '#f0bf3a', '#e07a9a', '#f4f2ee'][i % 4]), 0, 0.48, 0, t).scale.set(1, 1.3, 1); tulips.push(t); }
   }
+  // Geräteschuppen von Nr. 17 (rechts neben dem Fenster, vor der Hecke): hier holt Ben die Schaufel
+  { const sg = new THREE.Group(); sg.position.set(-0.4, 0, -3.12); root.add(sg);
+    add(tbox(0.6, 1.45, 0.62, 1), M.wood, 0, 0.73, 0, sg);
+    const rf = add(tbox(0.74, 0.07, 0.78, 1), M.woodDark, 0, 1.52, 0.02, sg); rf.rotation.x = -0.18;
+    add(box(0.42, 1.15, 0.03), M.woodDark, 0, 0.62, 0.32, sg, { cast: false });
+    add(new THREE.SphereGeometry(0.035, 8, 6), M.gold, 0.14, 0.65, 0.35, sg);
+    const tag = sign('GERÄTE', 0.42, 0.14, { bg: '#e7d7b0' }, sg); tag.position.set(0, 1.3, 0.34); }
   // Hecke zwischen 17 und 19 (Herr Kaiser misst sie), Zäune zwischen den anderen
   add(tbox(0.55, 0.7, 3.2, 1), M.leaf2, 0, 0.35, -2.3, root);
   for (let i = 0; i < 9; i++) for (const yy of [0.45, 0.85]) { const b = add(new THREE.SphereGeometry(0.42 - yy * 0.12, 10, 8), (i + (yy > 0.5)) % 2 ? M.leaf2 : M.leaf, (r() - 0.5) * 0.12, yy + r() * 0.08, -3.75 + i * 0.36, root); b.scale.set(0.9, 0.85, 1); }

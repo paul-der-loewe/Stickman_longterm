@@ -195,6 +195,8 @@ const occluded = (S, c, f, SETS) => {
 const AZFIX = new Map();
 let OCC = null; // (setName, from, to) => true, wenn Set-Geometrie die Sichtlinie schneidet (kommt aus main.js)
 export const setOccluder = (fn) => { OCC = fn; };
+let SOLID = null; export const setSignSolid = (fn) => { SOLID = fn; };
+export const originOf = (name) => setOrigin(name);
 // Bewertet einen Kamerawinkel: Verdeckungen, abgeschnittene/überlappende Köpfe, Figuren direkt vor der Linse
 const camScore = (S, C2, SETS) => {
   const ids = targetIds(S); let sc = 0;
@@ -303,6 +305,7 @@ const signBad = (S, SETS, pos, w, h, ry, s) => { let bad = 0;
     if (OCC && OCC(S.set, c.pos, pos)) bad += 3;
     // Schild darf nicht in einer Figur stecken (auch nicht hinter/vor ihr im Körper)
     const R = rectOf(pos, w, h, ry, s), xs = R.map((q) => q[0]), ys = R.map((q) => q[1]), zs = R.map((q) => q[2]);
+    if (SOLID && SOLID(S, xs, ys, zs)) bad += 20;
     for (const A of S.actors || []) { const p = actorPos(S, A.who, f, SETS), hh = headOf(A.who, p), top = hh.c[1] + hh.r * 0.8, rr = 0.3;
       if (Math.min(...xs) < p[0] + rr && Math.max(...xs) > p[0] - rr && Math.min(...zs) < p[2] + rr && Math.max(...zs) > p[2] - rr && Math.min(...ys) < top && Math.max(...ys) > p[1] + 0.1) bad += 5; } }
   return bad; };

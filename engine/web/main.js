@@ -312,7 +312,7 @@ const swapForNd = (on) => {
 };
 
 window.renderFrame = (f) => {
-  D.actorsAt(f, SETS);   // Positionsplan (mit Kollisions-Ausweichen) vorher fertig rechnen, er schaltet Sets kurz um
+  if (!window._warm) { window._warm = 1; window.warmBoxes(); } D.actorsAt(f, SETS);   // Positionsplan (mit Kollisions-Ausweichen) vorher fertig rechnen, er schaltet Sets kurz um
   const S = D.shotAt(f), setName = S.set, SET = SETS[setName];
   for (const k in SETS) SETS[k].group.visible = k === setName;
   if (SET.update) SET.update(f, { light: S.light, shot: S });   // zuerst: Bauphase bestimmt, was die Kamera sieht
@@ -345,7 +345,7 @@ window.renderFrame = (f) => {
 
 // Prüfer: findet abgeschnittene Köpfe/Schilder, überlappende Köpfe und Figuren hinter Requisiten (ohne zu rendern)
 window.checkShots = (from = 0, to = 1e9) => {
-  D.actorsAt(0, SETS);
+  window.warmBoxes(); D.actorsAt(0, SETS);
   const ray = new THREE.Raycaster(), out = [];
   D.SHOTS.forEach((S, i) => {
     if (i < from || i > to) return;
@@ -388,6 +388,7 @@ window.checkShots = (from = 0, to = 1e9) => {
         for (const X of [bb.min.x, bb.max.x]) for (const Y of [bb.min.y, bb.max.y]) for (const Z of [bb.min.z, bb.max.z]) cs.push(new THREE.Vector3(X, Y, Z).project(camera));
         const inside = cs.filter((p) => p.z < 1 && Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1).length;
         if (inside < 8) issues.add((inside ? 'Schild abgeschnitten ' : 'Schild unsichtbar ') + e.text);
+        { const hb = solidBoxes(set.group).find((B) => B.bb.intersectsBox(bb)); if (hb) issues.add('Schild steckt in Gegenstand ' + e.text.replace(/\n/g, ' ') + ' (' + hb.what + ')'); }
       }
     }
     // Kollision: steht eine Figur in einem Gegenstand (Mülltonne, Regal, Wand, Schild)?
@@ -434,14 +435,22 @@ window.checkWalls = () => { const out = [], seen = new Set();
 // Figuren nie in Gegenständen: Startpunkt und Ziel rücken zum nächsten freien Platz (Mülltonne, Regal, Tisch, Wand)
 window.moved = [];
 { const cache = {}, fb = new THREE.Box3(), v0 = new THREE.Vector3(), v1 = new THREE.Vector3();
-  D.setCollider((S, p, size, who) => {
-    const set = SETS[S.set]; if (!set) return p;
+  const boxesFor = (S) => { const set = SETS[S.set]; if (!set) return [];
     const key = S.set + '|' + (S.stage ?? '') + '|' + !!S.altKeller + '|' + !!S.hideHole + '|' + !!S.bagger + '|' + (S.wagon || '');
     let boxes = cache[key];
     if (!boxes) { const vis = {}; for (const k in SETS) { vis[k] = SETS[k].group.visible; SETS[k].group.visible = k === S.set; }
       if (set.update) set.update(S.a, { light: S.light, shot: S }); scene.updateMatrixWorld(true);
       boxes = cache[key] = solidBoxes(set.group).map((B) => B.bb);
       for (const k in SETS) SETS[k].group.visible = vis[k]; }   // Sichtbarkeit wiederherstellen (sonst zeigt das nächste Bild das falsche Set)
+    return boxes; };
+  window.warmBoxes = () => { for (const S of D.SHOTS) boxesFor(S); };
+  // Schilder dürfen nicht in Regal, Tisch oder Wand stecken
+  const sb = new THREE.Box3();
+  D.setSignSolid((S, xs, ys, zs) => { sb.min.set(Math.min(...xs), Math.min(...ys), Math.min(...zs) - 0.05); sb.max.set(Math.max(...xs), Math.max(...ys), Math.max(...zs) + 0.05);
+    return boxesFor(S).some((b) => sb.intersectsBox(b)); });
+  D.setCollider((S, p, size, who) => {
+    const set = SETS[S.set]; if (!set) return p;
+    const boxes = boxesFor(S);
     const hit = (x, z) => { fb.set(v0.set(x - 0.26 * size, p[1] + 0.15, z - 0.16), v1.set(x + 0.26 * size, p[1] + 1.35 * size, z + 0.16)); return boxes.some((b) => fb.intersectsBox(b)); };
     if (!hit(p[0], p[2])) return p;
     for (let r = 0.1; r <= 2.0; r += 0.1) for (let i = 0; i < 24; i++) { const a = Math.PI / 2 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI / 12;   // zuerst nach vorn (zur Kamera)

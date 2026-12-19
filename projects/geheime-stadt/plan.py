@@ -32,7 +32,7 @@ PLAN = r"""
 18   | R  | kaiser medium pull_back az-25     | kaiser@hedge smugsmile R=hold/book ; ben@[-1.0/-0.6] bored
 19   | U  | keller full                       | ben@keller neutral
 20   | U  | keller wide pull_back             | ben@keller bored | sign"9 QM"@[-14.2/-1.2]
-21   | U  | regal medium truck                | ben@[-12.0/-1.4] think L=chin
+21   | U  | keller wide truck az-25           | ben@[-12.6/-0.4] think L=chin
 21.5 | U  | loch full orbit                   | ben@[-11.4/-1.4] neutral R=point
 22   | U  | loch close push_in                | ben@[-11.4/-1.6] think R=point | sign"KLOPF KLOPF"@[-10.6/-2.0]
 23   | U  | ben medium static az20            | ben@[-11.4/-1.6] shock | question@ben
@@ -41,13 +41,13 @@ PLAN = r"""
 26   | U  | ben close push_in                 | ben@keller stern R=point
 27   | U  | ben medium orbit                  | ben@keller grin R=holdUp
 28   | U  | ben close static                  | ben@keller beam L=up R=up | sparkle@ben
-29   | RG | benGarden full                    | ben@benGarden grin R=holdUp/shovel | sparkle@ben
+29   | RG | -0.6/-2.6 full az25              | ben@[-1.3/-2.2] grin R=holdUp/shovel | sparkle@ben
 30   | U  | regal full truck                  | ben@[-12.2/-1.6] angry L=hold R=hold | dust@regal
 31   | U  | loch medium push_in               | ben@[-11.0/-1.4] angry R=holdUp/shovel | dust@loch ; kick
 32   | U  | loch full orbit                   | ben@[-11.0/-1.2] nervous R=hold/shovel | sign"1 STUNDE SPÄTER"@[-12.6/-1.0]
 33   | U  | loch wide                         | ben@[-11.6/-1.0] grin R=hold/shovel | sign"LOCH = BADEWANNE"@[-10.8/-1.6] ; dust@loch
 34   | U  | ben close push_in                 | ben@[-11.6/-1.0] nervous L=chin
-35   | U  | keller wide pull_back             | ben@keller shock L=up R=up | sign"WOHIN MIT\nDER ERDE?"@[-14.4/-1.4] ; dust@keller
+35   | U  | keller wide pull_back             | ben@keller shock L=up R=up | sign"WOHIN MIT\nDER ERDE?"@[-12.4/-2.6] ; dust@keller
 36   | U  | loch wide                         | ben@[-12.8/-1.0] bored R=hold/shovel | sign"1 METER =\n1,5 TONNEN"@[-14.2/-1.2]
 37   | U  | ben medium orbit                  | ben@[-12.8/-1.0] stern R=point | sign"1 M"@[-11.2/-1.6]
 38   | U  | ben close push_in                 | ben@[-12.8/-1.0] grin R=holdUp | sign"10 M!"@[-11.2/-1.6]
@@ -226,7 +226,7 @@ PLAN = r"""
 203  | U  | lore wide                         | murat@[-6.4/-1.4] grin ; emre@[-4.4/-0.4] grin R=hold/wrench | sign"TAG 3"@[-4.8/-1.0]
 204  | U  | murat close push_in               | murat@[-6.4/-1.4] grin R=hold/wrench | sign"SCHIENEN"@[-7.4/-1.6]
 205  | U  | lore full truck                   | murat@[-6.0/-1.6] beam R=wave
-205.5| U  | tunnel wide orbit                 | murat@[-6.0/-1.6] beam ; ben@[-8.2/-0.4] grin | sign"BIS NR. 25"@[-4.8/-1.2]
+205.5| U  | tunnel wide orbit                 | murat@[-6.0/-1.6] beam ; ben@[-8.2/-0.4] grin | sign"BIS NR. 25"@[-6.8/-2.8]
 206  | U  | murat medium static               | murat@[-6.0/-1.6] laugh R=up | sign"KLING KLING!"@[-4.8/-1.4]
 207  | U  | ben full az-30                     | ben@[11.0/0.5] angry R=holdUp/shovel | sign"TAG 4"@[10.0/-0.4]
 208  | U  | ben medium push_in                | ben@[11.0/0.5] angry R=holdUp/shovel | sign"UNTER HAUS\nKAISER"@[10.0/-0.4]
@@ -278,7 +278,7 @@ PLAN = r"""
 253  | U  | treppe wide                       | ben@[-14.0/-0.6] grin R=point ; wendt@[-14.4/0.6] stern
 254  | U  | kino full truck                   | ben@[-2.0/0.2] grin R=point ; wendt@[-0.6/0.4] shock
 255  | U  | bowling full orbit                | ben@[8.6/0.4] grin R=point ; wendt@[9.8/0.6] shock
-256  | U  | lore wide crane                   | kaiser@[-7.6/-2.4] grin R=wave ; wendt@[-6.35/-3.45] shock | sign"NÄCHSTER HALT:\nIMBISS"@[-6.4/-2.2]
+256  | U  | lore wide crane                   | kaiser@[-7.6/-2.4] grin R=wave ; wendt@[-6.35/-3.45] shock | sign"NÄCHSTER HALT:\nIMBISS"@[-5.6/-3.0]!
 257  | R  | benDoor full                      | wendt@[-3.6/-1.4] neutral | sign"2 STUNDEN SPÄTER"@[-2.0/-1.6]
 258  | R  | wendt medium push_in              | wendt@[-3.6/-1.4] smile R=holdUp/doener | sign"DÖNER"@[-2.4/-1.6]
 259  | R  | wendt close static                | wendt@[-3.6/-1.4] smile R=holdUp/doener | sparkle@wendt
@@ -422,12 +422,12 @@ for n, line in enumerate(l for l in PLAN.strip("\n").split("\n") if l.strip()):
         e = e.strip()
         if e == "kick": shot["kicks"] = [{"word": word, "dt": 0.35}]; continue
         if e.startswith("set:"): shot[e[4:]] = True; continue
-        m = re.fullmatch(r'sign"(.*)"@(.+)', e)
+        m = re.fullmatch(r'sign"(.*)"@(.+?)(!?)', e)
         if m:
             txt = m.group(1).replace("\\n", "\n"); at = pt(m.group(2)); lines = txt.split("\n")
             w = max(0.9, min(2.4, 0.16 * max(len(l) for l in lines) + 0.3)); h = 0.32 + 0.24 * len(lines)
             shot["fx"].append({"type": "sign", "text": txt, "at": at, "w": round(w, 2), "h": round(h, 2), "y": 2.35 if setname != "untergrund" else 1.95,
-                               "word": word, "dt": 0.25, "bg": "#ffd23a", "fg": "#2a1f3a"})
+                               "word": word, "dt": 0.25, "bg": "#ffd23a", "fg": "#2a1f3a", **({"fixed": True} if m.group(3) else {})})   # "!" = Schild bleibt genau dort
             continue
         typ_, at = e.split("@"); shot["fx"].append({"type": typ_, "at": pt(at), "word": word, "dt": 0.2})
     if not shot["fx"]: del shot["fx"]

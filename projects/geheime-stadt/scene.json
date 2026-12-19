@@ -1111,15 +1111,16 @@
    "light": "interior",
    "cam": {
     "type": "truck",
-    "target": "regal",
-    "framing": "medium"
+    "target": "keller",
+    "framing": "full",
+    "az": -25
    },
    "actors": [
     {
      "who": "ben",
      "at": [
-      -12.0,
-      -1.4
+      -12.6,
+      -0.4
      ],
      "expr": "think",
      "L": "chin"
@@ -1136,7 +1137,7 @@
    "cam": {
     "type": "orbit",
     "target": "loch",
-    "framing": "full",
+    "framing": "medium",
     "az": 0,
     "sweep": 22
    },
@@ -1375,15 +1376,21 @@
    "light": "golden",
    "cam": {
     "type": "orbit",
-    "target": "benGarden",
+    "target": [
+     -0.6,
+     -2.6
+    ],
     "framing": "full",
-    "az": -24,
+    "az": 25,
     "sweep": 22
    },
    "actors": [
     {
      "who": "ben",
-     "at": "benGarden",
+     "at": [
+      -1.3,
+      -2.2
+     ],
      "expr": "grin",
      "R": "holdUp",
      "propR": "shovel"
@@ -1614,8 +1621,8 @@
      "type": "sign",
      "text": "WOHIN MIT\nDER ERDE?",
      "at": [
-      -14.4,
-      -1.4
+      -12.4,
+      -2.6
      ],
      "w": 1.74,
      "h": 0.8,
@@ -9148,8 +9155,8 @@
      "type": "sign",
      "text": "BIS NR. 25",
      "at": [
-      -4.8,
-      -1.2
+      -6.8,
+      -2.8
      ],
      "w": 1.9,
      "h": 0.56,
@@ -11207,8 +11214,8 @@
      "type": "sign",
      "text": "NÄCHSTER HALT:\nIMBISS",
      "at": [
-      -6.4,
-      -2.2
+      -5.6,
+      -3.0
      ],
      "w": 2.4,
      "h": 0.8,
@@ -11216,7 +11223,8 @@
      "word": 1253,
      "dt": 0.25,
      "bg": "#ffd23a",
-     "fg": "#2a1f3a"
+     "fg": "#2a1f3a",
+     "fixed": true
     }
    ],
    "stage": 7
